@@ -2,8 +2,9 @@
 
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import Image from 'next/image';
 import { GAME_LEVELS } from '@/constants/gameData';
-import type { FlipCardState } from '@/types/game';
+import type { FlipCardState, GameItem } from '@/types/game';
 
 const level3 = GAME_LEVELS[2];
 
@@ -14,26 +15,15 @@ const initialState: FlipCardState = {
 };
 
 interface FlipCardProps {
-  id: string;
-  emoji: string;
-  english: string;
-  swahili: string;
-  imageAlt: string;
+  item: GameItem;
   isFlipped: boolean;
   isSolved: boolean;
   onFlip: (id: string) => void;
 }
 
-const FlipCard = ({
-  id,
-  emoji,
-  english,
-  swahili,
-  imageAlt,
-  isFlipped,
-  isSolved,
-  onFlip,
-}: FlipCardProps) => {
+const FlipCard = ({ item, isFlipped, isSolved, onFlip }: FlipCardProps) => {
+  const { id, emoji, english, swahili, imageAlt, imageUrl } = item;
+
   return (
     <div
       className="relative"
@@ -58,9 +48,21 @@ const FlipCard = ({
               : 'border-slate-200 bg-white hover:border-[#004AAD]/30 hover:shadow-md cursor-pointer'
           }`}
         >
-          <span className="text-5xl select-none" role="img" aria-label={imageAlt}>
-            {emoji}
-          </span>
+          <div className="w-16 h-16 rounded-xl overflow-hidden flex items-center justify-center bg-slate-50">
+            {imageUrl ? (
+              <Image
+                src={imageUrl}
+                alt={imageAlt || english}
+                width={64}
+                height={64}
+                className="object-cover w-full h-full"
+              />
+            ) : (
+              <span className="text-5xl select-none" role="img" aria-label={imageAlt}>
+                {emoji}
+              </span>
+            )}
+          </div>
           <p className="text-[#0F172A] font-bold text-base">{english}</p>
           {!isSolved && (
             <p className="text-slate-400 text-xs font-medium">Tap to reveal</p>
@@ -171,11 +173,7 @@ export const FlipCardGrid = ({ onComplete }: FlipCardGridProps) => {
         {level3.items.map((item) => (
           <FlipCard
             key={item.id}
-            id={item.id}
-            emoji={item.emoji}
-            english={item.english}
-            swahili={item.swahili}
-            imageAlt={item.imageAlt}
+            item={item}
             isFlipped={state.flippedIds.includes(item.id)}
             isSolved={state.solvedIds.includes(item.id)}
             onFlip={handleFlip}

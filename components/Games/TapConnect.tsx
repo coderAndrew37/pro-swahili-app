@@ -1,7 +1,8 @@
 'use client';
 
-import { useState, useCallback, useMemo } from 'react';
+import { useState, useCallback, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import Image from 'next/image';
 import { GAME_LEVELS } from '@/constants/gameData';
 import type { TapConnectState, GameItem } from '@/types/game';
 
@@ -27,7 +28,7 @@ const ImageTarget = ({ item, isSelected, isLocked, isShaking, onSelect }: ImageT
   const statusColor = isLocked
     ? 'border-green-400 bg-green-50'
     : isSelected
-    ? 'border-[#004AAD] bg-blue-50 shadow-md shadow-blue-100'
+    ? 'border-[#004AAD] bg-blue-50 shadow-sm shadow-blue-100'
     : 'border-slate-200 bg-white hover:border-slate-300 hover:shadow-sm';
 
   return (
@@ -43,8 +44,20 @@ const ImageTarget = ({ item, isSelected, isLocked, isShaking, onSelect }: ImageT
       aria-label={`Image of ${item.english}`}
       aria-pressed={isSelected}
     >
-      <div className="text-5xl mb-2 select-none" role="img" aria-label={item.imageAlt}>
-        {item.emoji}
+      <div className="w-12 h-12 mx-auto mb-2 rounded-lg overflow-hidden flex items-center justify-center bg-slate-50">
+        {item.imageUrl ? (
+          <Image
+            src={item.imageUrl}
+            alt={item.imageAlt || item.english}
+            width={48}
+            height={48}
+            className="object-cover w-full h-full"
+          />
+        ) : (
+          <span className="text-4xl select-none" role="img" aria-label={item.imageAlt}>
+            {item.emoji}
+          </span>
+        )}
       </div>
       <p className="text-[#0F172A] font-semibold text-sm leading-tight">{item.english}</p>
       {isLocked && (
@@ -77,7 +90,7 @@ const WordTarget = ({ word, itemId, isSelected, isLocked, isShaking, onSelect }:
   const statusColor = isLocked
     ? 'border-green-400 bg-green-50 text-green-800'
     : isSelected
-    ? 'border-[#FF9F00] bg-amber-50 text-[#0F172A] shadow-md shadow-amber-100'
+    ? 'border-[#FF9F00] bg-amber-50 text-[#0F172A] shadow-sm shadow-amber-100'
     : 'border-slate-200 bg-white text-[#0F172A] hover:border-slate-300 hover:shadow-sm';
 
   return (
@@ -103,11 +116,17 @@ interface TapConnectProps {
 
 export const TapConnect = ({ onComplete }: TapConnectProps) => {
   const [state, setState] = useState<TapConnectState>(initialState);
+  
+  // Safe layout state placeholder array to ensure deterministic first hydration pass
+  const [shuffledWords, setShuffledWords] = useState<GameItem[]>([]);
 
-  const shuffledWords = useMemo(
-    () => [...level2.items].sort(() => Math.random() - 0.5),
-    []
-  );
+  // Safe client-side effect randomization logic
+  useEffect(() => {
+    setShuffledWords([...level2.items].sort(() => Math.random() - 0.5));
+  }, []);
+
+  // Safe server-client synced layout tracking fallback
+  const wordsToRender = shuffledWords.length > 0 ? shuffledWords : level2.items;
 
   const lockedCount = state.lockedPairs.length;
   const progressPercent = (lockedCount / level2.items.length) * 100;
@@ -241,7 +260,7 @@ export const TapConnect = ({ onComplete }: TapConnectProps) => {
           <p className="text-xs font-bold text-slate-400 uppercase tracking-widest text-center mb-1">
             Swahili
           </p>
-          {shuffledWords.map((item) => {
+          {wordsToRender.map((item) => {
             const isLocked = state.lockedPairs.some((p) => p.wordId === item.id);
             const isShaking =
               state.incorrectPair?.wordId === item.id ||

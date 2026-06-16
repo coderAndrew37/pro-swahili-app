@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Link from 'next/link';
 import { Button } from '@/components/ui/Button';
@@ -16,9 +16,9 @@ const initialState: CarouselState = {
 };
 
 const cardVariants = {
-  enter: (dir: number) => ({ opacity: 0, x: dir > 0 ? 60 : -60, scale: 0.96 }),
+  enter: (dir: number) => ({ opacity: 0, x: dir > 0 ? 40 : -40, scale: 0.97 }),
   center: { opacity: 1, x: 0, scale: 1 },
-  exit: (dir: number) => ({ opacity: 0, x: dir > 0 ? -60 : 60, scale: 0.96 }),
+  exit: (dir: number) => ({ opacity: 0, x: dir > 0 ? -40 : 40, scale: 0.97 }),
 };
 
 const SuccessScreen = () => {
@@ -114,7 +114,7 @@ const QuizOption = ({ label, isCorrect, status, onSelect, isDisabled }: QuizOpti
       disabled={isDisabled}
       whileHover={!isDisabled ? { scale: 1.02 } : {}}
       whileTap={!isDisabled ? { scale: 0.97 } : {}}
-      className={`w-full py-4 px-6 rounded-2xl border-2 font-semibold text-base text-left transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#004AAD] disabled:cursor-not-allowed ${colorClass}`}
+      className={`w-full py-4 px-6 rounded-2xl border-2 font-semibold text-base text-left transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#004AAD] disabled:cursor-not-allowed ${colorClass}`}
     >
       <span className="flex items-center gap-3">
         {isAnswered && isCorrect && (
@@ -139,35 +139,47 @@ export const GameTeaser = () => {
   const [state, setState] = useState<CarouselState>(initialState);
   const [direction, setDirection] = useState(1);
   const [isComplete, setIsComplete] = useState(false);
+  const [autoAdvanceTimer, setAutoAdvanceTimer] = useState<NodeJS.Timeout | null>(null);
+  
+  // Safe layout-ready options array tracking to completely prevent hydration text divergence
+  const [options, setOptions] = useState<{ itemId: string; opts: string[] }[]>([]);
 
   const currentItem = level1.items[state.currentIndex];
   const currentStatus = state.statuses[currentItem.id] ?? 'unanswered';
   const isAnswered = currentStatus !== 'unanswered';
 
-  const shuffledOptions = useCallback(() => {
-    const correct = currentItem.swahili;
-    const others = level1.items
-      .filter((i) => i.id !== currentItem.id)
-      .map((i) => i.swahili);
-    return [correct, ...others].sort(() => Math.random() - 0.5);
-  }, [currentItem]);
-
-  const [options] = useState(() => {
-    const all = level1.items.map((item) => {
+  // Safely execute shuffling rules on mount client-side exclusively
+  useEffect(() => {
+    const shuffled = level1.items.map((item) => {
       const correct = item.swahili;
       const others = level1.items
         .filter((i) => i.id !== item.id)
         .map((i) => i.swahili);
-      return { itemId: item.id, opts: [correct, ...others].sort(() => Math.random() - 0.5) };
+      return { 
+        itemId: item.id, 
+        opts: [correct, ...others].sort(() => Math.random() - 0.5) 
+      };
     });
-    return all;
-  });
+    setOptions(shuffled);
+  }, []);
 
-  const currentOptions = options.find((o) => o.itemId === currentItem.id)?.opts ?? [];
+  // Fallback gracefully on pre-hydration passes to match the initial base layout perfectly
+  const currentOptions = options.find((o) => o.itemId === currentItem.id)?.opts ?? [
+    currentItem.swahili,
+    ...level1.items.filter((i) => i.id !== currentItem.id).map((i) => i.swahili)
+  ];
+
+  // Clean up timer on unmount
+  useEffect(() => {
+    return () => {
+      if (autoAdvanceTimer) clearTimeout(autoAdvanceTimer);
+    };
+  }, [autoAdvanceTimer]);
 
   const handleAnswer = (selected: string) => {
     if (isAnswered) return;
     const isCorrect = selected === currentItem.swahili;
+
     setState((prev) => ({
       ...prev,
       statuses: {
@@ -178,9 +190,23 @@ export const GameTeaser = () => {
         ? [...prev.answeredIds, currentItem.id]
         : prev.answeredIds,
     }));
+
+    // If correct, schedule auto‑advance
+    if (isCorrect) {
+      const timer = setTimeout(() => {
+        handleNext();
+      }, 700);
+      setAutoAdvanceTimer(timer);
+    }
   };
 
-  const handleNext = () => {
+  const handleNext = useCallback(() => {
+    // Clear any pending timer
+    if (autoAdvanceTimer) {
+      clearTimeout(autoAdvanceTimer);
+      setAutoAdvanceTimer(null);
+    }
+
     const nextIndex = state.currentIndex + 1;
     if (nextIndex >= level1.items.length) {
       setIsComplete(true);
@@ -188,10 +214,9 @@ export const GameTeaser = () => {
       setDirection(1);
       setState((prev) => ({ ...prev, currentIndex: nextIndex }));
     }
-  };
+  }, [state.currentIndex, autoAdvanceTimer]);
 
-  const progressPercent =
-    (state.answeredIds.length / level1.items.length) * 100;
+  const progressPercent = (state.answeredIds.length / level1.items.length) * 100;
 
   return (
     <section id="game" className="bg-white py-24 lg:py-36">
@@ -313,7 +338,7 @@ export const GameTeaser = () => {
 
                     {/* Next button */}
                     <AnimatePresence>
-                      {isAnswered && (
+                      {isAnswered && currentStatus === 'incorrect' && (
                         <motion.div
                           initial={{ opacity: 0, y: 10 }}
                           animate={{ opacity: 1, y: 0 }}

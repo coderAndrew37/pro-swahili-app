@@ -11,6 +11,7 @@ export interface GameItem {
   emoji: string;
   imageAlt: string;
   category: string;
+  imageUrl?: string;
 }
 
 export interface GameLevel {
@@ -21,6 +22,7 @@ export interface GameLevel {
   items: GameItem[];
   unlockMessage: string;
   ctaLabel: string;
+  imageUrl?: string;
 }
 
 export interface CarouselState {

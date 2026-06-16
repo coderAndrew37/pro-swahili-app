@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
+import { CarouselQuiz } from '@/components/Games/CarouselQuiz';
 import { TapConnect } from '@/components/Games/TapConnect';
 import { FlipCardGrid } from '@/components/Games/FlipCardGrid';
 import { SaveModal } from '@/components/Shared/SaveModal';
@@ -142,6 +143,7 @@ export const GameCanvas = ({ levelId }: GameCanvasProps) => {
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.35 }}
           >
+            {levelId === 1 && <CarouselQuiz items={level.items} onComplete={handleComplete} />}
             {levelId === 2 && <TapConnect onComplete={handleComplete} />}
             {levelId === 3 && <FlipCardGrid onComplete={handleComplete} />}
           </motion.div>

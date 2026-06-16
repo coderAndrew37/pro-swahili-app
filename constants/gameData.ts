@@ -34,6 +34,7 @@ export const GAME_LEVELS: readonly GameLevel[] = [
         emoji: '🥭',
         imageAlt: 'A ripe golden mango',
         category: 'fruit',
+        imageUrl: 'https://picsum.photos/seed/embe/200/200',
       },
       {
         id: 'samaki',
@@ -42,6 +43,7 @@ export const GAME_LEVELS: readonly GameLevel[] = [
         emoji: '🐟',
         imageAlt: 'Fresh tilapia fish on a wooden board',
         category: 'protein',
+        imageUrl: 'https://picsum.photos/seed/samaki/200/200',
       },
       {
         id: 'chai',
@@ -50,6 +52,7 @@ export const GAME_LEVELS: readonly GameLevel[] = [
         emoji: '🍵',
         imageAlt: 'A steaming cup of spiced Kenyan chai',
         category: 'drink',
+        imageUrl: 'https://picsum.photos/seed/chai/200/200',
       },
     ],
   },
@@ -69,6 +72,7 @@ export const GAME_LEVELS: readonly GameLevel[] = [
         emoji: '☕',
         imageAlt: 'A ceramic mug on a kitchen counter',
         category: 'kitchenware',
+        imageUrl: 'https://picsum.photos/seed/kikombe/200/200',
       },
       {
         id: 'meza',
@@ -77,6 +81,7 @@ export const GAME_LEVELS: readonly GameLevel[] = [
         emoji: '🪑',
         imageAlt: 'A wooden dining table',
         category: 'furniture',
+        imageUrl: 'https://picsum.photos/seed/meza/200/200',
       },
       {
         id: 'nyumba',
@@ -85,6 +90,7 @@ export const GAME_LEVELS: readonly GameLevel[] = [
         emoji: '🏠',
         imageAlt: 'A traditional East African home',
         category: 'building',
+        imageUrl: 'https://picsum.photos/seed/nyumba/200/200',
       },
     ],
   },
@@ -104,6 +110,7 @@ export const GAME_LEVELS: readonly GameLevel[] = [
         emoji: '🍽️',
         imageAlt: 'A person enjoying a meal',
         category: 'daily-action',
+        imageUrl: 'https://picsum.photos/seed/kula/200/200',
       },
       {
         id: 'kunywa',
@@ -112,6 +119,7 @@ export const GAME_LEVELS: readonly GameLevel[] = [
         emoji: '🥤',
         imageAlt: 'A person drinking water',
         category: 'daily-action',
+        imageUrl: 'https://picsum.photos/seed/kunywa/200/200',
       },
       {
         id: 'lala',
@@ -120,6 +128,7 @@ export const GAME_LEVELS: readonly GameLevel[] = [
         emoji: '😴',
         imageAlt: 'A person resting peacefully',
         category: 'daily-action',
+        imageUrl: 'https://picsum.photos/seed/lala/200/200',
       },
     ],
   },
