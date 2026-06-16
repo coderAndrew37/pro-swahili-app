@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+@theme {
+  /* This automatically registers your custom theme variables in v4 */
+  --color-primary: #004AAD;
+  --color-accent: #FF9F00;
+  --color-text: #0F172A;
+  --color-bg: #F8FAFC;
+}
+
+/* Base styles are written as standard CSS directly in the file */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  @apply text-[#0F172A] bg-white;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Custom utilities are written as plain CSS in v4; no @layer wrapper needed */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
