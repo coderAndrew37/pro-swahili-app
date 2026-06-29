@@ -215,44 +215,43 @@ export const TESTIMONIALS: readonly Testimonial[] = [
   },
 ] as const;
 
-export const ROADMAP_STEPS: readonly RoadmapStep[] = [
+export const PHONE_KE = '+254 725 646 544';
+export const PHONE_US = '+1 (205) 417-7673';
+
+export const ROADMAP_STEPS: RoadmapStep[] = [
   {
-    id: 'step-play',
+    id: 'message',
+    icon: '💬',
     stepNumber: 1,
-    title: 'Play the Games',
-    description:
-      'Three quick levels test your ear and eye for Swahili vocabulary. No sign-up required.',
-    icon: '🎮',
+    title: 'Message Divinar',
+    description: 'Reach out on WhatsApp and share your (or your child\u2019s) current Swahili level.',
     isHighlighted: false,
   },
   {
-    id: 'step-trial',
+    id: 'book',
+    icon: '📅',
     stepNumber: 2,
-    title: 'Claim Your Free Trial',
-    description:
-      'Book a complimentary 30-minute session with a native Kenyan coach — no credit card needed.',
-    icon: '🎁',
+    title: 'Book Your Session',
+    description: 'Pick a time that works for your timezone — evenings and weekends available.',
     isHighlighted: true,
   },
   {
-    id: 'step-plan',
+    id: 'meet',
+    icon: '🎥',
     stepNumber: 3,
-    title: 'Get Your Learning Map',
-    description:
-      'Your coach builds a personalised curriculum based on your goals, schedule, and current level.',
-    icon: '🗺️',
+    title: 'Join on Google Meet',
+    description: 'Meet live, 1-on-1, for a focused, personalised Swahili lesson.',
     isHighlighted: false,
   },
   {
-    id: 'step-grow',
-    stepNumber: 4,
-    title: 'Grow with Every Session',
-    description:
-      'Live coaching, recorded replays, and progressive games compound your fluency week by week.',
+    id: 'practice',
     icon: '📈',
+    stepNumber: 4,
+    title: 'Practice & Progress',
+    description: 'Keep practising between lessons with WhatsApp support and real conversation.',
     isHighlighted: false,
   },
-] as const;
+];
 
 export const buildWhatsAppUrl = (message: string): string => {
   const encoded = encodeURIComponent(message);

@@ -1,7 +1,10 @@
 'use client';
 
-import { useState, useRef, useEffect, useCallback } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { useRef, useState, useCallback } from 'react';
+import { motion } from 'framer-motion';
+import { Swiper, SwiperSlide } from 'swiper/react';
+import type { Swiper as SwiperClass } from 'swiper';
+import 'swiper/css';
 import { TESTIMONIALS } from '@/constants/gameData';
 import type { Testimonial } from '@/types/game';
 
@@ -113,41 +116,14 @@ const TextTestimonialCard = ({ testimonial }: TestimonialCardProps) => (
   </div>
 );
 
-const SLIDE_VARIANTS = {
-  enter: (dir: number) => ({ opacity: 0, x: dir > 0 ? 40 : -40 }),
-  center: { opacity: 1, x: 0 },
-  exit: (dir: number) => ({ opacity: 0, x: dir > 0 ? -40 : 40 }),
-};
-
 export const Testimonials = () => {
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [direction, setDirection] = useState(1);
-  const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const swiperRef = useRef<SwiperClass | null>(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [isBeginning, setIsBeginning] = useState(true);
+  const [isEnd, setIsEnd] = useState(false);
 
-  const paginate = useCallback(
-    (newDirection: number) => {
-      setDirection(newDirection);
-      setCurrentIndex(
-        (prev) => (prev + newDirection + TESTIMONIALS.length) % TESTIMONIALS.length
-      );
-    },
-    []
-  );
-
-  useEffect(() => {
-    intervalRef.current = setInterval(() => paginate(1), 5000);
-    return () => {
-      if (intervalRef.current) clearInterval(intervalRef.current);
-    };
-  }, [paginate]);
-
-  const resetInterval = (dir: number) => {
-    if (intervalRef.current) clearInterval(intervalRef.current);
-    paginate(dir);
-    intervalRef.current = setInterval(() => paginate(1), 5000);
-  };
-
-  const current = TESTIMONIALS[currentIndex];
+  const handlePrev = useCallback(() => swiperRef.current?.slidePrev(), []);
+  const handleNext = useCallback(() => swiperRef.current?.slideNext(), []);
 
   return (
     <section className="bg-[#F8FAFC] py-24 lg:py-36">
@@ -178,26 +154,28 @@ export const Testimonials = () => {
             </motion.h2>
           </div>
 
-          {/* Navigation */}
+          {/* Navigation — now wired to the actual slider */}
           <div className="flex items-center gap-4">
             <button
               type="button"
-              onClick={() => resetInterval(-1)}
+              onClick={handlePrev}
+              disabled={isBeginning}
               aria-label="Previous testimonial"
-              className="w-12 h-12 rounded-full border-2 border-slate-200 flex items-center justify-center text-slate-500 hover:border-[#004AAD] hover:text-[#004AAD] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#004AAD]"
+              className="w-12 h-12 rounded-full border-2 border-slate-200 flex items-center justify-center text-slate-500 hover:border-[#004AAD] hover:text-[#004AAD] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#004AAD] disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:border-slate-200 disabled:hover:text-slate-500"
             >
               <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
                 <path d="M11 4L6 9l5 5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </button>
             <span className="text-[#0F172A] font-bold tabular-nums text-sm">
-              {currentIndex + 1} / {TESTIMONIALS.length}
+              {activeIndex + 1} / {TESTIMONIALS.length}
             </span>
             <button
               type="button"
-              onClick={() => resetInterval(1)}
+              onClick={handleNext}
+              disabled={isEnd}
               aria-label="Next testimonial"
-              className="w-12 h-12 rounded-full border-2 border-slate-200 flex items-center justify-center text-slate-500 hover:border-[#004AAD] hover:text-[#004AAD] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#004AAD]"
+              className="w-12 h-12 rounded-full border-2 border-slate-200 flex items-center justify-center text-slate-500 hover:border-[#004AAD] hover:text-[#004AAD] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#004AAD] disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:border-slate-200 disabled:hover:text-slate-500"
             >
               <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
                 <path d="M7 4l5 5-5 5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
@@ -206,57 +184,34 @@ export const Testimonials = () => {
           </div>
         </div>
 
-        {/* Slider — desktop shows 3, mobile shows 1 */}
-        <div className="hidden lg:grid lg:grid-cols-3 gap-6">
-          {TESTIMONIALS.map((t) =>
-            t.type === 'video' ? (
-              <VideoTestimonialCard key={t.id} testimonial={t} />
-            ) : (
-              <TextTestimonialCard key={t.id} testimonial={t} />
-            )
-          )}
-        </div>
-
-        {/* Mobile slider */}
-        <div className="lg:hidden overflow-hidden">
-          <AnimatePresence custom={direction} mode="wait">
-            <motion.div
-              key={currentIndex}
-              custom={direction}
-              variants={SLIDE_VARIANTS}
-              initial="enter"
-              animate="center"
-              exit="exit"
-              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-            >
-              {current.type === 'video' ? (
-                <VideoTestimonialCard testimonial={current} />
+        {/* One real slider — 3-up desktop, manual control, no autoplay */}
+        <Swiper
+          onSwiper={(swiper) => {
+            swiperRef.current = swiper;
+          }}
+          onSlideChange={(swiper) => {
+            setActiveIndex(swiper.activeIndex);
+            setIsBeginning(swiper.isBeginning);
+            setIsEnd(swiper.isEnd);
+          }}
+          grabCursor
+          spaceBetween={16}
+          slidesPerView={1.08}
+          breakpoints={{
+            640: { slidesPerView: 1.6, spaceBetween: 20 },
+            1024: { slidesPerView: 3, spaceBetween: 24 },
+          }}
+        >
+          {TESTIMONIALS.map((t) => (
+            <SwiperSlide key={t.id} className="!h-auto pb-1">
+              {t.type === 'video' ? (
+                <VideoTestimonialCard testimonial={t} />
               ) : (
-                <TextTestimonialCard testimonial={current} />
+                <TextTestimonialCard testimonial={t} />
               )}
-            </motion.div>
-          </AnimatePresence>
-        </div>
-
-        {/* Dot indicators — mobile */}
-        <div className="flex justify-center gap-2 mt-6 lg:hidden" role="tablist" aria-label="Testimonial navigation">
-          {TESTIMONIALS.map((t, i) => (
-            <button
-              key={t.id}
-              type="button"
-              role="tab"
-              aria-selected={i === currentIndex}
-              aria-label={`Go to testimonial ${i + 1}`}
-              onClick={() => {
-                setDirection(i > currentIndex ? 1 : -1);
-                setCurrentIndex(i);
-              }}
-              className={`h-2 rounded-full transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#004AAD] ${
-                i === currentIndex ? 'bg-[#004AAD] w-6' : 'bg-slate-300 w-2'
-              }`}
-            />
+            </SwiperSlide>
           ))}
-        </div>
+        </Swiper>
 
         {/* Trust bar */}
         <motion.div
