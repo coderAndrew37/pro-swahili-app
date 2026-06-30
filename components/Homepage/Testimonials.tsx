@@ -20,7 +20,7 @@ const StarRating = ({ rating }: { rating: number }) => (
         width="16"
         height="16"
         viewBox="0 0 16 16"
-        fill={i < rating ? '#FF9F00' : '#E2E8F0'}
+        fill={i < rating ? '#E86B1C' : '#E2E8F0'}
         aria-hidden="true"
       >
         <path d="M8 1l1.8 3.6L14 5.3l-3 2.9.7 4.1L8 10.2l-3.7 2.1.7-4.1-3-2.9 4.2-.7L8 1z" />
@@ -34,7 +34,7 @@ const VideoTestimonialCard = ({ testimonial }: TestimonialCardProps) => {
 
   return (
     <div className="bg-white rounded-3xl border border-slate-200 overflow-hidden h-full flex flex-col">
-      <div className="relative aspect-video bg-[#004AAD] flex items-center justify-center flex-shrink-0">
+      <div className="relative aspect-video bg-[#0A1628] flex items-center justify-center flex-shrink-0">
         {isPlaying && testimonial.videoUrl ? (
           <iframe
             src={`${testimonial.videoUrl}?autoplay=1&rel=0`}
@@ -45,7 +45,6 @@ const VideoTestimonialCard = ({ testimonial }: TestimonialCardProps) => {
           />
         ) : (
           <>
-            <div className="text-6xl select-none">🎬</div>
             <button
               type="button"
               onClick={() => setIsPlaying(true)}
@@ -68,7 +67,7 @@ const VideoTestimonialCard = ({ testimonial }: TestimonialCardProps) => {
       <div className="p-6 flex flex-col flex-1">
         <StarRating rating={testimonial.rating} />
         <blockquote className="mt-3 flex-1">
-          <p className="text-[#0F172A] leading-relaxed text-base">
+          <p className="text-[#0A1628] leading-relaxed text-base">
             &ldquo;{testimonial.quote}&rdquo;
           </p>
         </blockquote>
@@ -81,7 +80,7 @@ const VideoTestimonialCard = ({ testimonial }: TestimonialCardProps) => {
             {testimonial.avatarInitials}
           </div>
           <div>
-            <p className="text-[#0F172A] font-semibold text-sm leading-tight">
+            <p className="text-[#0A1628] font-semibold text-sm leading-tight">
               {testimonial.name}
             </p>
             <p className="text-slate-500 text-xs mt-0.5">{testimonial.location}</p>
@@ -96,7 +95,7 @@ const TextTestimonialCard = ({ testimonial }: TestimonialCardProps) => (
   <div className="bg-white rounded-3xl border border-slate-200 p-7 h-full flex flex-col">
     <StarRating rating={testimonial.rating} />
     <blockquote className="mt-4 flex-1">
-      <p className="text-[#0F172A] leading-relaxed text-base">
+      <p className="text-[#0A1628] leading-relaxed text-base">
         &ldquo;{testimonial.quote}&rdquo;
       </p>
     </blockquote>
@@ -109,12 +108,20 @@ const TextTestimonialCard = ({ testimonial }: TestimonialCardProps) => (
         {testimonial.avatarInitials}
       </div>
       <div>
-        <p className="text-[#0F172A] font-semibold leading-tight">{testimonial.name}</p>
+        <p className="text-[#0A1628] font-semibold leading-tight">{testimonial.name}</p>
         <p className="text-slate-500 text-sm mt-0.5">{testimonial.location}</p>
       </div>
     </div>
   </div>
 );
+
+/* Real, sourced credentials — no invented numbers */
+const CREDENTIALS = [
+  { value: 'TSC', label: 'Registered Teacher (Kenya)' },
+  { value: '10+ yrs', label: 'Teaching & translation experience' },
+  { value: 'Native', label: 'Kiswahili speaker' },
+  { value: 'MA', label: 'Swahili & Communication (in progress)' },
+] as const;
 
 export const Testimonials = () => {
   const swiperRef = useRef<SwiperClass | null>(null);
@@ -136,7 +143,7 @@ export const Testimonials = () => {
               initial={{ opacity: 0, y: 10 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="text-[#004AAD] font-semibold text-sm tracking-widest uppercase mb-4"
+              className="text-[#E86B1C] font-semibold text-sm tracking-widest uppercase mb-4"
             >
               Student stories
             </motion.p>
@@ -144,30 +151,30 @@ export const Testimonials = () => {
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: 0.08 }}
-              className="text-[#0F172A] font-extrabold leading-tight tracking-tight"
+              transition={{ duration: 0.6, delay: 0.08 }}
+              className="text-[#0A1628] font-extrabold leading-tight tracking-tight"
               style={{ fontSize: 'clamp(2rem, 4.5vw, 3.25rem)' }}
             >
               REAL PEOPLE.
               <br />
-              <span className="text-[#004AAD]">REAL RESULTS.</span>
+              <span className="text-[#E86B1C]">REAL PROGRESS.</span>
             </motion.h2>
           </div>
 
-          {/* Navigation — now wired to the actual slider */}
+          {/* Navigation — wired to the actual slider */}
           <div className="flex items-center gap-4">
             <button
               type="button"
               onClick={handlePrev}
               disabled={isBeginning}
               aria-label="Previous testimonial"
-              className="w-12 h-12 rounded-full border-2 border-slate-200 flex items-center justify-center text-slate-500 hover:border-[#004AAD] hover:text-[#004AAD] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#004AAD] disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:border-slate-200 disabled:hover:text-slate-500"
+              className="w-12 h-12 rounded-full border-2 border-slate-200 flex items-center justify-center text-slate-500 hover:border-[#E86B1C] hover:text-[#E86B1C] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E86B1C] disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:border-slate-200 disabled:hover:text-slate-500"
             >
               <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
                 <path d="M11 4L6 9l5 5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </button>
-            <span className="text-[#0F172A] font-bold tabular-nums text-sm">
+            <span className="text-[#0A1628] font-bold tabular-nums text-sm">
               {activeIndex + 1} / {TESTIMONIALS.length}
             </span>
             <button
@@ -175,7 +182,7 @@ export const Testimonials = () => {
               onClick={handleNext}
               disabled={isEnd}
               aria-label="Next testimonial"
-              className="w-12 h-12 rounded-full border-2 border-slate-200 flex items-center justify-center text-slate-500 hover:border-[#004AAD] hover:text-[#004AAD] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#004AAD] disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:border-slate-200 disabled:hover:text-slate-500"
+              className="w-12 h-12 rounded-full border-2 border-slate-200 flex items-center justify-center text-slate-500 hover:border-[#E86B1C] hover:text-[#E86B1C] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E86B1C] disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:border-slate-200 disabled:hover:text-slate-500"
             >
               <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
                 <path d="M7 4l5 5-5 5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
@@ -213,7 +220,7 @@ export const Testimonials = () => {
           ))}
         </Swiper>
 
-        {/* Trust bar */}
+        {/* Credentials strip — real, sourced facts, not invented stats */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -221,20 +228,15 @@ export const Testimonials = () => {
           transition={{ duration: 0.5, delay: 0.2 }}
           className="mt-16 lg:mt-20 grid grid-cols-2 lg:grid-cols-4 gap-6"
         >
-          {[
-            { value: '480+', label: 'Students taught' },
-            { value: '4.96', label: 'Average rating' },
-            { value: '14', label: 'Countries reached' },
-            { value: '92%', label: 'Reach fluency in 6 months' },
-          ].map((stat) => (
+          {CREDENTIALS.map((item) => (
             <div
-              key={stat.label}
+              key={item.label}
               className="text-center py-6 px-4 bg-white rounded-2xl border border-slate-200"
             >
-              <p className="text-[#004AAD] font-extrabold text-3xl lg:text-4xl leading-none">
-                {stat.value}
+              <p className="text-[#E86B1C] font-extrabold text-2xl lg:text-3xl leading-none">
+                {item.value}
               </p>
-              <p className="text-slate-500 text-sm mt-2">{stat.label}</p>
+              <p className="text-slate-500 text-sm mt-2">{item.label}</p>
             </div>
           ))}
         </motion.div>

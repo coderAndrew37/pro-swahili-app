@@ -6,7 +6,6 @@ import Image from 'next/image';
 import { Button } from '@/components/ui/Button';
 import { buildWhatsAppUrl, WHATSAPP_MESSAGES } from '@/constants/gameData';
 
-// Simple variants - NO transition inside
 const fadeUp = {
   hidden: { opacity: 0, y: 20 },
   visible: { opacity: 1, y: 0 },
@@ -30,10 +29,10 @@ const VideoModal = ({ isOpen, onClose }: VideoModalProps) => (
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
         onClick={onClose}
-        className="fixed inset-0 z-50 bg-[#0F172A]/90 backdrop-blur-sm flex items-center justify-center p-4"
+        className="fixed inset-0 z-50 bg-[#0A1628]/90 backdrop-blur-sm flex items-center justify-center p-4"
         role="dialog"
         aria-modal="true"
-        aria-label="Course preview video"
+        aria-label="Tutor introduction video"
       >
         <motion.div
           initial={{ opacity: 0, scale: 0.92, y: 20 }}
@@ -59,7 +58,7 @@ const VideoModal = ({ isOpen, onClose }: VideoModalProps) => (
             autoPlay
             playsInline
             className="absolute inset-0 w-full h-full"
-            poster="/coach-poster.jpg"
+            poster="/divinar-portrait.jpg"
           />
         </motion.div>
       </motion.div>
@@ -76,17 +75,16 @@ export const Hero = () => {
       <div className="max-w-7xl mx-auto px-6 lg:px-12 pt-20 pb-20 lg:pt-28 lg:pb-28">
         <div className="grid lg:grid-cols-2 gap-16 items-center">
 
-          {/* Left column — copy */}
           <div>
             <motion.div
               variants={fadeUp}
               initial="hidden"
               animate="visible"
               transition={{ duration: 0.6, delay: 0 }}
-              className="inline-flex items-center gap-2 bg-[#F8FAFC] border border-slate-200 text-[#0F172A] text-sm font-semibold px-4 py-2 rounded-full mb-8"
+              className="inline-flex items-center gap-2 bg-[#F8FAFC] border border-slate-200 text-[#0A1628] text-sm font-semibold px-4 py-2 rounded-full mb-8"
             >
-              <span className="w-2 h-2 rounded-full bg-[#004AAD]" aria-hidden="true" />
-              Live Native Coaches · Nairobi, Kenya
+              <span className="w-2 h-2 rounded-full bg-[#E86B1C]" aria-hidden="true" />
+              Native Kenyan Swahili Tutor
             </motion.div>
 
             <motion.h1
@@ -94,14 +92,14 @@ export const Hero = () => {
               initial="hidden"
               animate="visible"
               transition={{ duration: 0.6, delay: 0.1 }}
-              className="text-[#0F172A] font-extrabold leading-[0.95] tracking-tight"
+              className="text-[#0A1628] font-extrabold leading-[0.95] tracking-tight"
               style={{ fontSize: 'clamp(3rem, 7vw, 5.5rem)' }}
             >
-              YOUR CHILD
+              SPEAK
               <br />
-              SPEAKS
+              SWAHILI WITH
               <br />
-              <span className="text-[#004AAD]">SWAHILI.</span>
+              <span className="text-[#E86B1C]">CONFIDENCE.</span>
             </motion.h1>
 
             <motion.p
@@ -111,9 +109,9 @@ export const Hero = () => {
               transition={{ duration: 0.6, delay: 0.22 }}
               className="mt-6 text-slate-600 text-lg lg:text-xl leading-relaxed max-w-md"
             >
-              Live 1-on-1 Swahili lessons for children, taught by patient native
-              coaches from Nairobi. Your child builds real fluency — not just
-              memorised phrases — from the very first session.
+              Live 1-on-1 Swahili lessons for children and adults, taught by
+              Divinar — a native Kenyan tutor, translator, and transcriber.
+              Real fluency, not memorised phrases, from session one.
             </motion.p>
 
             <motion.div
@@ -136,20 +134,20 @@ export const Hero = () => {
                   </svg>
                 }
               >
-                BOOK A FREE TRIAL LESSON
+                ENROL NOW
               </Button>
 
               <button
                 type="button"
                 onClick={() => setIsVideoOpen(true)}
-                className="flex items-center gap-3 text-[#0F172A] font-semibold text-base hover:text-[#004AAD] transition-colors group focus-visible:outline-none focus-visible:underline py-3"
+                className="flex items-center gap-3 text-[#0A1628] font-semibold text-base hover:text-[#E86B1C] transition-colors group focus-visible:outline-none focus-visible:underline py-3"
               >
-                <span className="w-12 h-12 rounded-full bg-[#F8FAFC] border border-slate-200 flex items-center justify-center group-hover:border-[#004AAD] group-hover:shadow-md transition-all">
+                <span className="w-12 h-12 rounded-full bg-[#F8FAFC] border border-slate-200 flex items-center justify-center group-hover:border-[#E86B1C] group-hover:shadow-md transition-all">
                   <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                    <path d="M5 3l9 5-9 5V3z" fill="#004AAD" />
+                    <path d="M5 3l9 5-9 5V3z" fill="#E86B1C" />
                   </svg>
                 </span>
-                Meet a coach first
+                Meet Divinar first
               </button>
             </motion.div>
 
@@ -158,38 +156,21 @@ export const Hero = () => {
               initial="hidden"
               animate="visible"
               transition={{ duration: 0.6, delay: 0.44 }}
-              className="mt-12 flex items-center gap-6"
+              className="mt-12 flex items-center gap-4"
             >
-              <div className="flex -space-x-3" aria-hidden="true">
-                {['SK', 'JO', 'PM', 'DA'].map((initials, i) => (
-                  <div
-                    key={initials}
-                    className="w-10 h-10 rounded-full border-2 border-white flex items-center justify-center text-white text-xs font-bold shadow-sm"
-                    style={{
-                      backgroundColor: i % 2 === 0 ? '#004AAD' : '#FF9F00',
-                      zIndex: 4 - i,
-                    }}
-                  >
-                    {initials}
-                  </div>
+              <div className="flex gap-0.5" aria-label="Rated 5 out of 5 stars">
+                {Array.from({ length: 5 }).map((_, i) => (
+                  <svg key={i} width="14" height="14" viewBox="0 0 14 14" fill="#E86B1C" aria-hidden="true">
+                    <path d="M7 1l1.8 3.6L13 5.3l-3 2.9.7 4.1L7 10.2l-3.7 2.1.7-4.1-3-2.9 4.2-.7L7 1z" />
+                  </svg>
                 ))}
               </div>
-              <div>
-                <div className="flex gap-0.5 mb-0.5" aria-label="Rated 5 out of 5 stars">
-                  {Array.from({ length: 5 }).map((_, i) => (
-                    <svg key={i} width="14" height="14" viewBox="0 0 14 14" fill="#FF9F00" aria-hidden="true">
-                      <path d="M7 1l1.8 3.6L13 5.3l-3 2.9.7 4.1L7 10.2l-3.7 2.1.7-4.1-3-2.9 4.2-.7L7 1z" />
-                    </svg>
-                  ))}
-                </div>
-                <p className="text-slate-600 text-sm">
-                  <span className="font-bold text-[#0F172A]">480+ children</span> now speaking Swahili
-                </p>
-              </div>
+              <p className="text-slate-600 text-sm">
+                <span className="font-bold text-[#0A1628]">Now accepting</span> new students — all ages, all levels
+              </p>
             </motion.div>
           </div>
 
-          {/* Right column — coach card */}
           <motion.div
             variants={scaleIn}
             initial="hidden"
@@ -200,8 +181,7 @@ export const Hero = () => {
             <div className="relative w-full max-w-md mx-auto">
               <div className="relative rounded-3xl overflow-hidden bg-[#F8FAFC] border border-slate-200 shadow-sm">
 
-                {/* Video / thumbnail */}
-                <div className="relative aspect-[4/5] bg-[#0F172A]">
+                <div className="relative aspect-[4/5] bg-[#0A1628]">
                   {isVideoOpen ? (
                     <video
                       src="/coach-intro-video.mp4"
@@ -209,45 +189,41 @@ export const Hero = () => {
                       autoPlay
                       playsInline
                       className="w-full h-full object-cover"
-                      poster="/coach-poster.jpg"
+                      poster="/divinar-portrait.jpg"
                     />
                   ) : (
                     <button
                       type="button"
                       onClick={() => setIsVideoOpen(true)}
-                      className="absolute inset-0 w-full h-full group focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#004AAD]"
-                      aria-label="Play coach introduction video"
+                      className="absolute inset-0 w-full h-full group focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#E86B1C]"
+                      aria-label="Play tutor introduction video"
                     >
-                      {/* Poster image */}
                       <div className="absolute inset-0">
                         <Image
                           src="/coach-poster.jpg"
-                          alt="Native Kenyan Swahili coach for children"
+                          alt="Divinar Nyangarisa, native Kenyan Swahili tutor"
                           className="w-full h-full object-cover"
                           fill
                           priority
                         />
-                        {/* Scrim — bottom only, no heavy gradient */}
-                        <div className="absolute inset-x-0 bottom-0 h-1/2 bg-[#0F172A]/60" />
+                        <div className="absolute inset-x-0 bottom-0 h-1/2 bg-[#0A1628]/60" />
                       </div>
 
-                      {/* Overlay content */}
                       <div className="relative z-10 flex flex-col items-center justify-end h-full px-6 pb-10">
                         <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full px-4 py-1.5 mb-5">
                           <span className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse" aria-hidden="true" />
                           <span className="text-white/90 text-xs font-medium tracking-wide">
-                            Native Coach · Nairobi
+                            Native Tutor · Nairobi
                           </span>
                         </div>
 
                         <h3 className="text-white font-bold text-xl text-center mb-1">
-                          Meet Your Child&apos;s Coach
+                          Meet Your Tutor, Divinar
                         </h3>
                         <p className="text-white/60 text-sm text-center mb-6">
-                          Patient, fun, and fluent from day one
+                          Patient, fluent, and fully online
                         </p>
 
-                        {/* Play button */}
                         <div className="w-16 h-16 rounded-full bg-white/10 backdrop-blur-sm border-2 border-white/30 flex items-center justify-center group-hover:bg-white/20 group-hover:scale-105 transition-all duration-300">
                           <svg width="22" height="22" viewBox="0 0 22 22" fill="white" aria-hidden="true">
                             <path d="M7 4l12 7-12 7V4z" />
@@ -260,12 +236,11 @@ export const Hero = () => {
                   )}
                 </div>
 
-                {/* Info bar */}
                 <div className="p-5 bg-white">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-[#0F172A] font-bold text-sm">Live Swahili for Kids</p>
-                      <p className="text-slate-500 text-xs">Ages 4 – 16 · All levels welcome</p>
+                      <p className="text-[#0A1628] font-bold text-sm">Live Swahili Lessons</p>
+                      <p className="text-slate-500 text-xs">Kids & Adults · All Levels</p>
                     </div>
                     <div className="flex items-center gap-2">
                       <span className="w-2 h-2 rounded-full bg-green-400" aria-hidden="true" />
@@ -275,7 +250,7 @@ export const Hero = () => {
                 </div>
               </div>
 
-              <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 w-16 h-1 bg-[#004AAD] rounded-full opacity-20" aria-hidden="true" />
+              <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 w-16 h-1 bg-[#E86B1C] rounded-full opacity-20" aria-hidden="true" />
             </div>
           </motion.div>
         </div>

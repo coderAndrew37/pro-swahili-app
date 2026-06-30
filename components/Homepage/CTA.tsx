@@ -5,7 +5,6 @@ import Image from 'next/image';
 import { Button } from '@/components/ui/Button';
 import { buildWhatsAppUrl, WHATSAPP_MESSAGES } from '@/constants/gameData';
 
-// Simple variants - NO transition inside
 const fadeUp = {
   hidden: { opacity: 0, y: 20 },
   visible: { opacity: 1, y: 0 },
@@ -16,40 +15,34 @@ export const CTASection = () => {
 
   return (
     <section className="relative py-24 lg:py-32 overflow-hidden">
-      {/* Background Image */}
       <div className="absolute inset-0 z-0">
         <Image
           src="/coach-poster.jpg"
-          alt="Learning Swahili with native Kenyan coaches"
+          alt="Learning Swahili with a native Kenyan tutor"
           fill
           className="object-cover"
           priority
         />
-        {/* Dark overlay */}
-        <div className="absolute inset-0 bg-[#0F172A]/60" />
-        {/* Subtle gradient from left */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0F172A]/80 via-[#0F172A]/40 to-transparent" />
+        <div className="absolute inset-0 bg-[#0A1628]/60" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0A1628]/80 via-[#0A1628]/40 to-transparent" />
       </div>
 
-      {/* Content */}
       <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-12">
         <div className="max-w-3xl">
-          {/* Badge */}
           <motion.div
             variants={fadeUp}
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0 }}
-            className="inline-flex items-center gap-2 bg-[#004AAD]/20 backdrop-blur-sm border border-[#004AAD]/30 rounded-full px-4 py-1.5 mb-6"
+            className="inline-flex items-center gap-2 bg-[#E86B1C]/20 backdrop-blur-sm border border-[#E86B1C]/30 rounded-full px-4 py-1.5 mb-6"
           >
-            <span className="w-1.5 h-1.5 rounded-full bg-[#FF9F00]" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#E86B1C]" />
             <span className="text-white/90 text-xs font-medium tracking-wide">
-              Live Native Coaches · Nairobi, Kenya
+              Native Kenyan Swahili Tutor
             </span>
           </motion.div>
 
-          {/* Heading */}
           <motion.h2
             variants={fadeUp}
             initial="hidden"
@@ -61,10 +54,9 @@ export const CTASection = () => {
           >
             NEED HELP WITH
             <br />
-            <span className="text-[#FF9F00]">SWAHILI FOR KIDS?</span>
+            <span className="text-[#E86B1C]">SWAHILI?</span>
           </motion.h2>
 
-          {/* Description */}
           <motion.p
             variants={fadeUp}
             initial="hidden"
@@ -73,11 +65,12 @@ export const CTASection = () => {
             transition={{ duration: 0.6, delay: 0.16 }}
             className="mt-4 text-white/80 text-lg lg:text-xl leading-relaxed max-w-2xl"
           >
-            Skip the struggle. Let our native Kenyan coaches help your child
-            speak Swahili confidently, with fun interactive lessons from anywhere.
+            From diplomats and foreign spouses relocating to Kenya, to
+            diaspora-born children reconnecting with their roots — Divinar
+            offers live, 1-on-1 Swahili lessons built around who you are and
+            where you&apos;re starting from.
           </motion.p>
 
-          {/* CTA Buttons */}
           <motion.div
             variants={fadeUp}
             initial="hidden"
@@ -99,7 +92,7 @@ export const CTASection = () => {
                 </svg>
               }
             >
-              START FREE TRIAL
+              ENROL NOW
             </Button>
 
             <Button
@@ -109,11 +102,10 @@ export const CTASection = () => {
               size="xl"
               className="border-white/30 text-white hover:bg-white/10 hover:border-white/50"
             >
-              Play Free Games →
+              Try The Free Quiz →
             </Button>
           </motion.div>
 
-          {/* Trust Indicators */}
           <motion.div
             variants={fadeUp}
             initial="hidden"
@@ -123,29 +115,20 @@ export const CTASection = () => {
             className="mt-12 flex flex-wrap items-center gap-6 text-white/70 text-sm"
           >
             <div className="flex items-center gap-2">
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="#22c55e" aria-hidden="true">
-                <circle cx="8" cy="8" r="8" />
-                <path d="M4 8l3 3 5-5" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-              <span><span className="text-white font-bold">99%</span> satisfaction rate</span>
+              <span className="text-white font-bold">Kids & Adults</span>
+              <span>· all levels welcome</span>
             </div>
             <span className="w-px h-4 bg-white/20" aria-hidden="true" />
             <div className="flex items-center gap-2">
-              <span className="text-white font-bold">480+</span>
-              <span>families enrolled</span>
-            </div>
-            <span className="w-px h-4 bg-white/20" aria-hidden="true" />
-            <div className="flex items-center gap-2">
-              <span className="text-white font-bold">24/7</span>
-              <span>coach support</span>
+              <span className="text-white font-bold">Translation</span>
+              <span>& transcription available</span>
             </div>
           </motion.div>
         </div>
       </div>
 
-      {/* Bottom subtle pattern - like digitali.co.ke */}
-      <div 
-        className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-[#FF9F00] to-transparent opacity-30"
+      <div
+        className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-[#E86B1C] to-transparent opacity-30"
         aria-hidden="true"
       />
     </section>

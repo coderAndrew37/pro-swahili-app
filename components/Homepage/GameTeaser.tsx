@@ -3,6 +3,7 @@
 import { useState, useCallback, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Link from 'next/link';
+import Image from 'next/image';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import type { Swiper as SwiperClass } from 'swiper';
 import { Pagination } from 'swiper/modules';
@@ -15,13 +16,23 @@ import type { QuizStatus } from '@/types/game';
 const level1 = GAME_LEVELS[0];
 
 // Simple variants - NO transition inside
+const fadeUp = {
+  hidden: { opacity: 0, y: 12 },
+  visible: { opacity: 1, y: 0 },
+};
+
+const scaleUp = {
+  hidden: { opacity: 0, scale: 0.95 },
+  visible: { opacity: 1, scale: 1 },
+};
+
 const successVariants = {
   initial: { opacity: 0, scale: 0.95 },
   animate: { opacity: 1, scale: 1 },
 };
 
 const buttonVariants = {
-  initial: { opacity: 0, y: 10 },
+  initial: { opacity: 0, y: 8 },
   animate: { opacity: 1, y: 0 },
   exit: { opacity: 0 },
 };
@@ -47,31 +58,31 @@ const SuccessScreen = () => {
       variants={successVariants}
       initial="initial"
       animate="animate"
-      transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-      className="flex flex-col items-center justify-center text-center py-10 px-6"
+      transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+      className="flex flex-col items-center justify-center text-center py-8 px-4"
     >
-      <div className="w-20 h-20 rounded-full bg-orange-50 border border-orange-200 flex items-center justify-center mb-6" aria-hidden="true">
-        <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
-          <path d="M8 18l7 7 13-13" stroke="#E86B1C" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+      <div className="w-16 h-16 rounded-full bg-gradient-to-br from-[#E86B1C] to-[#FF9F00] flex items-center justify-center mb-4 shadow-lg shadow-orange-200/50">
+        <svg width="32" height="32" viewBox="0 0 44 44" fill="none">
+          <path d="M12 22l7 7 13-13" stroke="white" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       </div>
 
-      <span className="inline-block bg-orange-50 text-[#E86B1C] text-xs font-bold tracking-wide uppercase px-3 py-1.5 rounded-full border border-orange-200 mb-5">
-        Round Complete
+      <span className="inline-block bg-orange-50 text-[#E86B1C] text-[10px] font-bold tracking-wide uppercase px-3 py-1 rounded-full border border-orange-200 mb-3">
+        ⚡ Round Complete!
       </span>
-      <h3 className="text-[#0A1628] font-extrabold text-3xl leading-tight mb-3">
-        Hongera — Well done!
+      <h3 className="text-[#0A1628] font-extrabold text-2xl leading-tight mb-2">
+        Hongera! 🎉
       </h3>
-      <p className="text-slate-500 text-base leading-relaxed max-w-sm">
+      <p className="text-slate-500 text-sm leading-relaxed max-w-sm">
         {level1.unlockMessage}
       </p>
 
-      <div className="mt-10 flex flex-col sm:flex-row gap-4 items-center">
-        <Button as="a" href={whatsappUrl} target="_blank" rel="noopener noreferrer" variant="primary" size="lg">
-          Book a Lesson
+      <div className="mt-6 flex flex-col sm:flex-row gap-3 items-center">
+        <Button as="a" href={whatsappUrl} target="_blank" rel="noopener noreferrer" variant="primary" size="md">
+          Book a Free Lesson
         </Button>
-        <Link href="/games?level=2" className="text-[#E86B1C] font-semibold text-base hover:underline underline-offset-4">
-          Try Round 2 instead →
+        <Link href="/games?level=2" className="text-[#E86B1C] font-semibold text-sm hover:underline underline-offset-4">
+          Try Level 2 →
         </Link>
       </div>
     </motion.div>
@@ -84,16 +95,23 @@ interface QuizOptionProps {
   status: QuizStatus;
   onSelect: () => void;
   isDisabled: boolean;
+  index: number;
 }
 
-const QuizOption = ({ label, isCorrect, status, onSelect, isDisabled }: QuizOptionProps) => {
+const QuizOption = ({ label, isCorrect, status, onSelect, isDisabled, index }: QuizOptionProps) => {
   const isAnswered = status !== 'unanswered';
 
-  const colorClass = isAnswered
-    ? isCorrect
-      ? 'border-green-400 bg-green-50 text-green-800'
-      : 'border-red-300 bg-red-50 text-red-700 opacity-60'
-    : 'border-slate-200 bg-white text-[#0A1628] hover:border-[#E86B1C] hover:bg-orange-50/50';
+  let colorClass = 'border-slate-200 bg-white text-[#0A1628] hover:border-[#E86B1C] hover:bg-orange-50/50';
+
+  if (isAnswered) {
+    if (isCorrect) {
+      colorClass = 'border-green-400 bg-green-50 text-green-800';
+    } else {
+      colorClass = 'border-red-300 bg-red-50 text-red-700 opacity-60';
+    }
+  }
+
+  const letters = ['A', 'B', 'C', 'D'];
 
   return (
     <motion.button
@@ -101,23 +119,26 @@ const QuizOption = ({ label, isCorrect, status, onSelect, isDisabled }: QuizOpti
       onClick={onSelect}
       disabled={isDisabled}
       whileHover={!isDisabled ? { scale: 1.02 } : {}}
-      whileTap={!isDisabled ? { scale: 0.97 } : {}}
-      className={`w-full py-4 px-6 rounded-2xl border-2 font-semibold text-base text-left transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E86B1C] disabled:cursor-not-allowed ${colorClass}`}
+      whileTap={!isDisabled ? { scale: 0.98 } : {}}
+      className={`w-full py-3 px-4 rounded-xl border-2 font-semibold text-sm text-left transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E86B1C] disabled:cursor-not-allowed ${colorClass}`}
     >
       <span className="flex items-center gap-3">
+        <span className={`w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-bold flex-shrink-0 ${isAnswered ? (isCorrect ? 'bg-green-200 text-green-800' : 'bg-red-200 text-red-700') : 'bg-slate-100 text-slate-400'}`}>
+          {letters[index]}
+        </span>
+        {label}
         {isAnswered && isCorrect && (
-          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-            <circle cx="9" cy="9" r="9" fill="#22c55e" />
-            <path d="M5 9l3 3 5-5" stroke="white" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="none" className="ml-auto flex-shrink-0" aria-hidden="true">
+            <circle cx="10" cy="10" r="10" fill="#22c55e" />
+            <path d="M6 10l3 3 5-5" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         )}
         {isAnswered && !isCorrect && (
-          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-            <circle cx="9" cy="9" r="9" fill="#ef4444" />
-            <path d="M6 6l6 6M12 6l-6 6" stroke="white" strokeWidth="1.8" strokeLinecap="round" />
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="none" className="ml-auto flex-shrink-0" aria-hidden="true">
+            <circle cx="10" cy="10" r="10" fill="#ef4444" />
+            <path d="M7 7l6 6M13 7l-6 6" stroke="white" strokeWidth="2" strokeLinecap="round" />
           </svg>
         )}
-        {label}
       </span>
     </motion.button>
   );
@@ -131,14 +152,13 @@ export const GameTeaser = () => {
   const [answeredCount, setAnsweredCount] = useState(0);
   const [statuses, setStatuses] = useState<Record<string, QuizStatus>>({});
   const [isComplete, setIsComplete] = useState(false);
-  // Initialize options with the helper function - no useEffect needed
   const [options] = useState(generateShuffledOptions);
+  const [streak, setStreak] = useState(0);
 
   const currentItem = level1.items[currentIndex];
   const currentStatus = statuses[currentItem?.id] ?? 'unanswered';
   const isAnswered = currentStatus !== 'unanswered';
 
-  // Cleanup timer on unmount
   useEffect(() => {
     return () => {
       if (timerRef.current) clearTimeout(timerRef.current);
@@ -168,60 +188,158 @@ export const GameTeaser = () => {
     setStatuses((prev) => ({ ...prev, [currentItem.id]: isCorrect ? 'correct' : 'incorrect' }));
     if (isCorrect) {
       setAnsweredCount((prev) => prev + 1);
-      timerRef.current = setTimeout(handleNext, 700);
+      setStreak((prev) => prev + 1);
+      timerRef.current = setTimeout(handleNext, 600);
+    } else {
+      setStreak(0);
     }
   };
 
   const progressPercent = (answeredCount / level1.items.length) * 100;
 
   return (
-    <section id="game" className="bg-[#F8FAFC] py-24 lg:py-32">
-      <div className="max-w-7xl mx-auto px-6 lg:px-12">
-        <div className="text-center max-w-2xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 mb-5">
-            <span className="w-1 h-4 bg-[#E86B1C] rounded-full" aria-hidden="true" />
-            <span className="text-[#E86B1C] font-semibold text-sm tracking-widest uppercase">
-              Try It Yourself
-            </span>
-          </div>
-          <h2
-            className="text-[#0A1628] font-extrabold leading-tight tracking-tight"
-            style={{ fontSize: 'clamp(2rem, 4.5vw, 3.25rem)' }}
+    <section id="game" className="bg-[#F8FAFC] py-16 lg:py-20 overflow-hidden">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Header with image split - compact */}
+        <div className="grid lg:grid-cols-5 gap-8 lg:gap-12 items-center mb-8 lg:mb-10">
+          {/* Left - Image (smaller, compact) */}
+          <motion.div
+            variants={scaleUp}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0 }}
+            className="relative lg:col-span-2 order-2 lg:order-1"
           >
-            HOW MUCH SWAHILI
-            <br />
-            <span className="text-[#E86B1C]">DO YOU KNOW?</span>
-          </h2>
-          <p className="mt-5 text-slate-500 text-lg leading-relaxed">
-            A quick two-minute taste of what every lesson feels like — for
-            kids and adults alike.
-          </p>
+            <div className="relative aspect-[16/9] rounded-2xl overflow-hidden bg-[#0A1628] border border-slate-200 shadow-md">
+              <Image
+                src="/coach-poster.jpg"
+                alt="Children learning Swahili through fun games"
+                fill
+                className="object-cover"
+                priority
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0A1628]/60 via-transparent to-transparent" />
+              <div className="absolute bottom-3 left-3 right-3">
+                <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full px-3 py-1">
+                  <span className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse" />
+                  <span className="text-white/90 text-[10px] font-medium">Play & Learn · 3 Rounds</span>
+                </div>
+              </div>
+              {streak > 1 && (
+                <div className="absolute top-3 right-3 bg-white/10 backdrop-blur-sm border border-white/20 rounded-xl px-3 py-1.5 text-center">
+                  <p className="text-white/60 text-[8px] font-medium uppercase tracking-wider">Streak</p>
+                  <p className="text-white font-extrabold text-lg">🔥{streak}</p>
+                </div>
+              )}
+            </div>
+          </motion.div>
+
+          {/* Right - Text (compact) */}
+          <div className="lg:col-span-3 order-1 lg:order-2">
+            <motion.div
+              variants={fadeUp}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0 }}
+              className="inline-flex items-center gap-2 mb-2"
+            >
+              <span className="w-1 h-3 bg-[#E86B1C] rounded-full" aria-hidden="true" />
+              <span className="text-[#E86B1C] font-semibold text-[10px] tracking-widest uppercase">
+                Try It Yourself
+              </span>
+            </motion.div>
+
+            <motion.h2
+              variants={fadeUp}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.06 }}
+              className="text-[#0A1628] font-extrabold leading-tight tracking-tight"
+              style={{ fontSize: 'clamp(1.5rem, 3vw, 2.5rem)' }}
+            >
+              HOW MUCH SWAHILI
+              <br />
+              <span className="text-[#E86B1C]">DO YOU KNOW?</span>
+            </motion.h2>
+
+            <motion.p
+              variants={fadeUp}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.12 }}
+              className="mt-1 text-slate-500 text-sm leading-relaxed max-w-md"
+            >
+              Match the emoji to its Swahili word. Three rounds. One minute.
+            </motion.p>
+
+            {/* Mini progress indicator */}
+            <motion.div
+              variants={fadeUp}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.18 }}
+              className="mt-3 flex items-center gap-2"
+            >
+              {level1.items.map((_, i) => (
+                <div
+                  key={i}
+                  className={`h-1.5 rounded-full transition-all duration-500 ${
+                    i < answeredCount
+                      ? 'w-6 bg-[#E86B1C]'
+                      : i === answeredCount && !isComplete
+                      ? 'w-6 bg-[#E86B1C] animate-pulse'
+                      : 'w-4 bg-slate-200'
+                  }`}
+                />
+              ))}
+            </motion.div>
+          </div>
         </div>
 
-        <div className="max-w-lg mx-auto">
-          <div className="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-sm">
+        {/* Game Card - Compact */}
+        <motion.div
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+          transition={{ duration: 0.5, delay: 0.2 }}
+          className="max-w-md mx-auto"
+        >
+          <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
 
             {!isComplete && (
-              <div className="px-6 pt-6">
-                <div className="flex items-center justify-between mb-2">
-                  <span className="text-xs font-semibold text-slate-500 uppercase tracking-wide">
-                    {level1.title}
-                  </span>
-                  <span className="text-xs font-bold text-[#E86B1C]">
+              <div className="px-5 pt-4 pb-2">
+                <div className="flex items-center justify-between mb-1.5">
+                  <div className="flex items-center gap-2">
+                    <span className="text-[10px] font-semibold text-slate-500 uppercase tracking-wide">
+                      {level1.title}
+                    </span>
+                    {streak > 1 && (
+                      <span className="inline-flex items-center gap-1 bg-orange-50 text-[#E86B1C] text-[8px] font-bold px-2 py-0.5 rounded-full border border-orange-200">
+                        🔥 {streak}
+                      </span>
+                    )}
+                  </div>
+                  <span className="text-[10px] font-bold text-[#E86B1C]">
                     {answeredCount}/{level1.items.length}
                   </span>
                 </div>
-                <div className="h-2 bg-slate-100 rounded-full overflow-hidden">
+                <div className="h-1.5 bg-slate-100 rounded-full overflow-hidden">
                   <motion.div
-                    className="h-full bg-[#E86B1C] rounded-full"
+                    className="h-full bg-gradient-to-r from-[#E86B1C] to-[#FF9F00] rounded-full"
                     animate={{ width: `${progressPercent}%` }}
-                    transition={{ duration: 0.4 }}
+                    transition={{ duration: 0.4, ease: 'easeInOut' }}
                   />
                 </div>
               </div>
             )}
 
-            <div className="p-6">
+            <div className="p-5">
               <AnimatePresence mode="wait">
                 {isComplete ? (
                   <SuccessScreen key="success" />
@@ -233,27 +351,37 @@ export const GameTeaser = () => {
                       allowTouchMove={false}
                       onSwiper={(swiper) => { swiperRef.current = swiper; }}
                       style={{ '--swiper-pagination-color': '#E86B1C' } as React.CSSProperties}
-                      className="!pb-8"
+                      className="!pb-6"
                     >
                       {level1.items.map((item) => (
                         <SwiperSlide key={item.id}>
-                          <div className="flex flex-col items-center mb-8">
-                            <div className="w-36 h-36 rounded-3xl bg-[#F8FAFC] border border-slate-200 flex items-center justify-center mb-4">
-                              <span className="text-7xl select-none" role="img" aria-label={item.english}>
+                          <div className="flex flex-col items-center mb-4">
+                            <motion.div
+                              key={item.id}
+                              initial={{ scale: 0.9, rotate: -5 }}
+                              animate={{ scale: 1, rotate: 0 }}
+                              transition={{ type: 'spring', stiffness: 400, damping: 20 }}
+                              className="w-28 h-28 rounded-2xl bg-gradient-to-br from-[#F8FAFC] to-white border border-slate-200 shadow-sm flex items-center justify-center mb-2"
+                            >
+                              <span className="text-6xl select-none" role="img" aria-label={item.english}>
                                 {item.emoji}
                               </span>
-                            </div>
-                            <p className="text-slate-500 text-sm font-medium">What is this in Swahili?</p>
+                            </motion.div>
+                            <p className="text-slate-500 text-xs font-medium">
+                              What is this in Swahili?
+                            </p>
+                            <p className="text-slate-300 text-[10px] mt-0.5">Tap the correct answer</p>
                           </div>
                         </SwiperSlide>
                       ))}
                     </Swiper>
 
-                    <div className="flex flex-col gap-3">
-                      {currentOptions.map((opt) => (
+                    <div className="flex flex-col gap-2">
+                      {currentOptions.map((opt, idx) => (
                         <QuizOption
                           key={opt}
                           label={opt}
+                          index={idx}
                           isCorrect={opt === currentItem.swahili}
                           status={
                             isAnswered
@@ -278,20 +406,45 @@ export const GameTeaser = () => {
                           animate="animate"
                           exit="exit"
                           transition={{ duration: 0.3 }}
-                          className="mt-5"
+                          className="mt-3"
                         >
-                          <Button variant="secondary" size="md" fullWidth onClick={handleNext}>
-                            {currentIndex + 1 < level1.items.length ? 'Next word' : 'See results'}
+                          <Button
+                            variant="secondary"
+                            size="sm"
+                            fullWidth
+                            onClick={handleNext}
+                            rightIcon={
+                              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                <path d="M3 8h10M8 3l5 5-5 5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                              </svg>
+                            }
+                          >
+                            {currentIndex + 1 < level1.items.length ? 'Next Word' : 'See Results'}
                           </Button>
                         </motion.div>
                       )}
                     </AnimatePresence>
+
+                    {!isAnswered && (
+                      <p className="text-center text-slate-400 text-[10px] mt-3">
+                        💡 Think about Kenyan food & daily life
+                      </p>
+                    )}
+                    {isAnswered && currentStatus === 'correct' && (
+                      <motion.p
+                        initial={{ opacity: 0, y: 4 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        className="text-center text-green-600 text-xs font-semibold mt-3"
+                      >
+                        ✅ Correct! Moving to next...
+                      </motion.p>
+                    )}
                   </motion.div>
                 )}
               </AnimatePresence>
             </div>
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

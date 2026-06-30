@@ -17,27 +17,28 @@ interface AudienceImage {
   rate?: string;
 }
 
+// NOTE: image paths are placeholders — swap in real, permission-cleared photos
 const AUDIENCES: AudienceImage[] = [
   {
     src: '/coach-poster.jpg',
-    alt: 'Child taking a live Swahili lesson online',
-    label: 'Children, Ages 6–18',
-    description: 'Fun, interactive lessons designed for young learners. Games, songs, and cultural activities.',
-    rate: '$20 / session',
-  },
-  {
-    src: '/coach-poster.jpg',
-    alt: 'Adult learner practising Swahili online',
-    label: 'Adult Learners',
-    description: 'Flexible scheduling for busy professionals. Real conversations from day one.',
+    alt: 'Diplomat learning Swahili for a posting in Kenya',
+    label: 'Diplomats',
+    description: 'Practical, professional Swahili for diplomatic postings and official engagements in Kenya.',
     rate: '$30 / session',
   },
   {
     src: '/coach-poster.jpg',
-    alt: 'Diaspora family reconnecting with Swahili',
-    label: 'Diaspora Families',
-    description: 'Reconnect with your roots. Custom family packages for 2+ learners.',
-    rate: 'Custom pricing',
+    alt: 'Foreign spouse practising Swahili online',
+    label: 'Foreign Spouses',
+    description: 'Conversational Swahili for navigating daily life, family, and community in Kenya.',
+    rate: '$30 / session',
+  },
+  {
+    src: '/coach-poster.jpg',
+    alt: 'Diaspora-born child learning Swahili and African heritage',
+    label: 'Diaspora-Born Children',
+    description: 'For children with African roots growing up abroad — language, culture, and connection to home.',
+    rate: '$20 / session',
   },
 ];
 
@@ -54,34 +55,26 @@ const AudienceCard = ({ src, alt, label, description, rate }: AudienceCardProps)
 
   return (
     <div className="relative rounded-3xl overflow-hidden border border-slate-200 group bg-[#0A1628]">
-      {/* Image */}
       <div className="relative aspect-[4/5] transition-transform duration-700 group-hover:scale-105">
         <Image src={src} alt={alt} fill className="object-cover" />
-        {/* Dark overlay - subtle always, stronger on hover */}
         <div className="absolute inset-0 bg-gradient-to-t from-[#0A1628] via-[#0A1628]/30 to-transparent opacity-60 group-hover:opacity-90 transition-opacity duration-500" />
       </div>
 
-      {/* Bottom label - always visible */}
       <div className="absolute bottom-0 left-0 right-0 px-5 py-4 bg-gradient-to-t from-[#0A1628] to-transparent">
         <p className="text-white font-semibold text-sm">{label}</p>
       </div>
 
-      {/* Slide-up overlay - comes from bottom to 50% height on hover */}
-      <div className="absolute bottom-0 left-0 right-0 h-[50%] translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] bg-gradient-to-t from-[#0A1628] via-[#0A1628]/95 to-transparent flex flex-col justify-center items-center p-6">
+      <div className="absolute bottom-0 left-0 right-0 h-[55%] translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] bg-gradient-to-t from-[#0A1628] via-[#0A1628]/95 to-transparent flex flex-col justify-center items-center p-6">
         <div className="text-center">
-          {/* Rate badge */}
           {rate && (
             <div className="inline-block bg-[#E86B1C] text-white font-bold text-xs px-3 py-1 rounded-full mb-2">
               {rate}
             </div>
           )}
-
-          {/* Description */}
           <p className="text-white/90 text-sm leading-relaxed mb-4 line-clamp-3">
-            {description || 'Personalized Swahili lessons with a native Kenyan tutor.'}
+            {description || 'Personalised Swahili lessons with a native Kenyan tutor.'}
           </p>
 
-          {/* WhatsApp booking button */}
           <a
             href={whatsappUrl}
             target="_blank"
@@ -119,23 +112,22 @@ export const WhoWeServe = () => {
             >
               FOR EVERY AGE,
               <br />
-              <span className="text-[#E86B1C]">EVERY LEVEL.</span>
+              <span className="text-[#E86B1C]">EVERY BACKGROUND.</span>
             </h2>
           </div>
 
-          <Button 
-            as="a" 
-            href={whatsappUrl} 
-            target="_blank" 
-            rel="noopener noreferrer" 
-            variant="secondary" 
+          <Button
+            as="a"
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            variant="secondary"
             size="lg"
           >
             Talk To Divinar
           </Button>
         </div>
 
-        {/* Mobile — swiper */}
         <div className="sm:hidden">
           <Swiper
             modules={[Pagination]}
@@ -153,7 +145,6 @@ export const WhoWeServe = () => {
           </Swiper>
         </div>
 
-        {/* Desktop — grid */}
         <div className="hidden sm:grid sm:grid-cols-3 gap-6">
           {AUDIENCES.map((item, index) => (
             <motion.div
@@ -168,7 +159,6 @@ export const WhoWeServe = () => {
           ))}
         </div>
 
-        {/* Bottom info - matching the flyer */}
         <div className="mt-12 grid grid-cols-1 sm:grid-cols-3 gap-4 p-6 bg-[#F8FAFC] rounded-3xl border border-slate-200">
           <div className="flex items-center gap-4">
             <div className="w-10 h-10 rounded-full bg-[#E86B1C]/10 flex items-center justify-center flex-shrink-0">
@@ -203,8 +193,8 @@ export const WhoWeServe = () => {
               </svg>
             </div>
             <div>
-              <p className="text-[#0A1628] text-xs font-semibold">Native Kenyan Tutors</p>
-              <p className="text-slate-500 text-xs">Learn from authentic voices</p>
+              <p className="text-[#0A1628] text-xs font-semibold">Native Kenyan Tutor</p>
+              <p className="text-slate-500 text-xs">Learn from an authentic voice</p>
             </div>
           </div>
         </div>

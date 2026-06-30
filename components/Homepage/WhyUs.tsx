@@ -5,7 +5,6 @@ import Image from 'next/image';
 import { Button } from '@/components/ui/Button';
 import { WHATSAPP_PHONE, buildWhatsAppUrl, WHATSAPP_MESSAGES } from '@/constants/gameData';
 
-// Simple variants - NO transition inside
 const fadeUp = {
   hidden: { opacity: 0, y: 20 },
   visible: { opacity: 1, y: 0 },
@@ -23,20 +22,20 @@ interface ChecklistItemProps {
 const ChecklistItem = ({ label }: ChecklistItemProps) => (
   <div className="flex items-center gap-3">
     <span
-      className="flex-shrink-0 w-6 h-6 rounded-full bg-blue-50 flex items-center justify-center"
+      className="flex-shrink-0 w-6 h-6 rounded-full bg-orange-50 flex items-center justify-center"
       aria-hidden="true"
     >
       <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
-        <path d="M2 6.5l3 3 6-6" stroke="#004AAD" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M2 6.5l3 3 6-6" stroke="#E86B1C" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
     </span>
-    <span className="text-[#0F172A] font-semibold text-sm">{label}</span>
+    <span className="text-[#0A1628] font-semibold text-sm">{label}</span>
   </div>
 );
 
 const WHY_US_ITEMS = [
-  'Native Kenyan Coaches',
-  'Child-Friendly Curriculum',
+  'Native Kenyan Tutor',
+  'Kids & Adults Welcome',
   'Flexible Scheduling',
   'Real Conversation Practice',
 ] as const;
@@ -49,7 +48,6 @@ export const WhyUs = () => {
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
         <div className="grid lg:grid-cols-2 gap-16 lg:gap-20 items-center">
 
-          {/* Image */}
           <motion.div
             variants={fadeIn}
             initial="hidden"
@@ -61,31 +59,25 @@ export const WhyUs = () => {
             <div className="relative aspect-[4/5] rounded-3xl overflow-hidden bg-[#F8FAFC] border border-slate-200">
               <Image
                 src="/coach-poster.jpg"
-                alt="Child practising Swahili in a live online lesson"
+                alt="Divinar Nyangarisa, native Kenyan Swahili tutor"
                 fill
                 className="object-cover"
               />
             </div>
             <div className="absolute -bottom-6 -right-6 hidden sm:flex bg-white rounded-2xl border border-slate-200 shadow-lg p-5 items-center gap-4">
-              <div className="flex -space-x-2" aria-hidden="true">
-                {['SK', 'JO', 'PM'].map((initials, i) => (
-                  <div
-                    key={initials}
-                    className="w-8 h-8 rounded-full border-2 border-white flex items-center justify-center text-white text-[10px] font-bold"
-                    style={{ backgroundColor: i % 2 === 0 ? '#004AAD' : '#FF9F00' }}
-                  >
-                    {initials}
-                  </div>
-                ))}
+              <div className="w-11 h-11 rounded-full bg-[#0A1628] flex items-center justify-center flex-shrink-0">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E86B1C" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="8" r="4" />
+                  <path d="M4 21c0-4 4-6 8-6s8 2 8 6" />
+                </svg>
               </div>
               <div>
-                <p className="text-[#0F172A] font-bold text-sm">480+ Children</p>
-                <p className="text-slate-500 text-xs">learning right now</p>
+                <p className="text-[#0A1628] font-bold text-sm">Children & Adults</p>
+                <p className="text-slate-500 text-xs">currently enrolled</p>
               </div>
             </div>
           </motion.div>
 
-          {/* Copy */}
           <div className="order-1 lg:order-2">
             <motion.p
               variants={fadeUp}
@@ -93,7 +85,7 @@ export const WhyUs = () => {
               whileInView="visible"
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0 }}
-              className="text-[#004AAD] font-semibold text-sm tracking-widest uppercase mb-4"
+              className="text-[#E86B1C] font-semibold text-sm tracking-widest uppercase mb-4"
             >
               Fast. Personal. Fully Online.
             </motion.p>
@@ -104,12 +96,12 @@ export const WhyUs = () => {
               whileInView="visible"
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.08 }}
-              className="text-[#0F172A] font-extrabold leading-tight tracking-tight"
+              className="text-[#0A1628] font-extrabold leading-tight tracking-tight"
               style={{ fontSize: 'clamp(2rem, 4.5vw, 3.25rem)' }}
             >
-              EVERYTHING YOUR CHILD
+              EVERYTHING YOU NEED
               <br />
-              <span className="text-[#004AAD]">NEEDS TO SPEAK SWAHILI.</span>
+              <span className="text-[#E86B1C]">TO SPEAK SWAHILI.</span>
             </motion.h2>
 
             <motion.p
@@ -120,9 +112,9 @@ export const WhyUs = () => {
               transition={{ duration: 0.6, delay: 0.16 }}
               className="mt-6 text-slate-500 text-lg leading-relaxed max-w-lg"
             >
-              No apps to download, no classrooms to drive to. Just a native
-              Kenyan coach, a child-friendly curriculum, and a screen — fast,
-              reliable, and fully online.
+              No apps to download, no classroom to commute to. Just a native
+              Kenyan tutor, a curriculum built around your goals, and a
+              screen — for children and adults alike.
             </motion.p>
 
             <motion.div
@@ -147,14 +139,14 @@ export const WhyUs = () => {
               className="mt-10 flex flex-col sm:flex-row gap-6 items-start sm:items-center"
             >
               <Button as="a" href={whatsappUrl} target="_blank" rel="noopener noreferrer" variant="primary" size="lg">
-                Learn More
+                Enrol Now
               </Button>
 
               <a
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-3 text-[#0F172A] font-semibold text-base hover:text-[#004AAD] transition-colors"
+                className="flex items-center gap-3 text-[#0A1628] font-semibold text-base hover:text-[#E86B1C] transition-colors"
               >
                 <span className="w-11 h-11 rounded-full bg-[#F8FAFC] border border-slate-200 flex items-center justify-center">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="#22c55e" aria-hidden="true">
