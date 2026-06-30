@@ -50,7 +50,7 @@ export const Footer = () => {
             </p>
           </div>
 
-          {/* Quick links */}
+          {/* Quick links /////*/}
           <div>
             <p className="text-white font-bold text-sm uppercase tracking-widest mb-5">
               Quick Links
