@@ -58,7 +58,7 @@ const VideoModal = ({ isOpen, onClose }: VideoModalProps) => (
             autoPlay
             playsInline
             className="absolute inset-0 w-full h-full"
-            poster="/divinar-portrait.jpg"
+            poster="/coach-poster.jpg"
           />
         </motion.div>
       </motion.div>

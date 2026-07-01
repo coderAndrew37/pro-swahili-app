@@ -10,6 +10,7 @@ import {
   PHONE_KE,
   CONTACT_EMAIL,
 } from '@/constants/gameData';
+import { CTASection } from '@/components/Homepage/CTA';
 
 export const metadata: Metadata = {
   title: 'How Swahili Lessons Work | Divinar Nyangarisa — Online Swahili Tutor',
@@ -624,80 +625,7 @@ export default function HowItWorksPage() {
           </div>
         </section>
 
-        {/* ── FINAL CTA ────────────────────────────────────────── */}
-        <section className="relative py-28 lg:py-36 overflow-hidden">
-          <div className="absolute inset-0 z-0">
-            <Image
-              src="/coach-poster.jpg"
-              alt="Online Swahili lesson in progress"
-              fill
-              className="object-cover"
-            />
-            <div className="absolute inset-0 bg-[#0A1628]/75" />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#0A1628]/90 via-[#0A1628]/60 to-transparent" />
-          </div>
-
-          <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-12">
-            <div className="max-w-2xl">
-              <h2
-                className="text-white font-extrabold leading-tight tracking-tight mb-5"
-                style={{ fontSize: 'clamp(2rem, 4.5vw, 3.25rem)' }}
-              >
-                STILL HAVE QUESTIONS?
-                <br />
-                <span className="text-[#E86B1C]">JUST ASK DIVINAR.</span>
-              </h2>
-              <p className="text-slate-300 text-lg leading-relaxed mb-10">
-                Message her on WhatsApp before you book — she&apos;ll answer
-                scheduling, payment, or curriculum questions directly.
-              </p>
-
-              <div className="flex flex-col sm:flex-row gap-4 items-start">
-                <Button
-                  as="a"
-                  href={whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  variant="primary"
-                  size="xl"
-                >
-                  Chat on WhatsApp
-                </Button>
-                <div className="flex flex-col gap-1.5">
-                  <a
-                    href={`tel:${PHONE_KE.replace(/\s/g, '')}`}
-                    className="text-slate-300 hover:text-white font-semibold text-base underline underline-offset-4 transition-colors"
-                  >
-                    {PHONE_KE}
-                  </a>
-                  <a
-                    href="tel:+12054177673"
-                    className="text-slate-400 hover:text-white text-sm underline underline-offset-4 transition-colors"
-                  >
-                    +1 (205) 417-7673
-                  </a>
-                </div>
-              </div>
-
-              <div className="mt-10 pt-8 border-t border-white/10">
-                <Link
-                  href="/"
-                  className="inline-flex items-center gap-2 text-slate-400 hover:text-white text-sm font-medium transition-colors"
-                >
-                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                    <path d="M10 4L6 8l4 4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                  Back to homepage
-                </Link>
-              </div>
-            </div>
-          </div>
-
-          <div
-            className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-[#E86B1C] to-transparent opacity-30"
-            aria-hidden="true"
-          />
-        </section>
+      <CTASection/>
       </div>
     </>
   );

@@ -235,7 +235,6 @@ export const Pricing = () => {
 
         <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 mt-12 text-slate-500 text-sm">
           <a href={`tel:${PHONE_KE}`} className="hover:text-[#E86B1C] transition-colors font-medium">{PHONE_KE}</a>
-          <a href="tel:+12054177673" className="hover:text-[#E86B1C] transition-colors font-medium">+1 (205) 417-7673</a>
           <a href={`mailto:${CONTACT_EMAIL}`} className="hover:text-[#E86B1C] transition-colors font-medium">{CONTACT_EMAIL}</a>
         </div>
       </div>

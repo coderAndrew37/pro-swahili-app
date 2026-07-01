@@ -5,6 +5,9 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import { buildWhatsAppUrl, WHATSAPP_MESSAGES } from '@/constants/gameData';
+import { PHONE_NUMBER } from '@/constants/contactDetails';
+
+const phoneNumber = PHONE_NUMBER; 
 
 const NAV_LINKS = [
   { label: 'How It Works', href: '/how-it-works' },

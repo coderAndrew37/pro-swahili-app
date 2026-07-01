@@ -106,9 +106,7 @@ export const Footer = () => {
                 >
                   {PHONE_KE}
                 </a>
-                <a href="tel:+12054177673" className="hover:text-white transition-colors">
-                  +1 (205) 417-7673
-                </a>
+              
                 <a
                   href={`mailto:${CONTACT_EMAIL}`}
                   className="hover:text-white transition-colors break-all"

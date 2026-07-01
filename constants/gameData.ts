@@ -4,14 +4,14 @@ import type {
   Testimonial,
   RoadmapStep,
 } from '@/types/game';
+import { WHATSAPP_NUMBER } from './contactDetails';
 
-export const WHATSAPP_PHONE = '254700000000';
-
+export const WHATSAPP_PHONE = WHATSAPP_NUMBER
 export const WHATSAPP_MESSAGES = {
   level1Complete:
-    'Habari! I just completed Level 1 of the Swahili game and I want to book a free trial lesson!',
+    'Habari! I just completed Level 1 of the Swahili game and I want to book a  lesson!',
   level3Lock:
-    'Habari! I want to unlock Level 3 and claim my free live coaching session!',
+    'Habari! I want to unlock Level 3 and book a live coaching session!',
   general: 'Habari! I am interested in learning Swahili with a native coach.',
 } as const;
 
@@ -25,7 +25,7 @@ export const GAME_LEVELS: readonly GameLevel[] = [
     mechanic: 'carousel',
     unlockMessage:
       'Hongera! You recognise Kenyan food like a local. Ready for the next challenge?',
-    ctaLabel: 'Book a Free Lesson',
+    ctaLabel: 'Book Your Coaching Session',
     items: [
       {
         id: 'embe',
@@ -101,7 +101,7 @@ export const GAME_LEVELS: readonly GameLevel[] = [
     mechanic: '3d-flip',
     unlockMessage:
       'Bora kabisa! You are speaking Swahili like a true Mkenya!',
-    ctaLabel: 'Claim Free Trial',
+    ctaLabel: 'Book Your Coaching Session',
     items: [
       {
         id: 'kula',
