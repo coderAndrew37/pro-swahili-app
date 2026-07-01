@@ -61,27 +61,41 @@ const SuccessScreen = () => {
       transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
       className="flex flex-col items-center justify-center text-center py-8 px-4"
     >
-      <div className="w-16 h-16 rounded-full bg-gradient-to-br from-[#E86B1C] to-[#FF9F00] flex items-center justify-center mb-4 shadow-lg shadow-orange-200/50">
+      <div className="w-16 h-16 rounded-full bg-gradient-to-br from-[#E86B1C] to-orange-400 flex items-center justify-center mb-4 shadow-lg shadow-orange-200/50">
         <svg width="32" height="32" viewBox="0 0 44 44" fill="none">
           <path d="M12 22l7 7 13-13" stroke="white" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       </div>
 
-      <span className="inline-block bg-orange-50 text-[#E86B1C] text-[10px] font-bold tracking-wide uppercase px-3 py-1 rounded-full border border-orange-200 mb-3">
-        ⚡ Round Complete!
+      <span className="inline-flex items-center gap-1.5 bg-orange-50 text-[#E86B1C] text-[10px] font-bold tracking-wide uppercase px-3 py-1 rounded-full border border-orange-200 mb-3">
+        <svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true">
+          <path d="M5 0C4.4 1 4 2.5 4 3.8c-1-.2-1.5-1.2-1.3-2.5C1.8 2 1 3.6 1.5 5c.4 2 2 3.2 3.5 3.2S8.1 7 8.5 5C9 3.6 8.2 2 7.3 1.3c.2 1.3-.3 2.3-1.3 2.5C6 2.5 5.6 1 5 0z" />
+        </svg>
+        Round Complete!
       </span>
+
       <h3 className="text-[#0A1628] font-extrabold text-2xl leading-tight mb-2">
-        Hongera! 🎉
+        Hongera!
       </h3>
       <p className="text-slate-500 text-sm leading-relaxed max-w-sm">
         {level1.unlockMessage}
       </p>
 
       <div className="mt-6 flex flex-col sm:flex-row gap-3 items-center">
-        <Button as="a" href={whatsappUrl} target="_blank" rel="noopener noreferrer" variant="primary" size="md">
-          Book a Free Lesson
+        <Button
+          as="a"
+          href={whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          variant="primary"
+          size="md"
+        >
+          Book a Lesson
         </Button>
-        <Link href="/games?level=2" className="text-[#E86B1C] font-semibold text-sm hover:underline underline-offset-4">
+        <Link
+          href="/games?level=2"
+          className="text-[#E86B1C] font-semibold text-sm hover:underline underline-offset-4"
+        >
           Try Level 2 →
         </Link>
       </div>
@@ -226,12 +240,17 @@ export const GameTeaser = () => {
                   <span className="text-white/90 text-[10px] font-medium">Play & Learn · 3 Rounds</span>
                 </div>
               </div>
-              {streak > 1 && (
-                <div className="absolute top-3 right-3 bg-white/10 backdrop-blur-sm border border-white/20 rounded-xl px-3 py-1.5 text-center">
-                  <p className="text-white/60 text-[8px] font-medium uppercase tracking-wider">Streak</p>
-                  <p className="text-white font-extrabold text-lg">🔥{streak}</p>
-                </div>
-              )}
+             {streak > 1 && (
+  <div className="absolute top-3 right-3 bg-white/10 backdrop-blur-sm border border-white/20 rounded-xl px-3 py-1.5 text-center">
+    <p className="text-white/60 text-[8px] font-medium uppercase tracking-wider">Streak</p>
+    <p className="text-white font-extrabold text-lg flex items-center justify-center gap-1">
+      <svg width="14" height="14" viewBox="0 0 10 10" fill="#E86B1C" aria-hidden="true">
+        <path d="M5 0C4.4 1 4 2.5 4 3.8c-1-.2-1.5-1.2-1.3-2.5C1.8 2 1 3.6 1.5 5c.4 2 2 3.2 3.5 3.2S8.1 7 8.5 5C9 3.6 8.2 2 7.3 1.3c.2 1.3-.3 2.3-1.3 2.5C6 2.5 5.6 1 5 0z" />
+      </svg>
+      {streak}
+    </p>
+  </div>
+)}
             </div>
           </motion.div>
 
@@ -319,11 +338,14 @@ export const GameTeaser = () => {
                     <span className="text-[10px] font-semibold text-slate-500 uppercase tracking-wide">
                       {level1.title}
                     </span>
-                    {streak > 1 && (
-                      <span className="inline-flex items-center gap-1 bg-orange-50 text-[#E86B1C] text-[8px] font-bold px-2 py-0.5 rounded-full border border-orange-200">
-                        🔥 {streak}
-                      </span>
-                    )}
+                   {streak > 1 && (
+  <span className="inline-flex items-center gap-1 bg-orange-50 text-[#E86B1C] text-[8px] font-bold px-2 py-0.5 rounded-full border border-orange-200">
+    <svg width="8" height="8" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true">
+      <path d="M5 0C4.4 1 4 2.5 4 3.8c-1-.2-1.5-1.2-1.3-2.5C1.8 2 1 3.6 1.5 5c.4 2 2 3.2 3.5 3.2S8.1 7 8.5 5C9 3.6 8.2 2 7.3 1.3c.2 1.3-.3 2.3-1.3 2.5C6 2.5 5.6 1 5 0z" />
+    </svg>
+    {streak}
+  </span>
+)}
                   </div>
                   <span className="text-[10px] font-bold text-[#E86B1C]">
                     {answeredCount}/{level1.items.length}
@@ -426,18 +448,22 @@ export const GameTeaser = () => {
                     </AnimatePresence>
 
                     {!isAnswered && (
-                      <p className="text-center text-slate-400 text-[10px] mt-3">
-                        💡 Think about Kenyan food & daily life
-                      </p>
+                     <p className="text-center text-slate-400 text-[10px] mt-3">
+  Think about Kenyan food &amp; daily life
+</p>
                     )}
                     {isAnswered && currentStatus === 'correct' && (
                       <motion.p
-                        initial={{ opacity: 0, y: 4 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        className="text-center text-green-600 text-xs font-semibold mt-3"
-                      >
-                        ✅ Correct! Moving to next...
-                      </motion.p>
+  initial={{ opacity: 0, y: 4 }}
+  animate={{ opacity: 1, y: 0 }}
+  className="text-center text-green-600 text-xs font-semibold mt-3 flex items-center justify-center gap-1.5"
+>
+  <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+    <circle cx="6" cy="6" r="6" fill="#22c55e" />
+    <path d="M3 6l2.5 2.5 3.5-3.5" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+  Correct! Moving to next...
+</motion.p>
                     )}
                   </motion.div>
                 )}

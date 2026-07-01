@@ -1,4 +1,3 @@
-import { BlogSection } from '@/components/Homepage/BlogSection';
 import { Classroom } from '@/components/Homepage/Classroom';
 import { CTASection } from '@/components/Homepage/CTA';
 import { FAQ } from '@/components/Homepage/FAQ';
@@ -115,7 +114,7 @@ export default function HomePage() {
 <WhoWeServe />
 <Pricing />
 <Testimonials />
-<BlogSection />
+{/* <BlogSection /> */}
 <FAQ />
 <CTASection />
       </main>

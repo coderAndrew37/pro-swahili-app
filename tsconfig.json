@@ -29,6 +29,6 @@
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts",
     "**/*.mts"
-,     "app/who-we-serve"  ],
+,     "app/who-we-serve", "next-sitemap.config.mjs"  ],
   "exclude": ["node_modules"]
 }

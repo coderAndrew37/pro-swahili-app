@@ -12,8 +12,8 @@ const QUICK_LINKS = [
 ] as const;
 
 const LEGAL_LINKS = [
-  { label: 'Privacy Policy', href: '/privacy' },
-  { label: 'Terms of Use', href: '/terms' },
+  { label: 'Privacy Policy', href: '/privacy-policy' },
+  { label: 'Terms of Use', href: '/terms-of-service' },
 ] as const;
 
 const WhatsAppIcon = () => (
