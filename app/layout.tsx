@@ -1,49 +1,107 @@
-import { Footer } from '@/components/Shared/Footer';
-import { Navbar } from '@/components/Shared/Navbar';
-import { StickyCTA } from '@/components/Shared/StickyCTA';
-import type { Metadata } from 'next';
-import './globals.css';
+import type { Metadata, Viewport } from "next";
+import { Inter } from "next/font/google";
+import "./globals.css";
+import { SITE } from "@/lib/constants/site";
+
+import { Poppins, Roboto } from "next/font/google";
+
+const poppins = Poppins({
+  subsets: ["latin"],
+  weight: ["600", "700", "800"],
+  variable: "--font-poppins",
+  display: "swap",
+});
+const roboto = Roboto({
+  subsets: ["latin"],
+  weight: ["400", "500", "700"],
+  variable: "--font-roboto",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://divinarswahili.com'), // TODO: confirm domain with Divinar
+  metadataBase: new URL(SITE.url),
   title: {
-    default: 'Divinar Nyangarisa — Online Swahili Tutor | Kids & Adults',
-    template: '%s | Divinar Nyangarisa Swahili',
+    default:
+      "Swahili Lessons Online with a Native Kenyan Tutor | Swahili Platform",
+    template: "%s | Swahili Platform",
   },
-  description:
-    'Live 1-on-1 Swahili lessons for children and adults with Divinar Nyangarisa — native Kenyan tutor, translator, and transcriber. Beginners to advanced. Diplomats, foreign spouses, and diaspora families welcome.',
+  description: SITE.description,
   keywords: [
-    'online Swahili tutor',
-    'Swahili lessons for kids',
-    'Swahili lessons for adults',
-    'Swahili for diplomats',
-    'native Kenyan Swahili teacher',
-    'Swahili translation services',
-    'Divinar Nyangarisa',
+    "learn Swahili online",
+    "Swahili lessons",
+    "native Kenyan Swahili tutor",
+    "Swahili tutor online",
+    "Kiswahili lessons",
+    "Swahili for beginners",
+    "online Swahili classes",
+    "Swahili teacher Kenya",
   ],
+  authors: [{ name: SITE.name, url: SITE.url }],
+  creator: SITE.name,
+  publisher: SITE.name,
+  alternates: { canonical: "/" },
   openGraph: {
-    title: 'Divinar Nyangarisa — Online Swahili Tutor',
-    description:
-      'Live 1-on-1 Swahili lessons for children and adults. Native Kenyan tutor. Beginners to advanced.',
-    type: 'website',
-    locale: 'en_US',
+    type: "website",
+    url: SITE.url,
+    siteName: SITE.name,
+    title: "Swahili Lessons Online with a Native Kenyan Tutor",
+    description: SITE.description,
+    locale: SITE.locale,
+    images: [
+      {
+        url: "/og-image.jpg", // 1200×630 — create this
+        width: 1200,
+        height: 630,
+        alt: "Divinar, native Kenyan Swahili tutor, teaching online",
+      },
+    ],
   },
   twitter: {
-    card: 'summary_large_image',
-    title: 'Divinar Nyangarisa — Online Swahili Tutor',
-    description:
-      'Native Kenyan tutor offering live 1-on-1 Swahili lessons for kids and adults. Also translation & transcription.',
+    card: "summary_large_image",
+    site: SITE.twitter,
+    title: "Swahili Lessons Online with a Native Kenyan Tutor",
+    description: SITE.description,
+    images: ["/og-image.jpg"],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+  icons: {
+    icon: "/favicon.ico",
+    apple: "/apple-touch-icon.png",
   },
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b1220" },
+  ],
+  width: "device-width",
+  initialScale: 1,
+};
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
-    <html lang="en">
-      <body className="antialiased text-[#1A1A1A] bg-white">
-        <Navbar />
-        <main>{children}</main>
-        <Footer />
-        <StickyCTA />
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${poppins.variable} ${roboto.variable}`}
+    >
+      <body className="font-sans bg-surface text-ink antialiased">
+        {children}
       </body>
     </html>
   );

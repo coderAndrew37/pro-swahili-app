@@ -1,100 +1,138 @@
-import { Classroom } from '@/components/Homepage/Classroom';
-import { CTASection } from '@/components/Homepage/CTA';
-import { FAQ } from '@/components/Homepage/FAQ';
-import { GameTeaser } from '@/components/Homepage/GameTeaser';
-import { Hero } from '@/components/Homepage/Hero';
-import { Pricing } from '@/components/Homepage/Pricing';
-import { Roadmap } from '@/components/Homepage/Roadmap';
-import { Testimonials } from '@/components/Homepage/Testimonials';
-import { WhoWeServe } from '@/components/Homepage/WhoWeService';
-import { WhyUs } from '@/components/Homepage/WhyUs';
-import { StickyCTA } from '@/components/Shared/StickyCTA';
-import { CONTACT_EMAIL, WHATSAPP_PHONE } from '@/constants/gameData';
-import type { Metadata } from 'next';
+import type { Metadata } from "next";
+import { Hero } from "@/components/sections/Hero";
+import {
+  CONTACT_EMAIL,
+  SITE,
+  TUTOR,
+  WHATSAPP_PHONE,
+} from "@/lib/constants/site";
+import { Classroom } from "@/components/sections/Classroom";
+import { CTASection } from "@/components/sections/CTASection";
+import { FAQ } from "@/components/sections/FAQ";
+import { Pricing } from "@/components/sections/Pricing";
+import { Testimonials } from "@/components/sections/Testimonials";
+import { WhyUs } from "@/components/sections/Whyus";
+import { StickyCTA } from "@/components/Shared/StickyCTA";
+import { FAQ_ITEMS } from "@/constants/gameData";
+import { PLANS } from "@/lib/constants/pricing";
 
 export const metadata: Metadata = {
-  title: 'Swahili Platform — Learn Swahili with Native Kenyan Coaches',
+  // Homepage overrides the root title — more specific
+  title: "Learn Swahili Online with a Native Kenyan Tutor",
   description:
-    'Speak Swahili like a local. Live 1-on-1 sessions with native Nairobi coaches, interactive vocabulary games, and a personalised curriculum — from beginner to conversational in months.',
-  keywords: [
-    'learn Swahili',
-    'Swahili lessons online',
-    'native Swahili coach',
-    'Swahili for beginners',
-    'Kenya language lessons',
-    'online Swahili tutoring',
-  ],
+    "Live 1-on-1 Swahili lessons with Divinar, a native Kenyan tutor. Children & adults, beginner to advanced. From $20/session — book a free trial today.",
+  alternates: { canonical: "/" },
   openGraph: {
-    title: 'Swahili Platform — Learn Swahili with Native Kenyan Coaches',
+    title: "Learn Swahili Online with a Native Kenyan Tutor",
     description:
-      'Live coaching from Nairobi. Interactive games. Real conversations from lesson one.',
-    type: 'website',
-    locale: 'en_US',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Swahili Platform — Native-led Swahili Coaching',
-    description:
-      'From zero to conversational Swahili with live native coaches and interactive games.',
+      "Live 1-on-1 Swahili lessons with a native Kenyan tutor. Children & adults, beginner to advanced.",
+    url: "/",
+    images: ["/og-image.jpg"],
   },
 };
 
-const courseJsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'Course',
-  name: 'Conversational Swahili — Live Native Coaching',
-  description:
-    'A progressive live coaching programme taught by native Kenyan instructors. Covers vocabulary, grammar, pronunciation, and cultural context through personalised 1-on-1 sessions on Google Meet.',
-  provider: {
-    '@type': 'Organization',
-    name: 'Swahili Platform',
-    sameAs: `https://wa.me/${WHATSAPP_PHONE}`,
-  },
-  educationalLevel: 'Beginner to Intermediate',
-  teaches: [
-    'Swahili vocabulary',
-    'Swahili pronunciation',
-    'Swahili grammar',
-    'East African cultural context',
-    'Conversational fluency',
-  ],
-  inLanguage: 'sw',
-  availableLanguage: {
-    '@type': 'Language',
-    name: 'Swahili',
-    alternateName: 'Kiswahili',
-  },
-  courseMode: ['online', 'synchronous'],
-  hasCourseInstance: [
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    // 1. The business
     {
-      '@type': 'CourseInstance',
-      courseMode: 'online',
-      instructor: {
-        '@type': 'Person',
-        name: 'Native Kenyan Coach',
-        jobTitle: 'Swahili Language Instructor',
-        knowsAbout: 'Swahili language and East African culture',
-      },
-      courseSchedule: {
-        '@type': 'Schedule',
-        repeatFrequency: 'P1W',
-        repeatCount: 12,
+      "@type": "EducationalOrganization",
+      "@id": `${SITE.url}/#organization`,
+      name: SITE.name,
+      url: SITE.url,
+      logo: `${SITE.url}/logo.png`,
+      description: SITE.description,
+      email: CONTACT_EMAIL,
+      telephone: WHATSAPP_PHONE,
+      sameAs: [`https://wa.me/${WHATSAPP_PHONE.replace(/\D/g, "")}`],
+      contactPoint: {
+        "@type": "ContactPoint",
+        contactType: "customer service",
+        email: CONTACT_EMAIL,
+        telephone: WHATSAPP_PHONE,
+        availableLanguage: ["English", "Swahili"],
       },
     },
+    // 2. The website (enables sitelinks search box)
+    {
+      "@type": "WebSite",
+      "@id": `${SITE.url}/#website`,
+      url: SITE.url,
+      name: SITE.name,
+      publisher: { "@id": `${SITE.url}/#organization` },
+      inLanguage: "en-US",
+    },
+    // 3. The tutor (Person entity — E-E-A-T signal)
+    {
+      "@type": "Person",
+      "@id": `${SITE.url}/#tutor`,
+      name: TUTOR.name,
+      jobTitle: TUTOR.jobTitle,
+      knowsAbout: TUTOR.knowsAbout,
+      worksFor: { "@id": `${SITE.url}/#organization` },
+      image: `${SITE.url}/coach-poster.jpg`,
+    },
+    // 4. The course
+    {
+      "@type": "Course",
+      "@id": `${SITE.url}/#course`,
+      name: "Conversational Swahili — Live 1-on-1 Coaching",
+      description:
+        "Progressive live coaching taught by a native Kenyan instructor. Covers vocabulary, grammar, pronunciation, and cultural context through personalised 1-on-1 sessions on Google Meet.",
+      provider: { "@id": `${SITE.url}/#organization` },
+      educationalLevel: "Beginner to Intermediate",
+      inLanguage: "sw",
+      availableLanguage: {
+        "@type": "Language",
+        name: "Swahili",
+        alternateName: "Kiswahili",
+      },
+      courseMode: ["online", "synchronous"],
+      teaches: [
+        "Swahili vocabulary",
+        "Swahili pronunciation",
+        "Swahili grammar",
+        "East African cultural context",
+        "Conversational fluency",
+      ],
+      hasCourseInstance: PLANS.map((p) => ({
+        "@type": "CourseInstance",
+        name: `${p.name} Swahili Lessons`,
+        courseMode: "online",
+        instructor: { "@id": `${SITE.url}/#tutor` },
+        courseSchedule: {
+          "@type": "Schedule",
+          repeatFrequency: "P1W",
+          repeatCount: 12,
+        },
+        offers: {
+          "@type": "Offer",
+          price: p.price.replace("$", ""),
+          priceCurrency: "USD",
+          availability: "https://schema.org/InStock",
+          url: `${SITE.url}/#pricing`,
+        },
+      })),
+    },
+    // 5. FAQ — generated from the same array the UI renders
+    {
+      "@type": "FAQPage",
+      "@id": `${SITE.url}/#faq`,
+      mainEntity: FAQ_ITEMS.map((item) => ({
+        "@type": "Question",
+        name: item.question,
+        acceptedAnswer: { "@type": "Answer", text: item.answer },
+      })),
+    },
+    // 6. Breadcrumbs (homepage only — extend on subpages)
+    {
+      "@type": "BreadcrumbList",
+      "@id": `${SITE.url}/#breadcrumb`,
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: SITE.url },
+      ],
+    },
   ],
-  offers: {
-    '@type': 'Offer',
-    price: '0',
-    priceCurrency: 'USD',
-    description: 'Free 30-minute trial session',
-    availability: 'https://schema.org/InStock',
-  },
-  contactPoint: {
-    '@type': 'ContactPoint',
-    contactType: 'customer service',
-    email: CONTACT_EMAIL,
-    availableLanguage: ['English', 'Swahili'],
-  },
 };
 
 export default function HomePage() {
@@ -102,21 +140,16 @@ export default function HomePage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(courseJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-
       <main>
         <Hero />
-<WhyUs />
-<Roadmap />
-<GameTeaser />
-<Classroom />
-<WhoWeServe />
-<Pricing />
-<Testimonials />
-{/* <BlogSection /> */}
-<FAQ />
-<CTASection />
+        <WhyUs />
+        <Classroom />
+        <Pricing />
+        <Testimonials />
+        <FAQ />
+        <CTASection />
       </main>
       <StickyCTA />
     </>

@@ -1,54 +1,111 @@
 @import "tailwindcss";
 
-@theme {
-  /* This automatically registers your custom theme variables in v4 */
-  --color-primary: #004AAD;
-  --color-accent: #FF9F00;
-  --color-text: #0F172A;
-  --color-bg: #F8FAFC;
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  /* PAGE TINT — the not-white background that makes white cards pop */
+  --surface: 246 251 249; /* #F6FBF9 — whisper mint */
+  --card: 255 255 255; /* #FFFFFF */
+  --ink: 15 46 36; /* #0F2E24 — deep forest */
+  --muted: 90 107 100; /* #5A6B64 — warm grey-green */
+  --border: 222 232 228; /* #DEE8E4 — hairline */
+  --accent: 255 90 78; /* #FF5A4E — coral (Vello's exact primary) */
+  --accent-hover: 238 72 60; /* #EE483C */
+  --accent-soft: 255 237 235; /* #FFEDEB — for tints */
 }
 
-/* Base styles are written as standard CSS directly in the file */
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
+.dark {
+  --surface: 10 20 17; /* #0A1411 — near-black green */
+  --card: 18 32 27; /* #12201B */
+  --ink: 240 247 244; /* #F0F7F4 */
+  --muted: 150 168 160; /* #96A8A0 */
+  --border: 32 48 42; /* #20302A */
+  --accent: 255 107 95; /* slightly brighter in dark */
+  --accent-hover: 255 128 118;
+  --accent-soft: 58 26 24;
 }
 
-html {
-  scroll-behavior: smooth;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+@theme inline {
+  --color-surface: rgb(var(--surface));
+  --color-card: rgb(var(--card));
+  --color-ink: rgb(var(--ink));
+  --color-muted: rgb(var(--muted));
+  --color-border: rgb(var(--border));
+  --color-accent: rgb(var(--accent));
+  --color-accent-hover: rgb(var(--accent-hover));
+  --color-accent-soft: rgb(var(--accent-soft));
+  --font-sans: "Poppins", system-ui, sans-serif;
+  --font-body: "Roboto", system-ui, sans-serif;
 }
 
-body {
-  @apply text-[#0F172A] bg-white;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+@layer base {
+  body {
+    @apply bg-surface text-ink font-body antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-sans font-extrabold tracking-tight;
   }
 }
 
-/* Custom utilities are written as plain CSS in v4; no @layer wrapper needed */
-.perspective-1000 {
-  perspective: 1000px;
-}
+@layer components {
+  /* ── Layout ── */
+  .section {
+    @apply py-20 lg:py-28;
+  }
+  .container-x {
+    @apply max-w-5xl mx-auto px-5 sm:px-8;
+  }
 
-.preserve-3d {
-  transform-style: preserve-3d;
-}
+  /* ── Type scale ── */
+  .h-display {
+    font-size: clamp(2.75rem, 6vw, 4.25rem);
+    line-height: 1.04;
+    letter-spacing: -0.02em;
+  }
+  .h-section {
+    font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+    line-height: 1.12;
+    letter-spacing: -0.015em;
+  }
+  .h-card {
+    font-size: 1.125rem;
+    line-height: 1.35;
+  }
+  .eyebrow {
+    @apply text-xs font-sans font-bold uppercase tracking-[0.16em] text-accent;
+  }
 
-.backface-hidden {
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-}
+  /* ── Surfaces ── */
+  .card {
+    @apply rounded-2xl bg-card border border-border;
+  }
+  .card-hover {
+    @apply transition-shadow duration-200 hover:shadow-[0_8px_24px_-8px_rgb(0_0_0_/_0.08)];
+  }
 
-.rotate-y-180 {
-  transform: rotateY(180deg);
+  /* ── Buttons — pill, confident, one accent ── */
+  .btn-pill {
+    @apply inline-flex items-center justify-center gap-2 rounded-full font-sans font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface;
+  }
+  .btn-pill-lg {
+    @apply h-14 px-8 text-[15px];
+  }
+  .btn-pill-md {
+    @apply h-12 px-6 text-sm;
+  }
+  .btn-pill-sm {
+    @apply h-10 px-5 text-sm;
+  }
+  .btn-primary {
+    @apply bg-accent text-white hover:bg-accent-hover shadow-sm;
+  }
+  .btn-secondary {
+    @apply bg-card text-ink border border-border hover:bg-surface;
+  }
+  .btn-ghost {
+    @apply text-accent hover:bg-accent-soft;
+  }
 }
