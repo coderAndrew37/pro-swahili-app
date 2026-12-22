@@ -5,10 +5,10 @@ import { ArrowRight, Check } from "@/components/ui/Icons";
 import { buildWhatsAppUrl, WHATSAPP_MESSAGES } from "@/lib/constants/site";
 
 const BENEFITS = [
-  "Native Kenyan tutor — TSC registered",
-  "Children & adults, all levels",
-  "Flexible scheduling across timezones",
-  "Live 1-on-1 sessions on Google Meet",
+  "Live on Google Meet, wherever you are",
+  "Evening and weekend times",
+  "Lessons planned around your goals",
+  "WhatsApp support between lessons",
 ];
 
 export const Hero = () => (
@@ -18,25 +18,26 @@ export const Hero = () => (
         {/* 1. Pill badge */}
         <span className="inline-flex items-center gap-2 rounded-full bg-card border border-border px-3 py-1.5 text-xs font-sans font-semibold text-ink mb-6">
           <span className="w-1.5 h-1.5 rounded-full bg-accent" />
-          Native Kenyan Swahili Tutor
+          Native Kenyan teacher · TSC registered
         </span>
 
         {/* 2. Huge headline */}
         <h1 className="h-display">
-          Learn Swahili online with a{" "}
-          <span className="text-accent">native Kenyan tutor.</span>
+          Online Swahili Tutor for{" "}
+          <span className="text-accent">Kids and Adults</span>
         </h1>
 
         {/* 3. Subtitle */}
         <p className="mt-5 text-muted text-lg leading-relaxed max-w-lg">
-          Live 1-on-1 lessons for children and adults — beginner to
-          conversational. Taught personally by Divinar in Nairobi.
+          I&apos;m Divinar, and I teach Swahili live from Nairobi, one-on-one or
+          in a group. Start with your first &ldquo;jambo&rdquo; or build up to
+          real conversation, at your own pace.
         </p>
 
         {/* 4. White inner card with CTA — Vello's signature move */}
         <div className="mt-8 card p-6 sm:p-7 max-w-md">
           <p className="text-xs font-sans font-bold uppercase tracking-wider text-muted">
-            Pricing
+            One-on-one Swahili lessons
           </p>
           <p className="mt-1 font-sans font-extrabold text-3xl text-ink">
             From $20{" "}
@@ -52,11 +53,11 @@ export const Hero = () => (
             fullWidth
             className="mt-4"
           >
-            Book a free trial
+            Book a discovery call
             <ArrowRight />
           </Button>
           <p className="mt-3 text-center text-xs text-muted">
-            No subscriptions · Pay per session
+            Children $20 · Adults $30 · Ask about groups
           </p>
         </div>
 
@@ -77,7 +78,7 @@ export const Hero = () => (
       <div className="relative aspect-[4/5] rounded-3xl overflow-hidden">
         <Image
           src="/coach-poster.jpg"
-          alt="Divinar Nyangarisa, native Kenyan Swahili tutor"
+          alt="Divinar Nyangarisa, online Swahili tutor from Kenya"
           fill
           priority
           sizes="(max-width: 1024px) 100vw, 45vw"

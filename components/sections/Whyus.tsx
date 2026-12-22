@@ -1,15 +1,16 @@
+// components/sections/WhyUs.tsx
 import Image from "next/image";
 import { Button } from "@/components/ui/Button";
 import { Check } from "@/components/ui/Icons";
 import { buildWhatsAppUrl, WHATSAPP_MESSAGES } from "@/lib/constants/site";
 
 const POINTS = [
-  "Native Kenyan tutor — TSC registered, 10+ years experience",
-  "Children & adults, beginner to advanced",
-  "Flexible scheduling across timezones",
-  "Real conversation practice, not phrase memorisation",
-  "Translation & transcription available alongside lessons",
-  "WhatsApp support between sessions",
+  "You speak from lesson one, with someone to correct you kindly",
+  "You learn words for your own life: work, family or travel",
+  "You start at your level, even if that is zero",
+  "You choose one-on-one or group lessons, in your timezone",
+  "You can message me when you get stuck between lessons",
+  "You learn from a native Kenyan teacher: TSC registered, 10+ years",
 ];
 
 export const WhyUs = () => (
@@ -26,10 +27,10 @@ export const WhyUs = () => (
       </div>
 
       <div className="order-1 lg:order-2">
-        <p className="eyebrow mb-2">Why learn with Divinar</p>
+        <p className="eyebrow mb-2">What you get</p>
         <h2 id="why-heading" className="h-section">
-          Private Swahili lessons built around{" "}
-          <span className="text-accent">you.</span>
+          Swahili you can use{" "}
+          <span className="text-accent">in your own life.</span>
         </h2>
 
         <ul className="mt-6 space-y-3">
@@ -54,7 +55,7 @@ export const WhyUs = () => (
             variant="primary"
             size="lg"
           >
-            Book a lesson
+            Book a discovery call
           </Button>
         </div>
       </div>

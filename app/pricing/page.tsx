@@ -14,13 +14,14 @@ import {
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Swahili Lesson Pricing — $20 for Children, $30 for Adults",
+  title: "Online Swahili Lesson Prices: $20 Children, $30 Adults",
   description:
-    "Swahili lesson pricing with Divinar Nyangarisa: $20 per session for children (6–18), $30 for adults. No subscriptions, no contracts. Pay per session.",
+    "One-on-one online Swahili lessons with Divinar Nyangarisa cost $20 for children (6–18) and $30 for adults. Pay per session. Group lessons available.",
   alternates: { canonical: "/pricing" },
   openGraph: {
-    title: "Swahili Lesson Pricing — $20 Children, $30 Adults",
-    description: "Clear rates. No subscriptions. Pay per session.",
+    title: "Swahili Lesson Prices: $20 Children, $30 Adults",
+    description:
+      "Pay per lesson, with no subscription. Group lessons available.",
     url: "/pricing",
   },
 };
@@ -39,7 +40,7 @@ const pricingJsonLd = {
     name: `${p.name} Swahili Lesson (${p.ageRange})`,
     price: p.price.replace("$", ""),
     priceCurrency: "USD",
-    description: `Live 1-on-1 Swahili lesson for ${p.ageRange.toLowerCase()}.`,
+    description: `Live one-on-one Swahili lesson for ${p.ageRange.toLowerCase()}.`,
     availability: "https://schema.org/InStock",
     url: `${SITE.url}/pricing`,
   })),
@@ -60,12 +61,12 @@ export default function PricingPage() {
         <div className="container-x py-16 lg:py-20 text-center">
           <p className="eyebrow mb-3">Pricing</p>
           <h1 className="h-display max-w-2xl mx-auto">
-            Clear, honest <span className="text-accent">pricing.</span>
+            Pay for the lessons <span className="text-accent">you take.</span>
           </h1>
           <p className="mt-5 text-muted text-lg max-w-xl mx-auto">
-            Two flat rates. No subscriptions, no contracts, no free trial that
-            turns into a sales call. Pay per session, and every session —
-            including the first — is a full, focused lesson.
+            One-on-one lessons are $20 for children and $30 for adults. No
+            subscription or contract. Prefer to learn in a group? Ask me for
+            group rates.
           </p>
         </div>
       </section>
@@ -111,7 +112,7 @@ export default function PricingPage() {
                 size="lg"
                 fullWidth
               >
-                Enrol now
+                Book a discovery call
               </Button>
             </div>
           ))}
@@ -127,18 +128,16 @@ export default function PricingPage() {
               $20 per session.
               <br />
               <span className="text-accent">
-                A patient, child-first approach.
+                Patient lessons your child can enjoy.
               </span>
             </>
           }
-          subtitle="Lessons move at a child's pace — short focused activities, plenty of encouragement, and a child-friendly teaching style that adapts to age and attention span."
+          subtitle="Your child learns through short activities and plenty of encouragement, matched to their age and attention span."
           imageAlt="Child attending an online Swahili lesson"
         >
           <p className="mt-4 text-muted leading-relaxed">
-            This rate covers diaspora-born children reconnecting with their
-            roots, children living in Kenya, and any learner between the ages of
-            6 and 18 — at any starting level, from zero Swahili to
-            conversational.
+            Whether your child is growing up abroad or living in Kenya, they can
+            start here, with no Swahili or with some already.
           </p>
           <div className="mt-6">
             <Button
@@ -147,7 +146,7 @@ export default function PricingPage() {
               rel="noopener noreferrer"
               size="lg"
             >
-              Enquire about children&apos;s lessons
+              Ask about lessons for your child
             </Button>
           </div>
         </AltSection>
@@ -161,17 +160,18 @@ export default function PricingPage() {
             <>
               $30 per session.
               <br />
-              <span className="text-accent">Practical from day one.</span>
+              <span className="text-accent">
+                Swahili you can use right away.
+              </span>
             </>
           }
-          subtitle="Adult sessions are conversational and practical — built around the Swahili you actually need, whether that's daily life in Kenya, formal engagements, or travel."
+          subtitle="Practise the Swahili your own life calls for, whether that's home in Kenya, official events or a trip."
           imageAlt="Adult learner attending a Swahili lesson by video call"
           reversed
         >
           <p className="mt-4 text-muted leading-relaxed">
-            This rate applies to diplomats and embassy staff posted to Kenya,
-            foreign spouses settling in, and general adult learners of any level
-            — fully flexible to your purpose for learning.
+            Diplomat, foreign spouse or learning for yourself, you pay the same
+            adult rate and we shape lessons around your goal.
           </p>
           <div className="mt-6">
             <Button
@@ -180,7 +180,7 @@ export default function PricingPage() {
               rel="noopener noreferrer"
               size="lg"
             >
-              Enquire about adult lessons
+              Ask about lessons for you
             </Button>
           </div>
         </AltSection>
@@ -191,7 +191,7 @@ export default function PricingPage() {
         <SectionHeading
           align="center"
           eyebrow="What's included"
-          title="Every session, every time."
+          title="What you get with your lessons."
         />
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-10">
           {INCLUDED.map((item) => (
@@ -208,8 +208,8 @@ export default function PricingPage() {
         <SectionHeading
           align="center"
           eyebrow="Pricing FAQ"
-          title="Questions about the rates?"
-          subtitle="The most common pricing questions, answered directly. For anything specific to your situation, message Divinar."
+          title="Questions before you pay?"
+          subtitle="Here are the answers people usually need. If yours is missing, send me a message."
         />
         <div className="max-w-2xl mx-auto mt-10">
           <Accordion items={PRICING_FAQ} />
@@ -220,10 +220,10 @@ export default function PricingPage() {
         title={
           <>
             Ready to book{" "}
-            <span className="text-white/90">your first lesson?</span>
+            <span className="text-white/90">your discovery call?</span>
           </>
         }
-        subtitle="Message Divinar on WhatsApp — she'll confirm current payment terms and a time that fits your timezone."
+        subtitle="Message me on WhatsApp and we'll find a time that fits your timezone."
       />
     </>
   );

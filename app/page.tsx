@@ -1,26 +1,26 @@
-import type { Metadata } from "next";
+import { Classroom } from "@/components/sections/Classroom";
+import { CTASection } from "@/components/sections/CTASection";
+import { FAQ } from "@/components/sections/FAQ";
 import { Hero } from "@/components/sections/Hero";
+import { Pricing } from "@/components/sections/Pricing";
+import { Testimonials } from "@/components/sections/Testimonials";
+import { WhyUs } from "@/components/sections/Whyus";
+import { FAQ_ITEMS } from "@/constants/gameData";
+import { PLANS } from "@/lib/constants/pricing";
 import {
   CONTACT_EMAIL,
   SITE,
   TUTOR,
   WHATSAPP_PHONE,
 } from "@/lib/constants/site";
-import { Classroom } from "@/components/sections/Classroom";
-import { CTASection } from "@/components/sections/CTASection";
-import { FAQ } from "@/components/sections/FAQ";
-import { Pricing } from "@/components/sections/Pricing";
-import { Testimonials } from "@/components/sections/Testimonials";
-import { WhyUs } from "@/components/sections/Whyus";
-import { StickyCTA } from "@/components/Shared/StickyCTA";
-import { FAQ_ITEMS } from "@/constants/gameData";
-import { PLANS } from "@/lib/constants/pricing";
+import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   // Homepage overrides the root title — more specific
-  title: "Learn Swahili Online with a Native Kenyan Tutor",
+  title: "Online Swahili Tutor for Kids & Adults | Divinar Nyangarisa",
   description:
-    "Live 1-on-1 Swahili lessons with Divinar, a native Kenyan tutor. Children & adults, beginner to advanced. From $20/session — book a free trial today.",
+    "Learn Swahili online, live and 1-on-1, with a native Kenyan TSC-registered teacher. From $20 a session. Book a discovery call.",
+
   alternates: { canonical: "/" },
   openGraph: {
     title: "Learn Swahili Online with a Native Kenyan Tutor",
@@ -156,7 +156,6 @@ export default function HomePage() {
         <FAQ />
         <CTASection />
       </main>
-      <StickyCTA />
     </>
   );
 }

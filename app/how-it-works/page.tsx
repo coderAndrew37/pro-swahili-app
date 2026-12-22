@@ -15,14 +15,14 @@ import type { Metadata } from "next";
 import Image from "next/image";
 
 export const metadata: Metadata = {
-  title: "How Swahili Lessons Work | Online 1-on-1 Sessions with Divinar",
+  title: "How Online Swahili Lessons Work | One-on-One & Group",
   description:
-    "How online Swahili lessons with Divinar Nyangarisa work: scheduling, Google Meet format, pricing, and payment — everything you need before booking.",
+    "See how one-on-one and group online Swahili lessons work: book a time, join on Google Meet and practise between lessons. One-on-one: $20 children, $30 adults.",
   alternates: { canonical: "/how-it-works" },
   openGraph: {
     title: "How Swahili Lessons Work — Divinar Nyangarisa",
     description:
-      "Scheduling, session format, and pricing — everything you need before booking.",
+      "Your times, your level, your goals. See how lessons work and what they cost.",
     url: "/how-it-works",
   },
 };
@@ -30,76 +30,73 @@ export const metadata: Metadata = {
 const STEPS = [
   {
     n: "01",
-    title: "Message Divinar on WhatsApp",
-    body: "Reach out and share a little about yourself or your child — your current Swahili level, goals, and the days and times that work for you.",
+    title: "Tell me about you",
+    body: "Message me on WhatsApp. Tell me who's learning, how much Swahili you know, what you want it for and when you're free.",
     extra:
-      "You'll get a real reply from Divinar, not a booking bot. She'll ask a few questions so the first session is already tailored to you.",
-    accent:
-      "Message first, schedule second — no upfront payment to just ask a question.",
+      "You'll hear from me, not a booking bot. We'll set up a discovery call so your first lesson starts where you are.",
+    accent: "Have a question first? Just ask. You pay nothing to message me.",
   },
   {
     n: "02",
-    title: "Agree a schedule",
-    body: "Divinar confirms a day and time that works across your timezone. Evening and weekend slots are available for international clients.",
+    title: "Choose your time",
+    body: "You tell me what suits you, and we agree a day and time in your timezone.",
     extra:
-      "She teaches students in Kenya, across Africa, in Europe, and North America — scheduling across timezones is something she does every day.",
-    accent:
-      "Flexible slots — including evenings and weekends for diaspora and international clients.",
+      "Whether you're in Kenya, elsewhere in Africa, Europe or North America, you don't have to work out the time difference alone.",
+    accent: "Busy during the week? Take an evening or weekend slot.",
   },
   {
     n: "03",
     title: "Join on Google Meet",
-    body: "At the agreed time, click the Google Meet link Divinar sends you. No app downloads, no account setup — just click and join.",
+    body: "When it's time, click the Google Meet link I send you and you're in.",
     extra:
-      "Lessons are fully live and one-on-one. Divinar adapts in real time to what you find easy and what needs more work — the way a good tutor always does.",
-    accent: "No software to install. Works on any laptop, tablet, or phone.",
+      "Learn one-on-one for a lesson built around you, or join a group and practise with others.",
+    accent: "Learn from your laptop, tablet or phone.",
   },
   {
     n: "04",
-    title: "Practice between lessons",
-    body: "Between sessions, Divinar is reachable on WhatsApp for quick vocabulary questions, pronunciation checks, or to schedule your next lesson.",
-    extra:
-      "Real fluency comes from practice outside the classroom too. Divinar gives you things to practise between sessions and follows up on them next time.",
-    accent: "WhatsApp support between sessions — not just during the lesson.",
+    title: "Keep it going between lessons",
+    body: "Stuck on a word or unsure how to say it? Send me a WhatsApp message.",
+    extra: "You leave with something to practise, and we go over it next time.",
+    accent: "You're not on your own until the next lesson.",
   },
 ] as const;
 
 const FORMAT_FAQ = [
   {
     id: "f1",
-    question: "Is it one-on-one or group lessons?",
+    question: "Can I learn one-on-one or in a group?",
     answer:
-      "One-on-one only — just you (or your child) and Divinar. No classrooms, no waiting for others to catch up.",
+      "Both. Choose private lessons or a group call, and message me to ask which suits you.",
   },
   {
     id: "f2",
-    question: "What platform do classes happen on?",
+    question: "What do I need to join a lesson?",
     answer:
-      "Google Meet. Divinar sends a link before each session. No installation, no paid subscription, no new accounts required on your end.",
+      "A phone, tablet or laptop with an internet connection. I send you a Google Meet link before each lesson.",
   },
   {
     id: "f3",
-    question: "How long is each session?",
+    question: "How long is each lesson?",
     answer:
-      "Message Divinar on WhatsApp to confirm the standard session length and whether shorter or longer sessions can be arranged for your situation.",
+      "Message me on WhatsApp and I'll confirm the standard length and whether a shorter or longer lesson can work for you.",
   },
   {
     id: "f4",
-    question: "What ages and levels do you teach?",
+    question: "Is it right for my age and level?",
     answer:
-      "Children aged 6–18 and adults of any age, from absolute beginners through to advanced learners. Divinar teaches diplomats, foreign spouses relocating to Kenya, and diaspora-born children reconnecting with their African roots.",
+      "Yes, if you're 6 or older. I teach beginners to advanced learners, including diplomats, foreign spouses moving to Kenya and diaspora-born children reconnecting with their roots.",
   },
   {
     id: "f5",
     question: "Do I need any materials or textbooks?",
     answer:
-      "Ask Divinar directly — she will let you know what, if anything, is useful to have before your first session.",
+      "Ask me before your first lesson and I'll tell you what, if anything, will help.",
   },
   {
     id: "f6",
     question: "What if I miss a session?",
     answer:
-      "Message Divinar on WhatsApp as early as possible. She will advise on rescheduling based on her current availability.",
+      "Message me on WhatsApp as early as you can, and we'll look for another time.",
   },
 ] as const;
 
@@ -129,16 +126,15 @@ export default function HowItWorksPage() {
         <div className="container-x py-16 lg:py-20 text-center">
           <p className="eyebrow mb-3">How it works</p>
           <h1 className="h-display max-w-3xl mx-auto">
-            Everything you need to know{" "}
+            Know what to expect{" "}
             <span className="text-accent">before your first lesson.</span>
           </h1>
           <p className="mt-5 text-muted text-lg max-w-xl mx-auto">
-            How sessions are conducted, what they cost, and how payment works —
-            clearly laid out, no surprises.
+            See how you book, what happens in a lesson and what you&apos;ll pay.
           </p>
           <div className="mt-8 flex flex-wrap gap-3 justify-center">
             {[
-              { label: "The process", href: "#process" },
+              { label: "How you start", href: "#process" },
               { label: "Lesson format", href: "#format" },
               { label: "Pricing", href: "#pricing" },
             ].map((a) => (
@@ -158,7 +154,7 @@ export default function HowItWorksPage() {
       <Section id="process">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           <SectionHeading
-            eyebrow="The process"
+            eyebrow="How you start"
             title={
               <>
                 From first message
@@ -166,14 +162,14 @@ export default function HowItWorksPage() {
                 <span className="text-accent">to first lesson.</span>
               </>
             }
-            subtitle="Four steps. No complicated forms, no waiting weeks for a slot, no booking system to navigate. Just a WhatsApp message and a scheduled time."
+            subtitle="Four simple steps, and the first is a WhatsApp message. No forms or booking system to figure out."
           />
           <div className="grid grid-cols-2 gap-4">
             {[
               { value: "$20", label: "Children / session" },
               { value: "$30", label: "Adults / session" },
-              { value: "1-on-1", label: "Every lesson" },
-              { value: "Google Meet", label: "Platform used" },
+              { value: "1-on-1", label: "Or in a group" },
+              { value: "Google Meet", label: "Join from anywhere" },
             ].map((s) => (
               <div key={s.label} className="card p-6 text-center">
                 <p className="text-accent font-sans font-extrabold text-2xl leading-none mb-1.5">
@@ -225,19 +221,19 @@ export default function HowItWorksPage() {
               eyebrow="Lesson format"
               title={
                 <>
-                  One-on-one.
+                  One-on-one or group.
                   <br />
                   Live.
                   <br />
                   <span className="text-accent">On Google Meet.</span>
                 </>
               }
-              subtitle="No classroom, no group, no pre-recorded videos. Every lesson is a live conversation between you and Divinar."
+              subtitle="No pre-recorded videos. You talk, I listen and help you say it better."
             />
             <div className="mt-6 relative aspect-[4/3] rounded-2xl overflow-hidden">
               <Image
                 src="/coach-poster.jpg"
-                alt="A live one-on-one Swahili lesson on Google Meet"
+                alt="A live online Swahili lesson on Google Meet"
                 className="w-full h-full object-cover"
                 fill
               />
@@ -262,7 +258,7 @@ export default function HowItWorksPage() {
                   <span className="text-accent">No surprises.</span>
                 </>
               }
-              subtitle="Two rates. No subscriptions, no long-term contracts. Pay per session, for as long as it works for you."
+              subtitle="These are one-on-one rates; message me for group rates. Pay per lesson and continue for as long as it helps you. No subscription or long-term contract."
             />
 
             <div className="mt-8 grid sm:grid-cols-2 gap-4">
@@ -296,7 +292,7 @@ export default function HowItWorksPage() {
                   size="md"
                 >
                   <WhatsApp />
-                  WhatsApp Divinar
+                  Book a discovery call
                 </Button>
                 <Button
                   href={`mailto:${CONTACT_EMAIL}`}
@@ -325,30 +321,30 @@ export default function HowItWorksPage() {
                   id: "p2",
                   question: "Is there a free trial lesson?",
                   answer:
-                    "No. Every session — including the first — is a paid lesson at the standard rate, so your first lesson is a full class, not a sales call.",
+                    "No. We start with a discovery call to talk about your level and goals. Your first lesson is a full class at the standard rate.",
                 },
                 {
                   id: "p3",
                   question: "Is payment upfront or after?",
                   answer:
-                    "Message Divinar on WhatsApp to confirm current payment terms before booking.",
+                    "Message me on WhatsApp and I'll confirm the current payment terms before you book.",
                 },
                 {
                   id: "p4",
                   question: "What payment methods are accepted?",
                   answer:
-                    "Message Divinar on WhatsApp to confirm accepted payment methods for your country and currency.",
+                    "Message me on WhatsApp and I'll confirm how you can pay from your country and in your currency.",
                 },
                 {
                   id: "p5",
                   question: "Can I book multiple sessions in advance?",
                   answer:
-                    "Message Divinar on WhatsApp to ask about booking a block of sessions ahead.",
+                    "Message me on WhatsApp to ask about booking a block of lessons ahead.",
                 },
                 {
                   id: "p6",
-                  question: "Do you offer translation separately?",
-                  answer: `Yes — Divinar is also a Swahili translator and transcriber. Email ${CONTACT_EMAIL} to discuss a project.`,
+                  question: "Can you translate something for me?",
+                  answer: `Yes. I also translate and transcribe Swahili. Email ${CONTACT_EMAIL} and tell me about your project.`,
                 },
               ]}
             />
@@ -360,10 +356,10 @@ export default function HowItWorksPage() {
         title={
           <>
             Ready to book{" "}
-            <span className="text-white/90">your first lesson?</span>
+            <span className="text-white/90">your discovery call?</span>
           </>
         }
-        subtitle="Message Divinar on WhatsApp — she'll reply personally and confirm a time that fits your timezone."
+        subtitle="Message me on WhatsApp and we'll find a time that fits your timezone."
       />
     </>
   );

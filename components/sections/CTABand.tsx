@@ -12,7 +12,7 @@ interface Props {
 export const CTABand = ({
   title,
   subtitle,
-  ctaLabel = "Book a free trial",
+  ctaLabel = "Book a discovery call",
 }: Props) => (
   <section className="bg-accent text-white">
     <div className="container-x py-20 lg:py-24 text-center">
@@ -24,7 +24,7 @@ export const CTABand = ({
           target="_blank"
           rel="noopener noreferrer"
           size="lg"
-          className="bg-white text-accent hover:bg-white/90"
+          className="bg-white! text-accent! hover:bg-white/90!"
         >
           <WhatsApp />
           {ctaLabel}

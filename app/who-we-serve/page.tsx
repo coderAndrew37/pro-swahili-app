@@ -15,14 +15,14 @@ import {
 import { AUDIENCES, AUDIENCE_COMPARISON } from "@/lib/constants/audiences";
 
 export const metadata: Metadata = {
-  title: "Who We Serve — Swahili for Diplomats, Families & Adults",
+  title: "Swahili Lessons for Diplomats, Families & Adults",
   description:
-    "Live online Swahili lessons for diplomats posted to Kenya, foreign spouses, diaspora-born children reconnecting with their roots, and adult learners of all levels.",
+    "Online Swahili lessons for your posting, your new home in Kenya, your child's roots or your own goals. Live, one-on-one or in a group.",
   alternates: { canonical: "/who-we-serve" },
   openGraph: {
     title: "Swahili for Diplomats, Families & Adults — Divinar Nyangarisa",
     description:
-      "Live 1-on-1 Swahili lessons for every audience and every level.",
+      "Live one-on-one and group Swahili lessons built around why you're learning.",
     url: "/who-we-serve",
   },
 };
@@ -63,15 +63,15 @@ export default function WhoWeServePage() {
       {/* HERO */}
       <section className="bg-card border-b border-border">
         <div className="container-x py-16 lg:py-20 text-center">
-          <p className="eyebrow mb-3">Who we serve</p>
+          <p className="eyebrow mb-3">Who it&apos;s for</p>
           <h1 className="h-display max-w-3xl mx-auto">
-            Swahili for everyone{" "}
-            <span className="text-accent">who needs it to matter.</span>
+            Learn the Swahili{" "}
+            <span className="text-accent">your life needs.</span>
           </h1>
           <p className="mt-5 text-muted text-lg max-w-xl mx-auto">
-            Diplomats posted to Kenya, foreign spouses navigating a new home,
-            diaspora-born children reconnecting with their roots, and adults
-            learning for any reason — all at the level they&apos;re at.
+            Maybe you&apos;re starting a posting, settling into life in Kenya,
+            or want your child to speak the family&apos;s language. Find your
+            reason and start from your level.
           </p>
 
           {/* Audience jump links */}
@@ -141,7 +141,7 @@ export default function WhoWeServePage() {
                 size="md"
               >
                 <WhatsApp />
-                Enquire about {a.eyebrow.toLowerCase()}
+                Book a discovery call
               </Button>
             </div>
           </AltSection>
@@ -161,7 +161,7 @@ export default function WhoWeServePage() {
         <SectionHeading
           align="center"
           eyebrow="At a glance"
-          title="Which session is right for you?"
+          title="Which lessons fit you?"
         />
 
         <div className="overflow-x-auto card mt-10">
@@ -169,7 +169,7 @@ export default function WhoWeServePage() {
             <thead>
               <tr className="bg-surface border-b border-border">
                 <th className="text-left font-sans font-bold text-ink px-6 py-4">
-                  Audience
+                  You are
                 </th>
                 <th className="text-left font-sans font-bold text-ink px-6 py-4">
                   Rate
@@ -207,18 +207,18 @@ export default function WhoWeServePage() {
         </div>
 
         <p className="text-center text-muted text-sm mt-6">
-          All sessions are live, one-on-one, on Google Meet. No subscriptions or
-          contracts.
+          Lessons are live on Google Meet, one-on-one or in a group. Rates shown
+          are for one-on-one. No contract.
         </p>
       </Section>
 
       <CTABand
         title={
           <>
-            Not sure which one <span className="text-white/90">is you?</span>
+            Not sure where <span className="text-white/90">you fit?</span>
           </>
         }
-        subtitle="Message Divinar on WhatsApp — she'll suggest the right starting point in one reply."
+        subtitle="Tell me why you want to learn, and I'll suggest where to start."
       />
     </>
   );

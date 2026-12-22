@@ -1,27 +1,28 @@
+// components/sections/Classroom.tsx
 const FEATURES = [
   {
-    title: "Live 1-on-1 Swahili lessons",
-    desc: "Real-time sessions over Google Meet — just you and Divinar.",
+    title: "One-on-one or group",
+    desc: "Have my full attention, or learn and practise with others on a live Google Meet call.",
   },
   {
-    title: "All levels welcome",
-    desc: "Beginner, intermediate, or advanced — your plan adapts to where you are now.",
+    title: "We start at your level",
+    desc: "First word or fifth year, the lesson picks up where you are.",
   },
   {
-    title: "Flexible scheduling",
-    desc: "Evenings and weekends available for Kenya and international timezones.",
+    title: "You speak, I guide",
+    desc: "You practise everyday conversation and I correct your pronunciation as you go.",
   },
   {
-    title: "WhatsApp support",
-    desc: "Quick questions, vocabulary practice, scheduling — one message away.",
+    title: "Culture comes with it",
+    desc: "Learn what to say, and when and why Kenyans say it.",
   },
   {
-    title: "Translation & transcription",
-    desc: "Documents, audio, or video translated between English and Swahili.",
+    title: "Replay it later",
+    desc: "I record each session so you can go back over it.",
   },
   {
-    title: "Real conversation practice",
-    desc: "Spoken Swahili focused on how the language is actually used.",
+    title: "Help between lessons",
+    desc: "Stuck on a word? Send me a WhatsApp message.",
   },
 ] as const;
 
@@ -36,7 +37,7 @@ export const Classroom = () => (
         <p className="eyebrow mb-2">What a lesson looks like</p>
         <h2 id="classroom-heading" className="h-section">
           Online Swahili classes with{" "}
-          <span className="text-accent">your full attention.</span>
+          <span className="text-accent">real conversation.</span>
         </h2>
       </div>
 

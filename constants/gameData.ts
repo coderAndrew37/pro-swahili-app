@@ -11,11 +11,11 @@ export const GAME_LEVELS: readonly GameLevel[] = [
   {
     id: 1,
     title: "Chakula — Food",
-    subtitle: "Match the image to the Swahili word",
+    subtitle: "Learn Swahili food words: match each picture to its name",
     mechanic: "carousel",
     unlockMessage:
-      "Hongera! You recognise Kenyan food like a local. Ready for the next challenge?",
-    ctaLabel: "Book your coaching session",
+      "Hongera! You just learned embe, samaki and chai. Next, the words you use at home.",
+    ctaLabel: "Book a discovery call",
     items: [
       {
         id: "embe",
@@ -49,10 +49,10 @@ export const GAME_LEVELS: readonly GameLevel[] = [
   {
     id: 2,
     title: "Nyumbani — At Home",
-    subtitle: "Connect the image with the correct Swahili label",
+    subtitle: "Swahili words for home: tap a picture, then its name",
     mechanic: "tap-connect",
     unlockMessage:
-      "Vizuri sana! You know your way around a Swahili home. One more level to go!",
+      "Vizuri sana! Kikombe, meza, nyumba. One more level: action words.",
     ctaLabel: "Save my progress",
     items: [
       {
@@ -87,10 +87,11 @@ export const GAME_LEVELS: readonly GameLevel[] = [
   {
     id: 3,
     title: "Vitendo — Actions",
-    subtitle: "Flip the card to reveal the Swahili verb",
+    subtitle: "Swahili verbs: flip each card to see how to say it",
     mechanic: "3d-flip",
-    unlockMessage: "Bora kabisa! You are speaking Swahili like a true Mkenya!",
-    ctaLabel: "Book your coaching session",
+    unlockMessage:
+      "Bora kabisa! You know nine Swahili words. Now come and say them out loud with me.",
+    ctaLabel: "Book a discovery call",
     items: [
       {
         id: "kula",
@@ -128,33 +129,45 @@ export const GAME_LEVELS: readonly GameLevel[] = [
 export const FAQ_ITEMS: readonly AccordionItem[] = [
   {
     id: "faq-1",
-    question: "Do I need any prior Swahili knowledge to start?",
+    question: "Can I learn Swahili online as a complete beginner?",
     answer:
-      "Absolutely not. Lessons are designed for complete beginners. You start with everyday vocabulary and build naturally into full conversations — the same way a child learns their mother tongue.",
+      "Yes. You don't need a single word to start. We begin with greetings and everyday words, then build them into sentences you can use in real conversation.",
   },
   {
     id: "faq-2",
-    question: "How are the live sessions structured?",
+    question: "What happens in an online Swahili lesson?",
     answer:
-      "Each session runs on Google Meet with Divinar. You get real-time pronunciation feedback, cultural context, and a personalised lesson plan that adapts to your pace and goals.",
+      "We meet live on Google Meet, one-on-one or in a group. You speak, I correct your pronunciation as you go, and I explain the culture behind the words. I plan each lesson around your pace and your goals.",
   },
   {
     id: "faq-3",
-    question: "What happens after I complete the free games?",
+    question: "How do I start Swahili lessons?",
     answer:
-      "The games are your entry point. After completing all three levels, book a free 30-minute trial session with Divinar to map out your full learning journey.",
+      "Book a discovery call with me. We'll talk about why you're learning, check your level and plan your first lessons. You can also warm up with the three free word games.",
   },
   {
     id: "faq-4",
-    question: "Are sessions recorded so I can review them?",
+    question: "Can I rewatch my Swahili lessons?",
     answer:
-      "Yes. Every session is recorded and uploaded to your private portfolio within 24 hours. You can rewatch any lesson, review notes, and track your vocabulary growth over time.",
+      "Yes. I record every session and add it to your private portfolio within 24 hours, so you can replay it, review your notes and see your vocabulary grow.",
   },
   {
     id: "faq-5",
-    question: "What is the recommended session frequency?",
+    question: "How long does it take to learn conversational Swahili?",
     answer:
-      "Two to three sessions per week for consistent progress. Most students reach conversational fluency in 3–6 months with this cadence — faster if you also practise between sessions.",
+      "It depends on where you start and how much you practise. I recommend two to three lessons a week, with short practice in between. On our discovery call, I'll give you an honest idea of what to expect.",
+  },
+  {
+    id: "faq-6",
+    question: "How much do online Swahili lessons cost?",
+    answer:
+      "Lessons are $20 per session for children (6–18) and $30 for adults, one-on-one. There is no subscription: you pay per session. Message me for group lesson rates.",
+  },
+  {
+    id: "faq-7",
+    question: "Do you teach Swahili to children?",
+    answer:
+      "Yes. I teach both children and adults. Message me with your child's age and current level, and we'll start from there.",
   },
 ] as const;
 
@@ -215,36 +228,35 @@ export const ROADMAP_STEPS: RoadmapStep[] = [
     id: "message",
     icon: "💬",
     stepNumber: 1,
-    title: "Message Divinar",
+    title: "Send me a message",
     description:
-      "Reach out on WhatsApp and share your (or your child’s) current Swahili level.",
+      "Tell me on WhatsApp who is learning, you or your child, and how much Swahili they know.",
     isHighlighted: false,
   },
   {
     id: "book",
     icon: "📅",
     stepNumber: 2,
-    title: "Book your session",
+    title: "Pick your lesson time",
     description:
-      "Pick a time that works for your timezone — evenings and weekends available.",
+      "Choose a time that suits your timezone. I have evening and weekend slots.",
     isHighlighted: true,
   },
   {
     id: "meet",
     icon: "🎥",
     stepNumber: 3,
-    title: "Join on Google Meet",
-    description:
-      "Meet live, 1-on-1, for a focused, personalised Swahili lesson.",
+    title: "Meet me on Google Meet",
+    description: "We learn live, one-on-one or in a group.",
     isHighlighted: false,
   },
   {
     id: "practice",
     icon: "📈",
     stepNumber: 4,
-    title: "Practice & progress",
+    title: "Practise and improve",
     description:
-      "Keep practising between lessons with WhatsApp support and real conversation.",
+      "Use your Swahili between lessons. I'm on WhatsApp when you get stuck.",
     isHighlighted: false,
   },
 ];

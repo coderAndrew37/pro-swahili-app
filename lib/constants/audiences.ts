@@ -17,23 +17,23 @@ export const AUDIENCES: readonly Audience[] = [
     accent: "Speak the language.",
     rate: "$30 / session",
     intro:
-      "A diplomatic posting to Kenya is daily life in a country where Swahili is spoken in every street, market, and meeting room that matters. Walking in with functional Swahili signals respect and builds trust in ways English alone cannot.",
+      "You'll hear Swahili in the street, at the market and around the meeting table. Greet people in their own language and you show respect from the first hello.",
     points: [
       {
-        title: "Practical from session one",
-        body: "Lessons focus on the Swahili you actually need — greetings, markets, transport, formal introductions, and the phrases that make everyday life in Nairobi easier immediately.",
+        title: "Use it from your first lesson",
+        body: "Start with what your week in Nairobi asks of you: greetings, markets, transport and formal introductions.",
       },
       {
-        title: "Professional register covered",
-        body: "For official engagements, meetings, and diplomatic functions, Divinar covers the formal vocabulary and cultural context a posting at that level requires.",
+        title: "Sound right at official events",
+        body: "Learn the formal words and the etiquette you need for meetings and diplomatic functions.",
       },
       {
-        title: "Flexible scheduling",
-        body: "Sessions are arranged around your schedule and timezone — evenings, weekends, and short-notice slots when your calendar allows.",
+        title: "Fit lessons around your diary",
+        body: "Choose evenings or weekends, or ask me about a short-notice slot when your calendar opens up.",
       },
       {
-        title: "Also for embassy household context",
-        body: "Understanding the language your staff and local community use daily is itself a form of diplomacy. Many of Divinar's diplomatic clients work on this in parallel with official vocabulary.",
+        title: "Feel at ease at home too",
+        body: "Understand the Swahili your household staff and neighbours use every day, alongside your official vocabulary.",
       },
     ],
     faq: [
@@ -41,19 +41,19 @@ export const AUDIENCES: readonly Audience[] = [
         id: "dip-1",
         question: "How quickly can I pick up functional Swahili?",
         answer:
-          "Most adult learners with regular sessions reach functional daily Swahili — greetings, directions, markets, basic conversation — within a few weeks of consistent practice. Formal and professional register takes longer and is built progressively on that foundation.",
+          "That depends on your starting point and how often you practise. You begin with greetings, directions and markets, then we build up to formal Swahili.",
       },
       {
         id: "dip-2",
-        question: "Can sessions be arranged around my embassy schedule?",
+        question: "Can you work around my embassy schedule?",
         answer:
-          "Yes. Divinar teaches clients across different timezones and professions and is experienced in working around demanding or irregular schedules. Message her on WhatsApp to discuss timing.",
+          "Yes. Message me on WhatsApp with the times you have, even if they change week to week, and we'll work out a plan.",
       },
       {
         id: "dip-3",
-        question: "Is this suitable for the whole diplomatic household?",
+        question: "Can my household learn too?",
         answer:
-          "Lessons are one-on-one per client. If multiple household members want lessons, each would have their own scheduled sessions. Message Divinar to discuss options.",
+          "Yes. Each person can learn one-on-one, or you can ask about a group lesson. Message me and tell me who wants to join.",
       },
     ],
   },
@@ -64,23 +64,23 @@ export const AUDIENCES: readonly Audience[] = [
     accent: "Swahili makes it real.",
     rate: "$30 / session",
     intro:
-      "Moving to Kenya as a foreign spouse means navigating a new country, a new community, and often a new family — without the language that ties it all together. Swahili is the difference between feeling like a guest and feeling like you belong.",
+      "You've moved to a new country, maybe into a new family too. Swahili helps you join the conversation and feel less like a guest.",
     points: [
       {
-        title: "Real conversational Swahili",
-        body: "The Swahili spoken in Nairobi's neighbourhoods, markets, and family gatherings is different from what most courses teach. Divinar teaches the language as it is actually spoken.",
+        title: "Follow what people really say",
+        body: "Learn the Swahili you'll hear in your neighbourhood, at the market and at family gatherings.",
       },
       {
-        title: "Cultural context alongside the language",
-        body: "Language and culture are inseparable. Lessons naturally include the social context — how to address elders, what phrases carry weight in family settings, and what is expected in different situations.",
+        title: "Know what to say to family",
+        body: "Learn how to greet elders, which phrases matter to your in-laws and what's expected of you.",
       },
       {
-        title: "Build confidence at your own pace",
-        body: "There is no fixed syllabus to rush through. Lessons move at the pace that feels right — faster in areas you use every day, slower where you want to be more precise.",
+        title: "Go at your own pace",
+        body: "There's no fixed syllabus to rush through. Spend your time on what you use every day.",
       },
       {
-        title: "Support between sessions",
-        body: "Questions that come up in daily life — a word you heard at the market, a phrase a family member used — can be sent to Divinar on WhatsApp between lessons.",
+        title: "Bring your questions from daily life",
+        body: "Heard a new word at the market or from a relative? Send it to me on WhatsApp.",
       },
     ],
     faq: [
@@ -88,46 +88,46 @@ export const AUDIENCES: readonly Audience[] = [
         id: "sp-1",
         question: "I have no Swahili at all. Is that fine?",
         answer:
-          "Completely fine. Divinar teaches from absolute beginner level. Your first sessions focus on the most immediately useful greetings and phrases for daily life.",
+          "Completely fine. We start with the greetings and phrases you'll use straight away.",
       },
       {
         id: "sp-2",
         question: "Can lessons focus on what I actually need day to day?",
         answer:
-          "Yes — that is the point of one-on-one lessons. The curriculum is built around your life, not a fixed textbook sequence.",
+          "Yes. Choose one-on-one and every lesson is planned around your life.",
       },
       {
         id: "sp-3",
         question: "What if I want to learn alongside my children?",
         answer:
-          "Children and adults have separate sessions since the pace and approach differ significantly. Message Divinar to discuss scheduling both.",
+          "Children and adults learn at different paces, so I recommend separate lessons. Message me and we'll schedule both.",
       },
     ],
   },
   {
     id: "children",
     eyebrow: "Diaspora-Born Children",
-    headline: "Roots kept alive",
-    accent: "through language.",
+    headline: "Keep your child close",
+    accent: "to their roots.",
     rate: "$20 / session",
     intro:
-      "Children born outside Kenya to African parents grow up between two worlds. Swahili is often the language of grandparents, extended family, and the 'home' country they visit — and losing it means losing direct access to that part of themselves.",
+      "Your child may be growing up far from Kenya. Swahili lets them talk with grandparents and cousins without you translating.",
     points: [
       {
-        title: "Child-friendly pace",
-        body: "Lessons are structured around how children learn — short focused activities, games, songs, and plenty of encouragement. The approach adapts to the child's age and attention span.",
+        title: "Lessons children enjoy",
+        body: "Your child learns through short activities, games, songs and plenty of encouragement, matched to their age.",
       },
       {
-        title: "Cultural grounding",
-        body: "Language is woven into stories, traditions, and the everyday. Kenyan cultural context is built in, so children understand not just words but what those words mean to their family.",
+        title: "Your family's culture too",
+        body: "Stories and traditions help your child understand what the words mean to your family.",
       },
       {
-        title: "Bridges the gap with family",
-        body: "Many parents sign up specifically so children can speak directly with grandparents or cousins in Kenya. Divinar has taught many children with exactly this goal.",
+        title: "Talking with family at home",
+        body: "If you want your child to chat with relatives in Kenya, tell me. We'll practise those conversations.",
       },
       {
-        title: "Supports children at all levels",
-        body: "Some children arrive with partial Swahili from home — some with none at all. Lessons start wherever the child currently is, with no pressure to have any prior knowledge.",
+        title: "No Swahili needed to start",
+        body: "Whether your child knows a few words or none, we start where they are, with no pressure.",
       },
     ],
     faq: [
@@ -135,52 +135,52 @@ export const AUDIENCES: readonly Audience[] = [
         id: "ch-1",
         question: "What is the youngest age you teach?",
         answer:
-          "Children from age 6. Below that age, one-on-one online lessons are generally not effective — message Divinar on WhatsApp if you have a younger child to discuss options.",
+          "I teach children from age 6. If your child is younger, message me on WhatsApp and we'll talk about options.",
       },
       {
         id: "ch-2",
         question: "My child speaks no Swahili at all. Is that a problem?",
         answer:
-          "Not at all. Many of Divinar's diaspora students start from zero. Lessons begin with the most immediate and culturally meaningful vocabulary and build from there.",
+          "Not at all. We begin with family words and greetings, then build from there.",
       },
       {
         id: "ch-3",
         question: "Does the parent need to be present during sessions?",
         answer:
-          "Message Divinar to discuss what works best for your child's age and situation. For younger children especially, having a parent nearby is usually helpful.",
+          "For younger children, having you nearby usually helps. Message me and we'll agree what suits your child.",
       },
       {
         id: "ch-4",
         question: "How do I know if my child is making progress?",
         answer:
-          "Divinar is reachable between sessions on WhatsApp and can give you a direct account of how your child is doing and what to practise between lessons.",
+          "Ask me on WhatsApp. I'll tell you how your child is doing and what to practise at home.",
       },
     ],
   },
   {
     id: "adults",
-    eyebrow: "General Adult Learners",
-    headline: "Any reason.",
-    accent: "Any level.",
+    eyebrow: "Adult Learners",
+    headline: "Your reason.",
+    accent: "Your level.",
     rate: "$30 / session",
     intro:
-      "Not everyone learning Swahili is a diplomat or moving to Kenya. Some learn because they travel East Africa frequently. Some because a partner or friend speaks it. Some simply because they want to — and that is a perfectly good reason.",
+      "Maybe you travel to East Africa, your partner speaks Swahili or you've always wanted to learn. Any of those is a good enough reason.",
     points: [
       {
-        title: "Beginner to advanced",
-        body: "Whether you are starting from zero or looking to sharpen fluency and accent after years of speaking, lessons are built around where you are now.",
+        title: "Start where you are",
+        body: "Begin from zero, or sharpen the fluency and accent you already have.",
       },
       {
-        title: "Travel, work, or personal",
-        body: "If you need Swahili for travel across Kenya and Tanzania, for work with East African partners, or just for conversation — the lesson focus is shaped around your actual use case.",
+        title: "Learn what you'll use",
+        body: "Practise for a trip through Kenya and Tanzania, work with East African partners or everyday conversation.",
       },
       {
-        title: "Pronunciation and authenticity",
-        body: "Learning from a native Kenyan speaker means you learn pronunciation, rhythm, and idiom as it actually sounds — not a sanitised classroom version of the language.",
+        title: "Sound natural",
+        body: "Pick up pronunciation, rhythm and idiom from a native Kenyan speaker.",
       },
       {
-        title: "No fixed commitment",
-        body: "Sessions are pay-per-lesson. No monthly subscriptions, no long-term contracts. Book as frequently as suits your schedule and budget.",
+        title: "Stay flexible",
+        body: "Pay per lesson and book as often as your schedule and budget allow. No subscription.",
       },
     ],
     faq: [
@@ -188,20 +188,20 @@ export const AUDIENCES: readonly Audience[] = [
         id: "ad-1",
         question: "I already speak some Swahili. Can you work with that?",
         answer:
-          "Yes. Divinar assesses your current level through conversation at the start and builds from there. Intermediate and advanced learners focus on fluency, idiom, pronunciation accuracy, and natural pacing.",
+          "Yes. We start by chatting so I can hear your level. If you're past the basics, we work on fluency, idiom, pronunciation and pace.",
       },
       {
         id: "ad-2",
         question:
           "I only want basic phrases for a holiday. Is that worth doing?",
         answer:
-          "Absolutely — even a few sessions focused on the most useful travel phrases and cultural etiquette can significantly change how you experience a trip. Message Divinar to discuss what a focused short-term plan would look like.",
+          "Yes. A few lessons on travel phrases and etiquette can change how your trip feels. Message me about a short plan.",
       },
       {
         id: "ad-3",
         question: "How often should I have lessons to make real progress?",
         answer:
-          "That depends on your goals and schedule. Message Divinar on WhatsApp — she will give you an honest recommendation based on what you are trying to achieve.",
+          "It depends on your goal and your time. Tell me both on WhatsApp and I'll give you an honest recommendation.",
       },
     ],
   },
@@ -234,6 +234,6 @@ export const AUDIENCE_COMPARISON = [
     rate: "$30 / session",
     age: "18+",
     level: "All levels",
-    focus: "Travel, work, or personal",
+    focus: "Learn what you'll use",
   },
 ] as const;

@@ -5,6 +5,7 @@ import "./globals.css";
 import { Poppins, Roboto } from "next/font/google";
 import { Navbar } from "@/components/Shared/Navbar";
 import { Footer } from "@/components/Shared/Footer";
+import { StickyCTA } from "@/components/Shared/StickyCTA";
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -104,6 +105,7 @@ export default function RootLayout({
         <Navbar />
         {children}
         <Footer />
+        <StickyCTA />
       </body>
     </html>
   );
