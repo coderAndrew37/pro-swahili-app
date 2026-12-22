@@ -1,9 +1,10 @@
-import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
-import "./globals.css";
 import { SITE } from "@/lib/constants/site";
+import type { Metadata, Viewport } from "next";
+import "./globals.css";
 
 import { Poppins, Roboto } from "next/font/google";
+import { Navbar } from "@/components/Shared/Navbar";
+import { Footer } from "@/components/Shared/Footer";
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -46,7 +47,7 @@ export const metadata: Metadata = {
     siteName: SITE.name,
     title: "Swahili Lessons Online with a Native Kenyan Tutor",
     description: SITE.description,
-    locale: SITE.locale,
+    locale: "en_US",
     images: [
       {
         url: "/og-image.jpg", // 1200×630 — create this
@@ -58,7 +59,6 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    site: SITE.twitter,
     title: "Swahili Lessons Online with a Native Kenyan Tutor",
     description: SITE.description,
     images: ["/og-image.jpg"],
@@ -101,7 +101,9 @@ export default function RootLayout({
       className={`${poppins.variable} ${roboto.variable}`}
     >
       <body className="font-sans bg-surface text-ink antialiased">
+        <Navbar />
         {children}
+        <Footer />
       </body>
     </html>
   );

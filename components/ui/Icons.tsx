@@ -126,3 +126,9 @@ export const IconPin = (p: P) => (
     <circle cx="12" cy="10" r="3" {...base} />
   </svg>
 );
+
+export const ChevronLeft = (p: P) => (
+  <svg width="14" height="14" viewBox="0 0 14 14" {...p}>
+    <path d="M9 3L5 7l4 4" {...base} strokeWidth={1.6} />
+  </svg>
+);

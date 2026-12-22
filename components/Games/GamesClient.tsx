@@ -1,23 +1,23 @@
-// components/Games/GamesClient.tsx
-'use client';
+"use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { useSearchParams } from 'next/navigation';
-import Image from 'next/image';
-import Link from 'next/link';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Swiper, SwiperSlide } from 'swiper/react';
-import type { Swiper as SwiperClass } from 'swiper';
-import 'swiper/css';
+import { Button } from "@/components/ui/Button";
+import { ArrowRight, Check, WhatsApp } from "@/components/ui/Icons";
+import { Section } from "@/components/ui/Section";
+import { GAME_LEVELS } from "@/constants/gameData";
 import {
   buildWhatsAppUrl,
-  GAME_LEVELS,
   PHONE_KE,
   WHATSAPP_MESSAGES,
-} from '@/constants/gameData';
-import type { QuizStatus } from '@/types/game';
+} from "@/lib/constants/site";
+import type { QuizStatus } from "@/types/game";
+import { AnimatePresence, motion } from "framer-motion";
+import { useSearchParams } from "next/navigation";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import type { Swiper as SwiperClass } from "swiper";
+import "swiper/css";
+import { Swiper, SwiperSlide } from "swiper/react";
 
-/* ── Helpers ────────────────────────────────────────────────────── */
+/* ── Helpers ─────────────────────────────────────────────────── */
 
 function shuffle<T>(arr: readonly T[]): T[] {
   const copy = [...arr];
@@ -28,11 +28,9 @@ function shuffle<T>(arr: readonly T[]): T[] {
   return copy;
 }
 
-function buildOptions(levelItems: typeof GAME_LEVELS[number]['items']) {
-  return levelItems.map((item) => {
-    const distractors = shuffle(
-      levelItems.filter((o) => o.id !== item.id)
-    )
+function buildOptions(items: (typeof GAME_LEVELS)[number]["items"]) {
+  return items.map((item) => {
+    const distractors = shuffle(items.filter((o) => o.id !== item.id))
       .slice(0, 3)
       .map((o) => o.swahili);
     return { itemId: item.id, opts: shuffle([item.swahili, ...distractors]) };
@@ -55,13 +53,11 @@ function getStars(correct: number, total: number): 0 | 1 | 2 | 3 {
   return 0;
 }
 
-/* ── Icons (SVG only, no external deps) ─────────────────────────── */
+/* ── Local icons (kept inline only where used once) ──────────── */
 
-const FlameIcon = ({ className }: { className?: string }) => (
+const Flame = ({ className = "w-4 h-4" }: { className?: string }) => (
   <svg
     className={className}
-    width="14"
-    height="14"
     viewBox="0 0 24 24"
     fill="currentColor"
     aria-hidden="true"
@@ -70,19 +66,13 @@ const FlameIcon = ({ className }: { className?: string }) => (
   </svg>
 );
 
-const StarIcon = ({
-  filled,
-  size = 20,
-}: {
-  filled: boolean;
-  size?: number;
-}) => (
+const Star = ({ filled, size = 20 }: { filled: boolean; size?: number }) => (
   <svg
     width={size}
     height={size}
     viewBox="0 0 20 20"
-    fill={filled ? '#E86B1C' : 'none'}
-    stroke={filled ? '#E86B1C' : '#475569'}
+    fill={filled ? "rgb(var(--star))" : "none"}
+    stroke={filled ? "rgb(var(--star))" : "rgb(var(--border))"}
     strokeWidth="1.5"
     aria-hidden="true"
   >
@@ -90,30 +80,39 @@ const StarIcon = ({
   </svg>
 );
 
-const TrophyIcon = () => (
-  <svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-    <path d="M16 8h16v16a8 8 0 01-16 0V8z" fill="#E86B1C" opacity="0.9" />
-    <path d="M16 13H8v5a8 8 0 008 8M32 13h8v5a8 8 0 01-8 8" stroke="#E86B1C" strokeWidth="2.5" strokeLinecap="round" />
-    <path d="M24 32v8M17 44h14" stroke="#E86B1C" strokeWidth="2.5" strokeLinecap="round" />
-    <circle cx="24" cy="19" r="3" fill="white" opacity="0.4" />
+const Trophy = () => (
+  <svg
+    width="44"
+    height="44"
+    viewBox="0 0 48 48"
+    fill="none"
+    aria-hidden="true"
+  >
+    <path d="M16 8h16v16a8 8 0 01-16 0V8z" fill="rgb(var(--accent))" />
+    <path
+      d="M16 13H8v5a8 8 0 008 8M32 13h8v5a8 8 0 01-8 8"
+      stroke="rgb(var(--accent))"
+      strokeWidth="2.5"
+      strokeLinecap="round"
+    />
+    <path
+      d="M24 32v8M17 44h14"
+      stroke="rgb(var(--accent))"
+      strokeWidth="2.5"
+      strokeLinecap="round"
+    />
   </svg>
 );
 
-const WhatsAppIcon = () => (
-  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
-  </svg>
-);
-
-/* ── Level card ─────────────────────────────────────────────────── */
+/* ── Level card ──────────────────────────────────────────────── */
 
 interface LevelCardProps {
   index: number;
   title: string;
   wordCount: number;
-  isActive: boolean;
-  starsEarned: 0 | 1 | 2 | 3;
-  isCompleted: boolean;
+  active: boolean;
+  stars: 0 | 1 | 2 | 3;
+  completed: boolean;
   onClick: () => void;
 }
 
@@ -121,115 +120,82 @@ const LevelCard = ({
   index,
   title,
   wordCount,
-  isActive,
-  starsEarned,
-  isCompleted,
+  active,
+  stars,
+  completed,
   onClick,
 }: LevelCardProps) => (
   <button
     type="button"
     onClick={onClick}
-    className={`relative flex-shrink-0 w-44 lg:w-full text-left rounded-2xl border-2 px-5 py-4 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E86B1C] ${
-      isActive
-        ? 'border-[#E86B1C] bg-[#0A1628] shadow-lg shadow-orange-900/20'
-        : 'border-slate-200 bg-white hover:border-[#E86B1C]/50 hover:shadow-md'
+    className={`relative flex-shrink-0 w-44 lg:w-full text-left rounded-2xl border-2 px-4 py-3.5 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+      active
+        ? "border-accent bg-accent-soft"
+        : "border-border bg-card hover:border-accent/40"
     }`}
   >
-    {/* Completed checkmark badge */}
-    {isCompleted && (
-      <span className="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-green-500 flex items-center justify-center shadow-md">
-        <svg width="11" height="11" viewBox="0 0 11 11" fill="none">
-          <path
-            d="M2 5.5l2.5 2.5 4.5-4.5"
-            stroke="white"
-            strokeWidth="1.8"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
+    {completed && (
+      <span className="absolute -top-2 -right-2 w-5 h-5 rounded-full bg-green-500 flex items-center justify-center text-white">
+        <Check width={10} height={10} />
       </span>
     )}
 
     <p
-      className={`font-bold text-xs tracking-widest uppercase mb-1.5 ${
-        isActive ? 'text-[#E86B1C]' : 'text-slate-400'
-      }`}
+      className={`font-sans font-bold text-[10px] tracking-widest uppercase mb-1 ${active ? "text-accent" : "text-muted"}`}
     >
       Level {index + 1}
     </p>
     <p
-      className={`font-extrabold text-sm leading-snug mb-2 ${
-        isActive ? 'text-white' : 'text-[#0A1628]'
-      }`}
+      className={`font-sans font-extrabold text-sm leading-snug mb-1 ${active ? "text-ink" : "text-ink"}`}
     >
       {title}
     </p>
-    <p className="text-slate-400 text-xs mb-3">{wordCount} words</p>
+    <p className="text-muted text-[11px] mb-2.5">{wordCount} words</p>
 
-    {/* Stars earned or progress bar */}
-    {isCompleted ? (
+    {completed ? (
       <div className="flex gap-0.5">
         {[1, 2, 3].map((s) => (
-          <StarIcon key={s} filled={starsEarned >= s} size={14} />
+          <Star key={s} filled={stars >= s} size={13} />
         ))}
       </div>
     ) : (
       <div
-        className={`h-1 w-8 rounded-full transition-colors ${
-          isActive ? 'bg-[#E86B1C]' : 'bg-slate-200'
-        }`}
+        className={`h-1 w-7 rounded-full ${active ? "bg-accent" : "bg-border"}`}
       />
     )}
   </button>
 );
 
-/* ── Streak badge ───────────────────────────────────────────────── */
+/* ── Streak badge ────────────────────────────────────────────── */
 
-const StreakBadge = ({ streak }: { streak: number }) => {
-  const isOnFire = streak >= 5;
-  const isHot = streak >= 3;
+const StreakBadge = ({ streak }: { streak: number }) => (
+  <motion.div
+    key={streak}
+    initial={{ scale: 0.6, opacity: 0 }}
+    animate={{ scale: 1, opacity: 1 }}
+    transition={{ type: "spring", stiffness: 500, damping: 22 }}
+    className="flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-sans font-bold bg-accent-soft text-accent"
+  >
+    <Flame className="w-3.5 h-3.5" />
+    {streak}
+  </motion.div>
+);
 
-  return (
-    <motion.div
-      key={streak}
-      initial={{ scale: 0.6, opacity: 0, y: -4 }}
-      animate={{ scale: 1, opacity: 1, y: 0 }}
-      transition={{ type: 'spring', stiffness: 500, damping: 22 }}
-      className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-extrabold border ${
-        isOnFire
-          ? 'bg-red-500/20 text-red-300 border-red-500/30'
-          : isHot
-          ? 'bg-orange-500/20 text-orange-300 border-orange-500/30'
-          : 'bg-amber-500/20 text-amber-300 border-amber-500/30'
-      }`}
-    >
-      <FlameIcon
-        className={
-          isOnFire ? 'text-red-400' : isHot ? 'text-orange-400' : 'text-amber-400'
-        }
-      />
-      {streak}
-    </motion.div>
-  );
-};
-
-/* ── Dot progress ───────────────────────────────────────────────── */
-
-interface ProgressDotsProps {
-  total: number;
-  statuses: Record<string, QuizStatus>;
-  itemIds: string[];
-  currentIndex: number;
-}
+/* ── Progress dots ───────────────────────────────────────────── */
 
 const ProgressDots = ({
   total,
   statuses,
   itemIds,
   currentIndex,
-}: ProgressDotsProps) => (
+}: {
+  total: number;
+  statuses: Record<string, QuizStatus>;
+  itemIds: string[];
+  currentIndex: number;
+}) => (
   <div
-    className="flex items-center gap-1.5 flex-wrap justify-center"
+    className="flex items-center gap-1.5 justify-center"
     role="progressbar"
     aria-label={`Question ${currentIndex + 1} of ${total}`}
     aria-valuenow={currentIndex + 1}
@@ -237,111 +203,83 @@ const ProgressDots = ({
     aria-valuemax={total}
   >
     {Array.from({ length: total }).map((_, i) => {
-      const status = statuses[itemIds[i]] ?? 'unanswered';
-      const isCurrent = i === currentIndex;
-
-      let dotClass = 'bg-white/10 w-2';
-      if (status === 'correct') dotClass = 'bg-green-400 w-5';
-      else if (status === 'incorrect') dotClass = 'bg-red-400 w-5';
-      else if (isCurrent) dotClass = 'bg-[#E86B1C] w-5';
-
+      const s = statuses[itemIds[i]] ?? "unanswered";
+      const current = i === currentIndex;
+      const cls =
+        s === "correct"
+          ? "bg-green-500 w-5"
+          : s === "incorrect"
+            ? "bg-red-500 w-5"
+            : current
+              ? "bg-accent w-5"
+              : "bg-border w-2";
       return (
-        <motion.div
+        <div
           key={i}
-          layout
-          className={`h-1.5 rounded-full transition-all duration-300 ${dotClass}`}
+          className={`h-1.5 rounded-full transition-all duration-300 ${cls}`}
         />
       );
     })}
   </div>
 );
 
-/* ── Combo popup ────────────────────────────────────────────────── */
+/* ── Combo popup ─────────────────────────────────────────────── */
 
 const COMBO_MESSAGES: Record<number, string> = {
-  3: '3 in a row!',
-  4: '4 streak!',
-  5: 'On fire!',
-  6: 'Unstoppable!',
-  7: 'Incredible!',
-  8: 'Legendary!',
+  3: "3 in a row!",
+  4: "4 streak!",
+  5: "On fire!",
+  6: "Unstoppable!",
+  7: "Incredible!",
+  8: "Legendary!",
 };
 
-const ComboPopup = ({ streak }: { streak: number }) => {
-  const msg = COMBO_MESSAGES[streak] ?? `${streak} streak!`;
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: -16, scale: 0.8 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
-      exit={{ opacity: 0, y: -20, scale: 0.9 }}
-      transition={{ type: 'spring', stiffness: 500, damping: 24 }}
-      className="absolute -top-3 left-1/2 -translate-x-1/2 z-30 pointer-events-none"
-    >
-      <div className="bg-[#E86B1C] text-white font-extrabold text-sm px-5 py-2.5 rounded-full shadow-xl shadow-orange-900/40 flex items-center gap-2 whitespace-nowrap">
-        <FlameIcon className="text-yellow-200" />
-        {msg}
-      </div>
-    </motion.div>
-  );
-};
+const ComboPopup = ({ streak }: { streak: number }) => (
+  <motion.div
+    initial={{ opacity: 0, y: -16, scale: 0.85 }}
+    animate={{ opacity: 1, y: 0, scale: 1 }}
+    exit={{ opacity: 0, y: -16 }}
+    transition={{ type: "spring", stiffness: 500, damping: 24 }}
+    className="absolute -top-3 left-1/2 -translate-x-1/2 z-30 pointer-events-none"
+  >
+    <div className="bg-accent text-white font-sans font-bold text-sm px-4 py-2 rounded-full shadow-lg flex items-center gap-1.5 whitespace-nowrap">
+      <Flame className="w-4 h-4" />
+      {COMBO_MESSAGES[streak] ?? `${streak} streak!`}
+    </div>
+  </motion.div>
+);
 
-/* ── Answer button ──────────────────────────────────────────────── */
-
-interface AnswerButtonProps {
-  label: string;
-  keyHint: string;
-  isCorrect: boolean;
-  questionStatus: QuizStatus;
-  isSelectedWrong: boolean;
-  onSelect: () => void;
-}
+/* ── Answer button ───────────────────────────────────────────── */
 
 const AnswerButton = ({
   label,
   keyHint,
   isCorrect,
-  questionStatus,
-  isSelectedWrong,
+  status,
+  selectedWrong,
   onSelect,
-}: AnswerButtonProps) => {
-  const isAnswered = questionStatus !== 'unanswered';
+}: {
+  label: string;
+  keyHint: string;
+  isCorrect: boolean;
+  status: QuizStatus;
+  selectedWrong: boolean;
+  onSelect: () => void;
+}) => {
+  const answered = status !== "unanswered";
+  let cls = "bg-card border-border text-ink hover:border-accent";
+  let badge = "bg-surface text-muted";
 
-  let containerClass =
-    'bg-white/5 border-white/15 text-white hover:bg-white/10 hover:border-[#E86B1C]/50';
-  let badgeClass = 'border-white/20 text-white/40';
-  let badgeContent: React.ReactNode = keyHint;
-
-  if (isAnswered) {
+  if (answered) {
     if (isCorrect) {
-      containerClass = 'bg-green-500/15 border-green-500/60 text-green-300';
-      badgeClass = 'border-green-500/60 text-green-400 bg-green-500/10';
-      badgeContent = (
-        <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
-          <path
-            d="M2 5l2.5 2.5 3.5-3.5"
-            stroke="currentColor"
-            strokeWidth="1.8"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
-      );
-    } else if (isSelectedWrong) {
-      containerClass = 'bg-red-500/15 border-red-500/60 text-red-300';
-      badgeClass = 'border-red-500/60 text-red-400 bg-red-500/10';
-      badgeContent = (
-        <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
-          <path
-            d="M3 3l4 4M7 3l-4 4"
-            stroke="currentColor"
-            strokeWidth="1.8"
-            strokeLinecap="round"
-          />
-        </svg>
-      );
+      cls =
+        "bg-green-500/10 border-green-500 text-green-700 dark:text-green-400";
+      badge = "bg-green-500 text-white";
+    } else if (selectedWrong) {
+      cls = "bg-red-500/10 border-red-500 text-red-700 dark:text-red-400";
+      badge = "bg-red-500 text-white";
     } else {
-      containerClass = 'bg-white/2 border-white/8 text-white/20 cursor-not-allowed';
-      badgeClass = 'border-white/10 text-white/15';
+      cls = "bg-surface border-border text-muted opacity-50";
     }
   }
 
@@ -349,41 +287,22 @@ const AnswerButton = ({
     <motion.button
       type="button"
       onClick={onSelect}
-      disabled={isAnswered}
-      whileHover={!isAnswered ? { scale: 1.02, y: -1 } : {}}
-      whileTap={!isAnswered ? { scale: 0.97 } : {}}
-      animate={
-        isAnswered && isCorrect
-          ? { scale: [1, 1.04, 1] }
-          : isAnswered && isSelectedWrong
-          ? { x: [0, -6, 6, -4, 4, 0] }
-          : {}
-      }
-      transition={{ duration: 0.3 }}
-      className={`flex items-center gap-3 border-2 rounded-2xl px-4 py-3.5 font-bold text-sm transition-colors duration-200 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E86B1C] disabled:cursor-default w-full ${containerClass}`}
+      disabled={answered}
+      whileHover={!answered ? { y: -1 } : {}}
+      whileTap={!answered ? { scale: 0.98 } : {}}
+      className={`flex items-center gap-2.5 border-2 rounded-xl px-3.5 py-3 font-sans font-semibold text-sm transition-colors duration-200 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:cursor-default w-full ${cls}`}
     >
       <span
-        className={`flex-shrink-0 w-6 h-6 rounded-lg border flex items-center justify-center text-xs font-extrabold transition-colors ${badgeClass}`}
+        className={`flex-shrink-0 w-6 h-6 rounded-md flex items-center justify-center text-xs font-bold ${badge}`}
       >
-        {badgeContent}
+        {answered && isCorrect ? <Check width={11} height={11} /> : keyHint}
       </span>
       <span className="flex-1 leading-snug">{label}</span>
     </motion.button>
   );
 };
 
-/* ── Success screen ─────────────────────────────────────────────── */
-
-interface SuccessScreenProps {
-  levelIndex: number;
-  score: number;
-  correctCount: number;
-  totalItems: number;
-  bestStreak: number;
-  hasNextLevel: boolean;
-  onNextLevel: () => void;
-  onReplay: () => void;
-}
+/* ── Success screen ──────────────────────────────────────────── */
 
 const SuccessScreen = ({
   levelIndex,
@@ -391,174 +310,141 @@ const SuccessScreen = ({
   correctCount,
   totalItems,
   bestStreak,
-  hasNextLevel,
-  onNextLevel,
+  hasNext,
+  onNext,
   onReplay,
-}: SuccessScreenProps) => {
-  const whatsappUrl = buildWhatsAppUrl(WHATSAPP_MESSAGES.level1Complete);
+}: {
+  levelIndex: number;
+  score: number;
+  correctCount: number;
+  totalItems: number;
+  bestStreak: number;
+  hasNext: boolean;
+  onNext: () => void;
+  onReplay: () => void;
+}) => {
   const stars = getStars(correctCount, totalItems);
   const pct = Math.round((correctCount / totalItems) * 100);
-
-  const starMessage =
+  const msg =
     stars === 3
-      ? 'Perfect — you nailed every word!'
+      ? "Perfect — you nailed every word!"
       : stars === 2
-      ? 'Great effort — almost perfect.'
-      : stars === 1
-      ? 'Good start — try again for more stars.'
-      : 'Keep practising — you\'ll get there.';
+        ? "Great effort — almost perfect."
+        : stars === 1
+          ? "Good start — try again for more stars."
+          : "Keep practising — you'll get there.";
 
   return (
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      className="text-center py-4"
+      className="text-center py-2"
     >
-      {/* Trophy */}
-      <motion.div
-        initial={{ scale: 0, rotate: -15 }}
-        animate={{ scale: 1, rotate: 0 }}
-        transition={{ type: 'spring', stiffness: 280, damping: 18, delay: 0.05 }}
-        className="flex justify-center mb-5"
-      >
-        <TrophyIcon />
-      </motion.div>
+      <div className="flex justify-center mb-4">
+        <Trophy />
+      </div>
 
-      {/* Stars */}
-      <div className="flex justify-center gap-3 mb-4">
+      <div className="flex justify-center gap-2 mb-4">
         {[1, 2, 3].map((s, i) => (
           <motion.div
             key={s}
             initial={{ scale: 0, rotate: -30 }}
             animate={{ scale: 1, rotate: 0 }}
             transition={{
-              type: 'spring',
+              type: "spring",
               stiffness: 400,
               damping: 16,
               delay: 0.2 + i * 0.1,
             }}
           >
-            <StarIcon filled={stars >= s} size={28} />
+            <Star filled={stars >= s} size={26} />
           </motion.div>
         ))}
       </div>
 
-      <motion.div
-        initial={{ opacity: 0, y: 8 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.5 }}
-      >
-        <p className="text-white font-extrabold text-xl mb-1">
-          Hongera! Level {levelIndex + 1} complete.
-        </p>
-        <p className="text-white/40 text-sm mb-7">{starMessage}</p>
-      </motion.div>
+      <p className="font-sans font-extrabold text-xl text-ink mb-1">
+        Hongera! Level {levelIndex + 1} complete.
+      </p>
+      <p className="text-muted text-sm mb-6">{msg}</p>
 
-      {/* Stats */}
-      <motion.div
-        initial={{ opacity: 0, y: 8 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.6 }}
-        className="grid grid-cols-3 gap-2 mb-7"
-      >
+      <div className="grid grid-cols-3 gap-2 mb-6">
         {[
-          { label: 'Score', value: score.toLocaleString() },
-          { label: 'Accuracy', value: `${pct}%` },
-          { label: 'Best run', value: `${bestStreak}×` },
-        ].map((stat) => (
+          { label: "Score", value: score.toLocaleString() },
+          { label: "Accuracy", value: `${pct}%` },
+          { label: "Best run", value: `${bestStreak}×` },
+        ].map((s) => (
           <div
-            key={stat.label}
-            className="bg-white/5 border border-white/10 rounded-xl py-3 px-2"
+            key={s.label}
+            className="bg-surface border border-border rounded-xl py-3 px-2"
           >
-            <p className="text-[#E86B1C] font-extrabold text-xl leading-none mb-1">
-              {stat.value}
+            <p className="font-sans font-extrabold text-accent text-xl leading-none mb-1">
+              {s.value}
             </p>
-            <p className="text-white/30 text-xs">{stat.label}</p>
+            <p className="text-muted text-[11px]">{s.label}</p>
           </div>
         ))}
-      </motion.div>
+      </div>
 
-      {/* CTAs */}
-      <motion.div
-        initial={{ opacity: 0, y: 8 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.7 }}
-        className="flex flex-col gap-3"
-      >
-        <a
-          href={whatsappUrl}
+      <div className="flex flex-col gap-2.5">
+        <Button
+          href={buildWhatsAppUrl(WHATSAPP_MESSAGES.level1Complete)}
           target="_blank"
           rel="noopener noreferrer"
-          className="w-full inline-flex items-center justify-center gap-2 bg-[#E86B1C] hover:bg-orange-600 text-white font-extrabold text-sm px-6 py-4 rounded-xl transition-colors"
+          fullWidth
         >
-          <WhatsAppIcon />
-          Book a Lesson with Divinar
-        </a>
+          <WhatsApp />
+          Book a lesson with Divinar
+        </Button>
 
-        {hasNextLevel ? (
-          <button
-            type="button"
-            onClick={onNextLevel}
-            className="w-full inline-flex items-center justify-center gap-2 border-2 border-white/15 text-white font-extrabold text-sm px-6 py-3.5 rounded-xl hover:bg-white/8 hover:border-white/30 transition-colors"
+        {hasNext ? (
+          <Button
+            variant="secondary"
+            fullWidth
+            onClick={onNext}
+            rightIcon={<ArrowRight />}
           >
-            Next Level
-            <svg
-              width="14"
-              height="14"
-              viewBox="0 0 14 14"
-              fill="none"
-              aria-hidden="true"
-            >
-              <path
-                d="M3 7h8M7 3l4 4-4 4"
-                stroke="currentColor"
-                strokeWidth="1.8"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-          </button>
+            Next level
+          </Button>
         ) : (
-          <button
-            type="button"
-            onClick={() => {}}
-            className="w-full inline-flex items-center justify-center border-2 border-white/15 text-white font-extrabold text-sm px-6 py-3.5 rounded-xl cursor-default"
-          >
-            All Levels Done!
-          </button>
+          <p className="text-muted text-sm py-2">
+            All levels done — you&apos;re on your way.
+          </p>
         )}
 
         <button
           type="button"
           onClick={onReplay}
-          className="text-white/25 hover:text-white/60 text-sm font-medium underline underline-offset-4 transition-colors"
+          className="text-muted hover:text-accent text-sm font-medium underline underline-offset-4 transition-colors"
         >
           Play Level {levelIndex + 1} again
         </button>
-      </motion.div>
+      </div>
     </motion.div>
   );
 };
 
-/* ── Main component ─────────────────────────────────────────────── */
+/* ── Main ────────────────────────────────────────────────────── */
 
 export default function GamesClient() {
   const searchParams = useSearchParams();
-  const initialLevelIndex = useMemo(
-    () => getLevelIndex(searchParams.get('level')),
-    [searchParams]
+  const initial = useMemo(
+    () => getLevelIndex(searchParams.get("level")),
+    [searchParams],
   );
 
-  /* ── State ── */
-  const [activeLevelIndex, setActiveLevelIndex] = useState(initialLevelIndex);
+  const [activeLevelIndex, setActiveLevelIndex] = useState(initial);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [statuses, setStatuses] = useState<Record<string, QuizStatus>>({});
   const [selectedOption, setSelectedOption] = useState<string | null>(null);
   const [isComplete, setIsComplete] = useState(false);
-  const [completedLevels, setCompletedLevels] = useState<Set<number>>(new Set());
-  const [levelStars, setLevelStars] = useState<Record<number, 0 | 1 | 2 | 3>>({});
-  const [options, setOptions] = useState<{ itemId: string; opts: string[] }[]>(
-    () => buildOptions(GAME_LEVELS[initialLevelIndex].items)
+  const [completedLevels, setCompletedLevels] = useState<Set<number>>(
+    new Set(),
+  );
+  const [levelStars, setLevelStars] = useState<Record<number, 0 | 1 | 2 | 3>>(
+    {},
+  );
+  const [options, setOptions] = useState(() =>
+    buildOptions(GAME_LEVELS[initial].items),
   );
   const [score, setScore] = useState(0);
   const [streak, setStreak] = useState(0);
@@ -567,26 +453,23 @@ export default function GamesClient() {
   const [showCombo, setShowCombo] = useState(false);
   const [comboStreak, setComboStreak] = useState(0);
 
-  /* ── Refs ── */
   const swiperRef = useRef<SwiperClass | null>(null);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const comboTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const isFirstMount = useRef(true);
+  const firstMount = useRef(true);
 
-  /* ── Derived ── */
   const activeLevel = GAME_LEVELS[activeLevelIndex];
   const currentItem = activeLevel.items[currentIndex];
-  const currentStatus: QuizStatus = statuses[currentItem?.id] ?? 'unanswered';
+  const currentStatus: QuizStatus = statuses[currentItem?.id] ?? "unanswered";
   const currentOptions = useMemo(
     () => options.find((o) => o.itemId === currentItem?.id)?.opts ?? [],
-    [options, currentItem]
+    [options, currentItem],
   );
   const hasNextLevel = activeLevelIndex < GAME_LEVELS.length - 1;
 
-  /* ── Reset on level change ── */
   useEffect(() => {
-    if (isFirstMount.current) {
-      isFirstMount.current = false;
+    if (firstMount.current) {
+      firstMount.current = false;
       return;
     }
     if (timerRef.current) clearTimeout(timerRef.current);
@@ -604,84 +487,61 @@ export default function GamesClient() {
     swiperRef.current?.slideTo(0, 0);
   }, [activeLevelIndex]);
 
-  /* ── Update stars on completion ── */
-  useEffect(() => {
-    if (!isComplete) return;
-    const earned = getStars(correctCount, activeLevel.items.length);
-    setCompletedLevels((prev) => new Set(prev).add(activeLevelIndex));
-    setLevelStars((prev) => ({
-      ...prev,
-      [activeLevelIndex]: Math.max(
-        prev[activeLevelIndex] ?? 0,
-        earned
-      ) as 0 | 1 | 2 | 3,
-    }));
-  }, [isComplete, correctCount, activeLevel.items.length, activeLevelIndex]);
-
-  /* ── Cleanup ── */
   useEffect(
     () => () => {
       if (timerRef.current) clearTimeout(timerRef.current);
       if (comboTimerRef.current) clearTimeout(comboTimerRef.current);
     },
-    []
+    [],
   );
 
-  /* ── Handlers ── */
-  const handleNext = useCallback(() => {
+  const next = useCallback(() => {
     if (timerRef.current) {
       clearTimeout(timerRef.current);
       timerRef.current = null;
     }
-    const next = currentIndex + 1;
-    if (next >= activeLevel.items.length) {
-      setIsComplete(true);
-    } else {
-      setCurrentIndex(next);
+    const n = currentIndex + 1;
+    if (n >= activeLevel.items.length) setIsComplete(true);
+    else {
+      setCurrentIndex(n);
       setSelectedOption(null);
-      swiperRef.current?.slideTo(next);
+      swiperRef.current?.slideTo(n);
     }
   }, [currentIndex, activeLevel.items.length]);
 
-  const handleAnswer = useCallback(
+  const answer = useCallback(
     (selected: string) => {
-      if (!currentItem || currentStatus !== 'unanswered') return;
-      const isCorrect = selected === currentItem.swahili;
-
+      if (!currentItem || currentStatus !== "unanswered") return;
+      const correct = selected === currentItem.swahili;
       setSelectedOption(selected);
-      setStatuses((prev) => ({
-        ...prev,
-        [currentItem.id]: isCorrect ? 'correct' : 'incorrect',
+      setStatuses((p) => ({
+        ...p,
+        [currentItem.id]: correct ? "correct" : "incorrect",
       }));
 
-      if (isCorrect) {
+      if (correct) {
         const newStreak = streak + 1;
-        const newBest = Math.max(bestStreak, newStreak);
-        const streakBonus = newStreak > 1 ? (newStreak - 1) * 25 : 0;
-
+        const bonus = newStreak > 1 ? (newStreak - 1) * 25 : 0;
         setStreak(newStreak);
-        setBestStreak(newBest);
-        setScore((prev) => prev + 100 + streakBonus);
-        setCorrectCount((prev) => prev + 1);
+        setBestStreak((b) => Math.max(b, newStreak));
+        setScore((s) => s + 100 + bonus);
+        setCorrectCount((c) => c + 1);
 
         if (newStreak >= 3) {
           setComboStreak(newStreak);
           setShowCombo(true);
           if (comboTimerRef.current) clearTimeout(comboTimerRef.current);
-          comboTimerRef.current = setTimeout(
-            () => setShowCombo(false),
-            1600
-          );
+          comboTimerRef.current = setTimeout(() => setShowCombo(false), 1600);
         }
-        timerRef.current = setTimeout(handleNext, 700);
+        timerRef.current = setTimeout(next, 700);
       } else {
         setStreak(0);
       }
     },
-    [currentItem, currentStatus, streak, bestStreak, handleNext]
+    [currentItem, currentStatus, streak, next],
   );
 
-  const handleReplay = useCallback(() => {
+  const replay = useCallback(() => {
     if (timerRef.current) clearTimeout(timerRef.current);
     setCurrentIndex(0);
     setStatuses({});
@@ -696,133 +556,92 @@ export default function GamesClient() {
     swiperRef.current?.slideTo(0, 0);
   }, [activeLevel.items]);
 
-  /* ── Keyboard ── */
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (isComplete) return;
-      if (currentStatus !== 'unanswered') {
-        if (e.key === 'Enter' || e.key === ' ') {
+      if (currentStatus !== "unanswered") {
+        if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
-          handleNext();
+          next();
         }
         return;
       }
-      const idx = ['1', '2', '3', '4'].indexOf(e.key);
-      if (idx !== -1 && currentOptions[idx]) {
-        handleAnswer(currentOptions[idx]);
-      }
+      const i = ["1", "2", "3", "4"].indexOf(e.key);
+      if (i !== -1 && currentOptions[i]) answer(currentOptions[i]);
     };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [currentStatus, currentOptions, handleAnswer, handleNext, isComplete]);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [currentStatus, currentOptions, answer, next, isComplete]);
 
   return (
-    <div className="bg-[#F8FAFC] min-h-screen">
-
-      {/* ── HERO ──────────────────────────────────────────────── */}
-      <section className="relative bg-[#0A1628] pt-20 pb-14 px-6 overflow-hidden">
-        {/* Grid pattern */}
-        <div
-          className="absolute inset-0 opacity-[0.04]"
-          style={{
-            backgroundImage:
-              'linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px)',
-            backgroundSize: '48px 48px',
-          }}
-          aria-hidden="true"
-        />
-        {/* Radial glow */}
-        <div
-          className="absolute inset-0 opacity-20"
-          style={{
-            background:
-              'radial-gradient(ellipse 60% 50% at 50% 100%, #E86B1C, transparent)',
-          }}
-          aria-hidden="true"
-        />
-
-        <div className="relative max-w-3xl mx-auto text-center">
-          <div className="inline-flex items-center gap-2 mb-5 justify-center">
-            <span className="w-1 h-4 bg-[#E86B1C] rounded-full" aria-hidden="true" />
-            <span className="text-[#E86B1C] font-semibold text-sm tracking-widest uppercase">
-              Free Swahili Quiz
-            </span>
-          </div>
-          <h1
-            className="text-white font-extrabold leading-tight tracking-tight mb-4"
-            style={{ fontSize: 'clamp(2rem, 5vw, 3.5rem)' }}
-          >
-            HOW MUCH SWAHILI
-            <br />
-            <span className="text-[#E86B1C]">DO YOU KNOW?</span>
+    <>
+      {/* ── HERO ──────────────────────────────────────────── */}
+      <section className="bg-card border-b border-border">
+        <div className="container-x py-14 lg:py-20 text-center">
+          <p className="eyebrow mb-3">Free Swahili quiz</p>
+          <h1 className="h-display max-w-2xl mx-auto">
+            How much Swahili do you <span className="text-accent">know?</span>
           </h1>
-          <p className="text-slate-400 text-base lg:text-lg max-w-md mx-auto">
+          <p className="mt-4 text-muted text-lg max-w-md mx-auto">
             Pick a level and find out. Free to play — no sign-up needed.
           </p>
         </div>
       </section>
 
-      {/* ── MAIN LAYOUT ───────────────────────────────────────── */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-12 lg:py-16">
+      {/* ── MAIN ──────────────────────────────────────────── */}
+      <Section>
         <div className="flex flex-col lg:flex-row gap-8 items-start">
-
-          {/* ── Level selector — sticky sidebar ── */}
-          <div className="w-full lg:w-64 flex-shrink-0 lg:sticky lg:top-24">
-            <p className="text-[#0A1628] font-extrabold text-xs tracking-widest uppercase mb-4 px-1">
-              Choose Level
+          {/* Level selector */}
+          <aside className="w-full lg:w-64 flex-shrink-0 lg:sticky lg:top-24">
+            <p className="font-sans font-bold text-xs uppercase tracking-wider text-muted mb-3">
+              Choose level
             </p>
-
-            {/* Mobile: horizontal scroll | Desktop: vertical stack */}
             <div className="flex gap-3 overflow-x-auto pb-2 snap-x lg:flex-col lg:overflow-visible lg:pb-0">
-              {GAME_LEVELS.map((level, index) => (
+              {GAME_LEVELS.map((level, i) => (
                 <div key={level.id} className="snap-start">
                   <LevelCard
-                    index={index}
+                    index={i}
                     title={level.title}
                     wordCount={level.items.length}
-                    isActive={index === activeLevelIndex}
-                    starsEarned={levelStars[index] ?? 0}
-                    isCompleted={completedLevels.has(index)}
-                    onClick={() => setActiveLevelIndex(index)}
+                    active={i === activeLevelIndex}
+                    stars={levelStars[i] ?? 0}
+                    completed={completedLevels.has(i)}
+                    onClick={() => setActiveLevelIndex(i)}
                   />
                 </div>
               ))}
             </div>
 
-            {/* Keyboard shortcuts — desktop only */}
-            <div className="hidden lg:block mt-6 bg-white border border-slate-200 rounded-2xl p-4">
-              <p className="text-slate-500 text-xs font-bold uppercase tracking-wide mb-3">
+            <div className="hidden lg:block mt-6 card p-4">
+              <p className="text-muted text-[11px] font-sans font-bold uppercase tracking-wider mb-3">
                 Keyboard shortcuts
               </p>
               <div className="flex flex-col gap-2">
                 {[
-                  ['1 – 4', 'Select answer'],
-                  ['Enter', 'Next word'],
-                ].map(([key, label]) => (
-                  <div key={key} className="flex items-center gap-2.5">
-                    <kbd className="bg-[#F8FAFC] border border-slate-200 rounded-lg px-2 py-1 text-xs font-mono text-[#0A1628] font-bold">
-                      {key}
+                  ["1 – 4", "Select answer"],
+                  ["Enter", "Next word"],
+                ].map(([k, l]) => (
+                  <div key={k} className="flex items-center gap-2.5">
+                    <kbd className="bg-surface border border-border rounded-md px-2 py-1 text-[11px] font-mono text-ink font-bold">
+                      {k}
                     </kbd>
-                    <span className="text-slate-400 text-xs">{label}</span>
+                    <span className="text-muted text-xs">{l}</span>
                   </div>
                 ))}
               </div>
             </div>
-          </div>
+          </aside>
 
-          {/* ── Game card ── */}
+          {/* Game card — light, consistent with the rest of the site */}
           <div className="flex-1 min-w-0">
             <div className="max-w-lg mx-auto">
-              {/* Dark game card */}
-              <div className="bg-[#0A1628] rounded-3xl shadow-2xl shadow-[#0A1628]/40 overflow-hidden ring-1 ring-white/[0.06]">
-
+              <div className="card shadow-[0_8px_32px_-12px_rgb(0_0_0_/_0.08)] overflow-hidden">
                 <AnimatePresence mode="wait">
                   {isComplete ? (
                     <motion.div
                       key="success"
-                      initial={{ opacity: 0, scale: 0.98 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      transition={{ duration: 0.35 }}
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
                       className="px-6 py-8"
                     >
                       <SuccessScreen
@@ -831,11 +650,9 @@ export default function GamesClient() {
                         correctCount={correctCount}
                         totalItems={activeLevel.items.length}
                         bestStreak={bestStreak}
-                        hasNextLevel={hasNextLevel}
-                        onNextLevel={() =>
-                          setActiveLevelIndex(activeLevelIndex + 1)
-                        }
-                        onReplay={handleReplay}
+                        hasNext={hasNextLevel}
+                        onNext={() => setActiveLevelIndex(activeLevelIndex + 1)}
+                        onReplay={replay}
                       />
                     </motion.div>
                   ) : (
@@ -844,33 +661,25 @@ export default function GamesClient() {
                       initial={{ opacity: 0 }}
                       animate={{ opacity: 1 }}
                     >
-                      {/* Score + Streak header */}
-                      <div className="flex items-center justify-between px-6 pt-6 pb-4">
+                      {/* Score header */}
+                      <div className="flex items-center justify-between px-6 pt-5 pb-3">
                         <div>
-                          <p className="text-white/30 text-xs font-semibold uppercase tracking-wider mb-0.5">
+                          <p className="text-muted text-[10px] font-sans font-bold uppercase tracking-wider mb-0.5">
                             Score
                           </p>
-                          <AnimatePresence mode="wait">
-                            <motion.p
-                              key={score}
-                              initial={{ opacity: 0, y: -6 }}
-                              animate={{ opacity: 1, y: 0 }}
-                              transition={{ duration: 0.2 }}
-                              className="text-white font-extrabold text-2xl tabular-nums leading-none"
-                            >
-                              {score.toLocaleString()}
-                            </motion.p>
-                          </AnimatePresence>
+                          <p className="font-sans font-extrabold text-2xl text-ink tabular-nums leading-none">
+                            {score.toLocaleString()}
+                          </p>
                         </div>
                         <AnimatePresence mode="wait">
                           {streak > 0 && (
-                            <StreakBadge key={`streak-${streak}`} streak={streak} />
+                            <StreakBadge key={`s-${streak}`} streak={streak} />
                           )}
                         </AnimatePresence>
                       </div>
 
-                      {/* Dot progress */}
-                      <div className="px-6 pb-5">
+                      {/* Dots */}
+                      <div className="px-6 pb-4">
                         <ProgressDots
                           total={activeLevel.items.length}
                           statuses={statuses}
@@ -881,294 +690,192 @@ export default function GamesClient() {
 
                       {/* Quiz area */}
                       <div className="relative px-6 pb-6">
-                        {/* Combo popup */}
                         <AnimatePresence>
                           {showCombo && (
                             <ComboPopup
-                              key={`combo-${comboStreak}`}
+                              key={`c-${comboStreak}`}
                               streak={comboStreak}
                             />
                           )}
                         </AnimatePresence>
 
-                        {/* Emoji card — Swiper controlled by ref */}
                         <Swiper
                           onSwiper={(s) => {
                             swiperRef.current = s;
                           }}
                           allowTouchMove={false}
                           spaceBetween={0}
-                          className="mb-5"
+                          className="mb-4"
                         >
                           {activeLevel.items.map((item) => {
-                            const itemStatus: QuizStatus =
-                              statuses[item.id] ?? 'unanswered';
+                            const st = statuses[item.id] ?? "unanswered";
                             const isCurrent = item.id === currentItem?.id;
-
                             return (
                               <SwiperSlide key={item.id}>
                                 <div
                                   className={`rounded-2xl border flex flex-col items-center justify-center py-10 transition-colors duration-300 ${
-                                    isCurrent && itemStatus === 'correct'
-                                      ? 'border-green-500/40 bg-green-500/8'
-                                      : isCurrent && itemStatus === 'incorrect'
-                                      ? 'border-red-500/40 bg-red-500/8'
-                                      : 'border-white/8 bg-white/3'
+                                    isCurrent && st === "correct"
+                                      ? "border-green-500/50 bg-green-500/5"
+                                      : isCurrent && st === "incorrect"
+                                        ? "border-red-500/50 bg-red-500/5"
+                                        : "border-border bg-surface"
                                   }`}
                                 >
-                                  <motion.span
-                                    animate={
-                                      isCurrent && itemStatus === 'correct'
-                                        ? {
-                                            scale: [1, 1.2, 0.95, 1.1, 1],
-                                            rotate: [0, -5, 5, -3, 0],
-                                          }
-                                        : isCurrent && itemStatus === 'incorrect'
-                                        ? { x: [0, -8, 8, -5, 5, -3, 3, 0] }
-                                        : {}
-                                    }
-                                    transition={{ duration: 0.4 }}
-                                    className="text-7xl lg:text-8xl mb-4 select-none block"
+                                  <span
+                                    className="text-7xl mb-3 select-none"
                                     role="img"
                                     aria-label={item.english}
                                   >
                                     {item.emoji}
-                                  </motion.span>
-                                  <p className="text-white/30 text-sm font-medium">
+                                  </span>
+                                  <p className="text-muted text-sm font-medium">
                                     What is this in Swahili?
                                   </p>
-
-                                  {/* Reveal correct/wrong below emoji */}
-                                  <AnimatePresence>
-                                    {isCurrent && itemStatus === 'correct' && (
-                                      <motion.p
-                                        initial={{ opacity: 0, y: 6 }}
-                                        animate={{ opacity: 1, y: 0 }}
-                                        className="text-green-400 font-extrabold text-lg mt-3"
-                                      >
+                                  {isCurrent && st === "correct" && (
+                                    <motion.p
+                                      initial={{ opacity: 0, y: 4 }}
+                                      animate={{ opacity: 1, y: 0 }}
+                                      className="text-green-600 dark:text-green-400 font-sans font-bold text-lg mt-3"
+                                    >
+                                      {item.swahili}
+                                    </motion.p>
+                                  )}
+                                  {isCurrent && st === "incorrect" && (
+                                    <motion.p
+                                      initial={{ opacity: 0, y: 4 }}
+                                      animate={{ opacity: 1, y: 0 }}
+                                      className="text-muted text-sm mt-3"
+                                    >
+                                      Answer:{" "}
+                                      <span className="text-ink font-bold">
                                         {item.swahili}
-                                      </motion.p>
-                                    )}
-                                    {isCurrent && itemStatus === 'incorrect' && (
-                                      <motion.p
-                                        initial={{ opacity: 0, y: 6 }}
-                                        animate={{ opacity: 1, y: 0 }}
-                                        className="text-white/40 text-sm mt-3"
-                                      >
-                                        Answer:{' '}
-                                        <span className="text-white font-extrabold">
-                                          {item.swahili}
-                                        </span>
-                                      </motion.p>
-                                    )}
-                                  </AnimatePresence>
+                                      </span>
+                                    </motion.p>
+                                  )}
                                 </div>
                               </SwiperSlide>
                             );
                           })}
                         </Swiper>
 
-                        {/* Answer options — 2×2 grid */}
-                        <div className="grid grid-cols-2 gap-2.5 mb-4">
+                        <div className="grid grid-cols-2 gap-2.5 mb-3">
                           {currentOptions.map((opt, i) => (
                             <AnswerButton
                               key={`${currentItem?.id}-${opt}`}
                               label={opt}
                               keyHint={String(i + 1)}
                               isCorrect={opt === currentItem?.swahili}
-                              questionStatus={currentStatus}
-                              isSelectedWrong={
-                                currentStatus === 'incorrect' &&
+                              status={currentStatus}
+                              selectedWrong={
+                                currentStatus === "incorrect" &&
                                 opt === selectedOption
                               }
-                              onSelect={() => handleAnswer(opt)}
+                              onSelect={() => answer(opt)}
                             />
                           ))}
                         </div>
 
-                        {/* Next word — only on wrong answer */}
-                        <AnimatePresence>
-                          {currentStatus === 'incorrect' && (
-                            <motion.button
-                              initial={{ opacity: 0, y: 8 }}
-                              animate={{ opacity: 1, y: 0 }}
-                              exit={{ opacity: 0, y: 4 }}
-                              type="button"
-                              onClick={handleNext}
-                              className="w-full border-2 border-white/15 text-white font-extrabold text-sm rounded-xl px-6 py-3.5 hover:bg-white/8 hover:border-white/30 transition-colors"
+                        {currentStatus === "incorrect" && (
+                          <motion.div
+                            initial={{ opacity: 0, y: 6 }}
+                            animate={{ opacity: 1, y: 0 }}
+                          >
+                            <Button
+                              variant="secondary"
+                              fullWidth
+                              onClick={next}
+                              rightIcon={<ArrowRight />}
                             >
-                              Next Word →
-                            </motion.button>
-                          )}
-                        </AnimatePresence>
+                              Next word
+                            </Button>
+                          </motion.div>
+                        )}
                       </div>
                     </motion.div>
                   )}
                 </AnimatePresence>
               </div>
 
-              {/* Below-card info */}
               {!isComplete && (
-                <div className="mt-3 flex items-center justify-between px-1">
-                  <p className="text-slate-400 text-xs">
+                <div className="mt-3 flex items-center justify-between px-1 text-xs text-muted">
+                  <span>
                     Question {currentIndex + 1} of {activeLevel.items.length}
-                  </p>
-                  <p className="text-slate-400 text-xs">{activeLevel.title}</p>
+                  </span>
+                  <span>{activeLevel.title}</span>
                 </div>
               )}
             </div>
           </div>
         </div>
-      </section>
+      </Section>
 
-      {/* ── WHY PLAY STRIP ────────────────────────────────────── */}
-      <section className="bg-[#0A1628] py-16 px-6">
-        <div className="max-w-5xl mx-auto grid sm:grid-cols-3 gap-8">
+      {/* ── WHY PLAY ─────────────────────────────────────── */}
+      <Section tone="card">
+        <div className="grid sm:grid-cols-3 gap-8">
           {[
             {
-              title: 'Real Swahili',
-              body: 'The words in these games are what Divinar actually teaches — not tourist-phrase lists.',
-              icon: (
-                <svg
-                  width="22"
-                  height="22"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="#E86B1C"
-                  strokeWidth="1.8"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M12 2L2 7l10 5 10-5-10-5z" />
-                  <path d="M2 17l10 5 10-5" />
-                  <path d="M2 12l10 5 10-5" />
-                </svg>
-              ),
+              title: "Real Swahili",
+              body: "The words in these games are what Divinar actually teaches — not tourist-phrase lists.",
             },
             {
-              title: 'Streak System',
-              body: 'Build a streak for bonus points. Get 3 correct in a row and the combo kicks in.',
-              icon: (
-                <FlameIcon className="text-[#E86B1C] w-5 h-5" />
-              ),
+              title: "Streak system",
+              body: "Get 3 correct in a row and the combo kicks in for bonus points.",
             },
             {
-              title: 'No Sign-Up',
-              body: 'Free to play. No account, no email, no tracking — just pick a level and start.',
-              icon: (
-                <svg
-                  width="22"
-                  height="22"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="#E86B1C"
-                  strokeWidth="1.8"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M9 12l2 2 4-4" />
-                  <circle cx="12" cy="12" r="10" />
-                </svg>
-              ),
+              title: "No sign-up",
+              body: "Free to play. No account, no email, no tracking — pick a level and start.",
             },
-          ].map((feature) => (
-            <div key={feature.title} className="flex items-start gap-4">
-              <div className="w-12 h-12 rounded-xl bg-white/5 flex items-center justify-center flex-shrink-0">
-                {feature.icon}
-              </div>
-              <div>
-                <p className="text-white font-extrabold text-base mb-1">
-                  {feature.title}
-                </p>
-                <p className="text-slate-400 text-sm leading-relaxed">
-                  {feature.body}
-                </p>
-              </div>
+          ].map((f) => (
+            <div key={f.title}>
+              <p className="font-sans font-bold text-ink mb-1.5">{f.title}</p>
+              <p className="text-muted text-sm leading-relaxed">{f.body}</p>
             </div>
           ))}
         </div>
-      </section>
+      </Section>
 
-      {/* ── ENROLMENT CTA ─────────────────────────────────────── */}
-      <section className="relative py-28 lg:py-36 overflow-hidden">
-        <div className="absolute inset-0 z-0">
-          <Image
-            src="/coach-poster.jpg"
-            alt="Divinar Nyangarisa, Swahili tutor"
-            fill
-            className="object-cover object-top"
-          />
-          <div className="absolute inset-0 bg-[#0A1628]/75" />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#0A1628]/90 via-[#0A1628]/60 to-transparent" />
-        </div>
-
-        <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-12">
-          <div className="max-w-2xl">
-            <h2
-              className="text-white font-extrabold leading-tight tracking-tight mb-5"
-              style={{ fontSize: 'clamp(2rem, 4.5vw, 3.25rem)' }}
+      {/* ── CTA band — same pattern as homepage ───────────── */}
+      <section className="bg-accent text-white">
+        <div className="container-x py-20 lg:py-24 text-center">
+          <h2 className="h-section text-white max-w-2xl mx-auto">
+            Enjoyed the quiz? Imagine a full lesson.
+          </h2>
+          <p className="mt-3 text-white/85 max-w-lg mx-auto">
+            The game gives you a taste. A live session with Divinar gives you
+            real Swahili — vocabulary, pronunciation, and conversation built
+            around your actual goals.
+          </p>
+          <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
+            <Button
+              href={buildWhatsAppUrl(WHATSAPP_MESSAGES.general)}
+              target="_blank"
+              rel="noopener noreferrer"
+              size="lg"
+              className="bg-white text-accent hover:bg-white/90"
             >
-              ENJOYED THE QUIZ?
-              <br />
-              <span className="text-[#E86B1C]">IMAGINE A FULL LESSON.</span>
-            </h2>
-            <p className="text-slate-300 text-lg leading-relaxed mb-10 max-w-xl">
-              The game gives you a taste. A live session with Divinar gives
-              you real Swahili — vocabulary, pronunciation, and conversation
-              built around your actual goals.
-            </p>
-
-            <div className="flex flex-col sm:flex-row gap-4 items-start">
-              <a
-                href={buildWhatsAppUrl(WHATSAPP_MESSAGES.general)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 bg-[#E86B1C] hover:bg-orange-600 text-white font-extrabold text-base px-8 py-4 rounded-xl transition-colors"
-              >
-                <WhatsAppIcon />
-                Chat on WhatsApp
-              </a>
-              <div className="flex flex-col gap-1.5 justify-center">
-                <a
-                  href={`tel:${PHONE_KE.replace(/\s/g, '')}`}
-                  className="text-slate-300 hover:text-white font-semibold text-base underline underline-offset-4 transition-colors"
-                >
-                  {PHONE_KE}
-                </a>
-              
-              </div>
-            </div>
-
-            <div className="mt-10 pt-8 border-t border-white/10 flex flex-wrap gap-6">
-              <Link
-                href="/pricing"
-                className="inline-flex items-center gap-2 text-slate-400 hover:text-white text-sm font-medium transition-colors"
-              >
-                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-                  <path d="M9 3L5 7l4 4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-                See pricing
-              </Link>
-              <Link
-                href="/how-it-works"
-                className="inline-flex items-center gap-2 text-slate-400 hover:text-white text-sm font-medium transition-colors"
-              >
-                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-                  <path d="M9 3L5 7l4 4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-                How lessons work
-              </Link>
-            </div>
+              <WhatsApp />
+              Chat on WhatsApp
+            </Button>
+            <Button
+              href="/pricing"
+              variant="ghost"
+              size="lg"
+              className="text-white hover:bg-white/10"
+            >
+              See pricing
+            </Button>
           </div>
+          <p className="mt-6 text-sm text-white/75">
+            Or call{" "}
+            <a
+              href={`tel:${PHONE_KE.replace(/\s/g, "")}`}
+              className="text-white underline underline-offset-4"
+            >
+              {PHONE_KE}
+            </a>
+          </p>
         </div>
-
-        <div
-          className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-[#E86B1C] to-transparent opacity-30"
-          aria-hidden="true"
-        />
       </section>
-    </div>
+    </>
   );
 }

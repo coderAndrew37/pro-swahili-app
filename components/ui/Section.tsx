@@ -3,15 +3,25 @@ export const Section = ({
   children,
   id,
   className = "",
+  tone = "surface",
 }: {
   children: React.ReactNode;
   id?: string;
   className?: string;
-}) => (
-  <section id={id} className={`section ${className}`}>
-    <div className="container-x">{children}</div>
-  </section>
-);
+  tone?: "surface" | "card" | "ink" | "accent";
+}) => {
+  const bg = {
+    surface: "bg-surface",
+    card: "bg-card",
+    ink: "bg-ink text-surface",
+    accent: "bg-accent text-white",
+  }[tone];
+  return (
+    <section id={id} className={`section ${bg} ${className}`}>
+      <div className="container-x">{children}</div>
+    </section>
+  );
+};
 
 // components/ui/SectionHeading.tsx
 export const SectionHeading = ({
