@@ -1,66 +1,72 @@
-// app/reviews/page.tsx
-import type { Metadata } from 'next';
-import Image from 'next/image';
-import Link from 'next/link';
-import { Button } from '@/components/ui/Button';
+import type { Metadata } from "next";
+import Link from "next/link";
+import { Button } from "@/components/ui/Button";
+import { Section } from "@/components/ui/Section";
+import { SectionHeading } from "@/components/ui/SectionHeading";
+import { AltSection } from "@/components/ui/AltSection";
+import { WhatsApp } from "@/components/ui/Icons";
+import { Testimonials } from "@/components/sections/Testimonials";
+import { CTABand } from "@/components/sections/CTABand";
 import {
   buildWhatsAppUrl,
   WHATSAPP_MESSAGES,
-  PHONE_KE,
   CONTACT_EMAIL,
-} from '@/constants/gameData';
-import { Testimonials } from '@/components/Homepage/Testimonials';
-import { CTASection } from '@/components/Homepage/CTA';
+  SITE,
+  TUTOR,
+} from "@/lib/constants/site";
+import { TESTIMONIALS } from "@/constants/gameData";
 
 export const metadata: Metadata = {
-  title: 'Reviews | Divinar Nyangarisa — Swahili Tutor Student Reviews',
+  title: "Student Reviews — Swahili Lessons with Divinar Nyangarisa",
   description:
-    'Read reviews from students of Divinar Nyangarisa, a TSC-registered Kenyan Swahili tutor with 10+ years of teaching and translation experience.',
-  keywords: [
-    'Swahili tutor reviews',
-    'Divinar Nyangarisa reviews',
-    'Swahili teacher testimonials',
-    'online Swahili tutor Kenya reviews',
-  ],
+    "Read reviews from students of Divinar Nyangarisa, a TSC-registered Kenyan Swahili tutor with 10+ years of teaching and translation experience.",
+  alternates: { canonical: "/reviews" },
+  openGraph: {
+    title: "Student Reviews — Divinar Nyangarisa",
+    description:
+      "What students actually say about learning Swahili with Divinar.",
+    url: "/reviews",
+  },
 };
+
+/* Aggregate rating — sourced from TESTIMONIALS, not hardcoded */
+const avgRating =
+  TESTIMONIALS.reduce((sum, t) => sum + t.rating, 0) / TESTIMONIALS.length;
 
 const reviewJsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'Person',
-  name: 'Divinar Nyangarisa',
-  jobTitle: 'Swahili Tutor, Translator and Transcriber',
-  description:
-    'TSC-registered Kenyan Swahili tutor with over 10 years of experience in teaching, translation, and online education.',
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": `${SITE.url}/#tutor`,
+  name: TUTOR.name,
+  jobTitle: TUTOR.jobTitle,
+  url: `${SITE.url}/reviews`,
+  aggregateRating: {
+    "@type": "AggregateRating",
+    ratingValue: avgRating.toFixed(1),
+    reviewCount: TESTIMONIALS.length,
+    bestRating: 5,
+    worstRating: 1,
+  },
+  review: TESTIMONIALS.filter((t) => t.type === "text").map((t) => ({
+    "@type": "Review",
+    author: { "@type": "Person", name: t.name },
+    reviewRating: { "@type": "Rating", ratingValue: t.rating, bestRating: 5 },
+    reviewBody: t.quote,
+  })),
 };
 
-/* ── Trust strip data ─────────────────────────────────────────── */
 const TRUST_POINTS = [
   {
-    title: 'TSC Registered',
-    body: 'Divinar is a registered teacher with Kenya\'s Teachers Service Commission, with a Bachelor of Education (Arts) in Kiswahili and Geography.',
-    icon: (
-      <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
-        <path d="M11 2l8 4-8 4-8-4 8-4zM3 10v6c0 1.5 3.6 3 8 3s8-1.5 8-3v-6" stroke="white" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-    ),
+    title: "TSC registered",
+    body: "Divinar is a registered teacher with Kenya's Teachers Service Commission, with a Bachelor of Education (Arts) in Kiswahili and Geography.",
   },
   {
-    title: 'Real Classroom Experience',
-    body: 'Over 10 years teaching, translating, and supporting students in British international schools — not just online tutoring.',
-    icon: (
-      <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
-        <path d="M3 5h16v12H3zM3 9h16M7 13h4" stroke="white" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-    ),
+    title: "10+ years in classrooms",
+    body: "Over a decade teaching, translating, and supporting students in British international schools — not just online tutoring.",
   },
   {
-    title: 'One Tutor, Every Lesson',
-    body: 'Every review on this page is from a student or parent who worked directly with Divinar — there is no roster of other tutors.',
-    icon: (
-      <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
-        <path d="M11 2C9.34 2 8 3.34 8 5s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3zM4 19c0-3.31 3.13-6 7-6s7 2.69 7 6" stroke="white" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-    ),
+    title: "One tutor, every lesson",
+    body: "Every review here is from a student or parent who worked directly with Divinar — there is no roster of other tutors.",
   },
 ] as const;
 
@@ -74,183 +80,124 @@ export default function ReviewsPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(reviewJsonLd) }}
       />
 
-      <div className="bg-white">
+      {/* HERO */}
+      <section className="bg-card border-b border-border">
+        <div className="container-x py-16 lg:py-20 text-center">
+          <p className="eyebrow mb-3">Reviews</p>
+          <h1 className="h-display max-w-2xl mx-auto">
+            What students <span className="text-accent">actually say.</span>
+          </h1>
+          <p className="mt-5 text-muted text-lg max-w-xl mx-auto">
+            Diplomats, parents, foreign spouses, and adult learners share what
+            it&apos;s actually like to learn Swahili with Divinar.
+          </p>
+        </div>
+      </section>
 
-        {/* ── HERO ─────────────────────────────────────────────── */}
-        <section className="relative min-h-[480px] lg:min-h-[560px] flex items-center">
-          <div className="absolute inset-0 z-0">
-            <Image
-              src="/coach-poster.jpg"
-              alt="Students learning Swahili online with Divinar Nyangarisa"
-              fill
-              className="object-cover object-center"
-              priority
-            />
-            <div className="absolute inset-0 bg-[#0A1628]/65" />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#0A1628]/85 via-[#0A1628]/50 to-transparent" />
-          </div>
+      {/* TESTIMONIALS */}
+      <Testimonials />
 
-          <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-12 py-24">
-            <div className="max-w-2xl">
-              <div className="inline-flex items-center gap-2 mb-6">
-                <span className="w-1 h-4 bg-[#E86B1C] rounded-full" aria-hidden="true" />
-                <span className="text-[#E86B1C] font-semibold text-sm tracking-widest uppercase">
-                  Reviews
-                </span>
-              </div>
-              <h1
-                className="text-white font-extrabold leading-tight tracking-tight mb-6"
-                style={{ fontSize: 'clamp(2.25rem, 5vw, 3.75rem)' }}
-              >
-                WHAT STUDENTS
-                <br />
-                <span className="text-[#E86B1C]">ACTUALLY SAY.</span>
-              </h1>
-              <p className="text-slate-300 text-lg leading-relaxed max-w-xl">
-                Diplomats, parents, foreign spouses, and adult learners share
-                what it&apos;s actually like to learn Swahili with Divinar.
-              </p>
+      {/* TRUST STRIP */}
+      <Section tone="card">
+        <SectionHeading
+          align="center"
+          eyebrow="Why these reviews are real"
+          title="Credentials behind every lesson."
+        />
+        <div className="grid sm:grid-cols-3 gap-6 mt-10">
+          {TRUST_POINTS.map((p) => (
+            <div key={p.title}>
+              <p className="font-sans font-bold text-ink mb-2">{p.title}</p>
+              <p className="text-muted text-sm leading-relaxed">{p.body}</p>
             </div>
+          ))}
+        </div>
+      </Section>
+
+      {/* MEET DIVINAR */}
+      <Section>
+        <AltSection
+          eyebrow="Your tutor"
+          title="Meet Divinar."
+          subtitle="Divinar Nyang'arisa is a Kenyan TSC-registered teacher with over 10 years of experience in teaching, translation, and administrative support in British international schools."
+          imageAlt={`${TUTOR.name}, TSC-registered Kenyan Swahili tutor`}
+        >
+          <div className="mt-4 space-y-4 text-muted leading-relaxed">
+            <p>
+              She is currently pursuing a Master of Arts in Swahili and
+              Communication, and holds a Bachelor of Education in Arts
+              (Kiswahili &amp; Geography).
+            </p>
+            <p>
+              She grew up in Kenya and believes that good education shapes not
+              only minds but hearts — that learning different languages and
+              traditions makes students more culturally appreciative, in ways
+              that carry into their daily and future lives.
+            </p>
+            <p>
+              Her teaching draws on up-to-date presentation skills across online
+              learning tools including Zoom, Google Classroom, ClassDojo, and
+              Google Meet. As a native Kiswahili speaker, sharing her love for
+              her language and culture is her passion.
+            </p>
+            <p>
+              Outside of language teaching, Divinar is a mother of five girls —
+              including a set of quadruplets — and writes and speaks publicly on
+              parenting and mental health.
+            </p>
           </div>
 
-          <div
-            className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-[#E86B1C] to-transparent opacity-40"
-            aria-hidden="true"
-          />
-        </section>
-
-        {/* ── TRUST STRIP ──────────────────────────────────────── */}
-        <section className="bg-[#0A1628] py-16 lg:py-20">
-          <div className="max-w-7xl mx-auto px-6 lg:px-12">
-            <div className="grid sm:grid-cols-3 gap-8">
-              {TRUST_POINTS.map((point) => (
-                <div key={point.title}>
-                  <div className="w-12 h-12 rounded-2xl bg-white/10 flex items-center justify-center mb-5">
-                    {point.icon}
-                  </div>
-                  <p className="text-white font-extrabold text-base mb-2.5">{point.title}</p>
-                  <p className="text-slate-400 text-sm leading-relaxed">{point.body}</p>
-                </div>
-              ))}
-            </div>
+          <div className="mt-7 flex flex-col sm:flex-row gap-3">
+            <Button
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              size="lg"
+            >
+              <WhatsApp />
+              Message Divinar
+            </Button>
+            <Button
+              href={`mailto:${CONTACT_EMAIL}`}
+              variant="secondary"
+              size="lg"
+            >
+              Email
+            </Button>
           </div>
-        </section>
 
-        {/* ── TESTIMONIALS ─────────────────────────────────────── */}
-        <Testimonials />
-
-        {/* ── MEET DIVINAR ─────────────────────────────────────── */}
-        <section className="py-24 lg:py-32">
-          <div className="max-w-7xl mx-auto px-6 lg:px-12">
-            <div className="grid lg:grid-cols-2 gap-14 lg:gap-20 items-start">
-
-              {/* Sticky image + qualifications card */}
-              <div className="lg:sticky lg:top-28">
-                <div className="relative aspect-[4/5] rounded-3xl overflow-hidden">
-                  <Image
-                    src="/coach-poster.jpg"
-                    alt="Divinar Nyangarisa, TSC-registered Kenyan Swahili tutor, translator and transcriber"
-                    fill
-                    className="object-cover object-top"
-                    sizes="(max-width: 1024px) 100vw, 50vw"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0A1628]/85 via-transparent to-transparent" />
-                  <div className="absolute bottom-6 left-6 right-6">
-                    <div className="bg-white rounded-2xl px-6 py-5 shadow-xl">
-                      <p className="text-[#0A1628] font-extrabold text-base mb-0.5">
-                        Divinar Nyangarisa
-                      </p>
-                      <p className="text-[#E86B1C] text-sm font-semibold mb-3">
-                        Swahili Tutor · Translator · Transcriber
-                      </p>
-                      <div className="flex flex-wrap gap-2 pt-3 border-t border-slate-100">
-                        {['TSC Registered', 'B.Ed Arts', 'Native Speaker', 'MA In Progress'].map(
-                          (tag) => (
-                            <span
-                              key={tag}
-                              className="bg-[#F8FAFC] border border-slate-200 text-[#0A1628] text-xs font-semibold px-2.5 py-1 rounded-full"
-                            >
-                              {tag}
-                            </span>
-                          )
-                        )}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Bio copy */}
-              <div>
-                <div className="inline-flex items-center gap-2 mb-5">
-                  <span className="w-1 h-4 bg-[#E86B1C] rounded-full" aria-hidden="true" />
-                  <span className="text-[#E86B1C] font-semibold text-sm tracking-widest uppercase">
-                    Your Tutor
-                  </span>
-                </div>
-                <h2
-                  className="text-[#0A1628] font-extrabold leading-tight tracking-tight mb-6"
-                  style={{ fontSize: 'clamp(1.875rem, 4vw, 2.75rem)' }}
-                >
-                  MEET DIVINAR.
-                </h2>
-
-                <div className="space-y-5 text-slate-600 text-lg leading-relaxed">
-                  <p>
-                    Divinar Nyang&apos;arisa is a Kenyan TSC-registered
-                    teacher with over 10 years of experience in teaching,
-                    translation, social media marketing, and administrative
-                    support in British international schools. She is
-                    currently pursuing a Master of Arts in Swahili and
-                    Communication, and holds a Bachelor of Education in Arts
-                    (Kiswahili &amp; Geography).
-                  </p>
-                  <p>
-                    She grew up in Kenya and believes that good education
-                    shapes not only minds but hearts as well — that learning
-                    different languages and traditions makes students more
-                    culturally appreciative, in ways that carry into their
-                    daily and future lives.
-                  </p>
-                  <p>
-                    Her teaching draws on up-to-date presentation skills
-                    across online learning tools including Zoom, Google
-                    Classroom, ClassDojo, and Google Meet. As a native
-                    Kiswahili speaker, sharing her love for her language and
-                    culture is her passion.
-                  </p>
-                  <p>
-                    Outside of language teaching, Divinar is a mother of five
-                    girls — including a set of quadruplets — and writes and
-                    speaks publicly, both online and offline, on parenting
-                    and mental health.
-                  </p>
-                </div>
-
-                <div className="mt-9 flex flex-col sm:flex-row gap-3">
-                  <a
-                    href={whatsappUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 bg-[#E86B1C] hover:bg-orange-600 text-white font-extrabold text-sm px-6 py-3.5 rounded-xl transition-colors"
-                  >
-                    Message Divinar on WhatsApp
-                  </a>
-                  <a
-                    href={`mailto:${CONTACT_EMAIL}`}
-                    className="inline-flex items-center justify-center gap-2 border-2 border-slate-200 text-[#0A1628] font-semibold text-sm px-6 py-3.5 rounded-xl hover:border-[#E86B1C] transition-colors"
-                  >
-                    {CONTACT_EMAIL}
-                  </a>
-                </div>
-              </div>
-            </div>
+          <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted">
+            <Link
+              href="/about"
+              className="hover:text-accent transition-colors underline underline-offset-4"
+            >
+              Full bio →
+            </Link>
+            <Link
+              href="/pricing"
+              className="hover:text-accent transition-colors underline underline-offset-4"
+            >
+              See pricing →
+            </Link>
+            <Link
+              href="/how-it-works"
+              className="hover:text-accent transition-colors underline underline-offset-4"
+            >
+              How lessons work →
+            </Link>
           </div>
-        </section>
+        </AltSection>
+      </Section>
 
-        {/* ── FINAL CTA ────────────────────────────────────────── */}
-        <CTASection />
-      </div>
+      <CTABand
+        title={
+          <>
+            Ready to write{" "}
+            <span className="text-white/90">your own review?</span>
+          </>
+        }
+        subtitle="Book your first 1-on-1 lesson with Divinar today."
+      />
     </>
   );
 }

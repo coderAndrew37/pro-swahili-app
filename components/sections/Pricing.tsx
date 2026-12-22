@@ -55,7 +55,6 @@ export const Pricing = () => (
             </ul>
 
             <Button
-              as="a"
               href={buildWhatsAppUrl(WHATSAPP_MESSAGES.general)}
               target="_blank"
               rel="noopener noreferrer"

@@ -1,127 +1,184 @@
-import ContactForm from '@/components/contact/ContactForm';
-import { Metadata } from 'next';
+import type { Metadata } from "next";
+import ContactForm from "@/components/contact/ContactForm";
+import { Section } from "@/components/ui/Section";
+import { Button } from "@/components/ui/Button";
+import { IconBadge } from "@/components/ui/IconBadge";
+import { WhatsApp, Phone } from "@/components/ui/Icons";
+import {
+  buildWhatsAppUrl,
+  WHATSAPP_MESSAGES,
+  CONTACT_EMAIL,
+  PHONE_KE,
+  PHONE_US,
+  SITE,
+} from "@/lib/constants/site";
 
 export const metadata: Metadata = {
-  title: 'Contact Us | Divinar Swahili',
-  description: 'Get in touch with Divinar Nyangarisa for Swahili lessons. Book your first session today.',
+  title: "Contact Divinar Nyangarisa — Swahili Tutor",
+  description:
+    "Get in touch with Divinar Nyangarisa for Swahili lessons. Book your first session, ask a question, or enquire about translation and transcription.",
+  alternates: { canonical: "/contact" },
+  openGraph: {
+    title: "Contact Divinar — Swahili Tutor",
+    description:
+      "Book your first lesson, ask a question, or enquire about translation.",
+    url: "/contact",
+  },
 };
+
+const contactJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ContactPage",
+  "@id": `${SITE.url}/contact`,
+  name: "Contact Divinar Nyangarisa",
+  url: `${SITE.url}/contact`,
+  mainEntity: {
+    "@type": "Person",
+    "@id": `${SITE.url}/#tutor`,
+    name: "Divinar Nyangarisa",
+    email: CONTACT_EMAIL,
+    telephone: PHONE_KE,
+    contactPoint: [
+      {
+        "@type": "ContactPoint",
+        contactType: "customer service",
+        email: CONTACT_EMAIL,
+        telephone: PHONE_KE,
+        availableLanguage: ["English", "Swahili"],
+      },
+    ],
+  },
+};
+
+const CONTACT_ITEMS = [
+  {
+    icon: <Phone />,
+    label: "Phone",
+    value: PHONE_KE,
+    href: `tel:${PHONE_KE.replace(/\s/g, "")}`,
+    note: PHONE_US,
+  },
+  {
+    icon: <WhatsApp />,
+    label: "WhatsApp",
+    value: "Message Divinar directly",
+    href: buildWhatsAppUrl(WHATSAPP_MESSAGES.general),
+    note: "Fastest reply — usually within minutes",
+  },
+  {
+    icon: <Phone />,
+    label: "Email",
+    value: CONTACT_EMAIL,
+    href: `mailto:${CONTACT_EMAIL}`,
+    note: "Replies within a few hours",
+  },
+] as const;
 
 export default function ContactPage() {
   return (
-    <div className="min-h-screen bg-[#F8FAFC]">
-      {/* Hero */}
-      <section className="bg-[#0A1628] py-20 px-6">
-        <div className="max-w-3xl mx-auto text-center">
-          <div className="inline-flex items-center gap-2 mb-5 justify-center">
-            <span className="w-1 h-4 bg-[#E86B1C] rounded-full" aria-hidden="true" />
-            <span className="text-[#E86B1C] font-semibold text-sm tracking-widest uppercase">
-              Get In Touch
-            </span>
-          </div>
-          <h1
-            className="text-white font-extrabold leading-tight tracking-tight mb-4"
-            style={{ fontSize: 'clamp(2rem, 4.5vw, 3.25rem)' }}
-          >
-            LET&apos;S START
-            <br />
-            <span className="text-[#E86B1C]">SPEAKING SWAHILI.</span>
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(contactJsonLd) }}
+      />
+
+      {/* HERO */}
+      <section className="bg-card border-b border-border">
+        <div className="container-x py-16 lg:py-20 text-center">
+          <p className="eyebrow mb-3">Get in touch</p>
+          <h1 className="h-display max-w-2xl mx-auto">
+            Let&apos;s start{" "}
+            <span className="text-accent">speaking Swahili.</span>
           </h1>
-          <p className="text-slate-300 text-base lg:text-lg max-w-xl mx-auto">
-            Have questions about lessons, pricing, or scheduling? Reach out
-            and we&apos;ll get back to you within a few hours.
+          <p className="mt-5 text-muted text-lg max-w-xl mx-auto">
+            Questions about lessons, pricing, or scheduling? Reach out — Divinar
+            replies personally.
           </p>
         </div>
       </section>
 
-      {/* Contact Content */}
-      <section className="py-16 lg:py-20 px-6">
-        <div className="max-w-5xl mx-auto">
-          <div className="grid lg:grid-cols-2 gap-12 lg:gap-16">
-            {/* Contact Form */}
-            <div className="bg-white rounded-3xl border border-slate-200 p-8 lg:p-10 shadow-sm">
-              <h2 className="text-[#0A1628] font-extrabold text-2xl mb-6">
-                Send a Message
-              </h2>
-              <ContactForm />
+      {/* MAIN */}
+      <Section>
+        <div className="grid lg:grid-cols-[1.15fr_1fr] gap-10 lg:gap-14">
+          {/* Form */}
+          <div className="card p-7 lg:p-9">
+            <h2 className="font-sans font-extrabold text-xl text-ink mb-5">
+              Send a message
+            </h2>
+            <ContactForm />
+          </div>
+
+          {/* Contact info */}
+          <div className="flex flex-col gap-5">
+            <div className="card p-7">
+              <h3 className="font-sans font-extrabold text-lg text-ink mb-5">
+                Direct contact
+              </h3>
+              <ul className="flex flex-col gap-5">
+                {CONTACT_ITEMS.map((c) => (
+                  <li key={c.label} className="flex items-start gap-4">
+                    <IconBadge size="md">{c.icon}</IconBadge>
+                    <div className="min-w-0">
+                      <p className="font-sans font-semibold text-sm text-ink">
+                        {c.label}
+                      </p>
+                      <a
+                        href={c.href}
+                        target={
+                          c.href.startsWith("http") ? "_blank" : undefined
+                        }
+                        rel={
+                          c.href.startsWith("http")
+                            ? "noopener noreferrer"
+                            : undefined
+                        }
+                        className="text-muted hover:text-accent transition-colors text-sm break-all"
+                      >
+                        {c.value}
+                      </a>
+                      {c.note && (
+                        <p className="text-muted/70 text-xs mt-1">{c.note}</p>
+                      )}
+                    </div>
+                  </li>
+                ))}
+              </ul>
             </div>
 
-            {/* Contact Info */}
-            <div className="flex flex-col gap-6">
-              <div className="bg-white rounded-3xl border border-slate-200 p-8 shadow-sm">
-                <h3 className="text-[#0A1628] font-extrabold text-lg mb-4">
-                  Contact Information
-                </h3>
-                <div className="flex flex-col gap-4">
-                  <div className="flex items-start gap-4">
-                    <div className="w-10 h-10 rounded-xl bg-orange-50 flex items-center justify-center flex-shrink-0">
-                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E86B1C" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                        <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z" />
-                      </svg>
-                    </div>
-                    <div>
-                      <p className="text-[#0A1628] font-semibold text-sm">Phone</p>
-                      <a href="tel:+254725646544" className="text-slate-600 hover:text-[#E86B1C] transition-colors text-sm">
-                        +254 725 646 544
-                      </a>
-                      <br />
-                   
-                    </div>
-                  </div>
+            <div className="card p-7">
+              <p className="font-sans font-semibold text-ink text-sm mb-1">
+                Location
+              </p>
+              <p className="text-muted text-sm">
+                Nairobi, Kenya · Online worldwide
+              </p>
+              <p className="text-muted text-xs mt-3">
+                Lessons are 1-on-1 over Google Meet. Divinar teaches students
+                across Africa, Europe, and North America.
+              </p>
+            </div>
 
-                  <div className="flex items-start gap-4">
-                    <div className="w-10 h-10 rounded-xl bg-orange-50 flex items-center justify-center flex-shrink-0">
-                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E86B1C" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-                        <path d="M22 6l-10 7L2 6" />
-                      </svg>
-                    </div>
-                    <div>
-                      <p className="text-[#0A1628] font-semibold text-sm">Email</p>
-                      <a href="mailto:divinarogari@gmail.com" className="text-slate-600 hover:text-[#E86B1C] transition-colors text-sm">
-                        divinarogari@gmail.com
-                      </a>
-                    </div>
-                  </div>
-
-                  <div className="flex items-start gap-4">
-                    <div className="w-10 h-10 rounded-xl bg-orange-50 flex items-center justify-center flex-shrink-0">
-                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E86B1C" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" />
-                        <circle cx="12" cy="10" r="3" />
-                      </svg>
-                    </div>
-                    <div>
-                      <p className="text-[#0A1628] font-semibold text-sm">Location</p>
-                      <p className="text-slate-600 text-sm">Nairobi, Kenya · Online Worldwide</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* WhatsApp CTA */}
-              <div className="bg-[#0A1628] rounded-3xl p-8 text-center">
-                <p className="text-white font-extrabold text-lg mb-3">
-                  Prefer WhatsApp?
-                </p>
-                <p className="text-slate-300 text-sm mb-6">
-                  We usually reply within 2 minutes on WhatsApp.
-                </p>
-                <a
-                  href="https://wa.me/254725646544"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-green-500 text-white font-extrabold text-sm px-6 py-3.5 rounded-xl transition-all duration-200 hover:scale-105"
-                >
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
-                  </svg>
-                  Chat on WhatsApp
-                </a>
-              </div>
+            <div className="bg-ink text-surface rounded-2xl p-7">
+              <p className="font-sans font-extrabold text-lg mb-1">
+                Prefer WhatsApp?
+              </p>
+              <p className="text-surface/70 text-sm mb-5">
+                Typically replies within a few minutes.
+              </p>
+              <Button
+                href={buildWhatsAppUrl(WHATSAPP_MESSAGES.general)}
+                target="_blank"
+                rel="noopener noreferrer"
+                size="md"
+                className="bg-white text-ink hover:bg-white/90"
+              >
+                <WhatsApp />
+                Chat on WhatsApp
+              </Button>
             </div>
           </div>
         </div>
-      </section>
-    </div>
+      </Section>
+    </>
   );
 }

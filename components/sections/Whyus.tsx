@@ -48,7 +48,6 @@ export const WhyUs = () => (
 
         <div className="mt-8">
           <Button
-            as="a"
             href={buildWhatsAppUrl(WHATSAPP_MESSAGES.general)}
             target="_blank"
             rel="noopener noreferrer"

@@ -1,50 +1,59 @@
-import Link from 'next/link';
-import { Button } from '@/components/ui/Button';
+import Link from "next/link";
+import { Button } from "@/components/ui/Button";
+import { ArrowRight } from "@/components/ui/Icons";
+
+const QUICK_LINKS = [
+  { href: "/how-it-works", label: "How it works" },
+  { href: "/pricing", label: "Pricing" },
+  { href: "/who-we-serve", label: "Who we serve" },
+  { href: "/contact", label: "Contact" },
+] as const;
 
 export default function NotFound() {
   return (
-    <div className="min-h-screen bg-[#F8FAFC] flex items-center justify-center px-6">
-      <div className="text-center max-w-lg">
-        {/* 404 illustration */}
-        <div className="text-[#E86B1C] text-9xl font-extrabold mb-4">404</div>
-        <div className="w-20 h-1 bg-[#E86B1C] mx-auto mb-6" />
+    <section className="section">
+      <div className="container-x max-w-xl text-center py-10">
+        <p className="eyebrow mb-3">404</p>
 
-        <h1 className="text-[#0A1628] font-extrabold text-3xl mb-4">
-          Page Not Found
+        <h1 className="h-display">
+          Page not <span className="text-accent">found.</span>
         </h1>
-        <p className="text-slate-500 text-base leading-relaxed mb-8">
+
+        <p className="mt-5 text-muted text-lg leading-relaxed">
           The page you&apos;re looking for doesn&apos;t exist or has been moved.
           Let&apos;s get you back on track.
         </p>
 
-        <div className="flex flex-col sm:flex-row gap-4 justify-center">
-          <Link href="/">
-            <Button variant="primary" size="lg">
-              Back to Home
-            </Button>
-          </Link>
-          <Link href="/games">
-            <Button variant="secondary" size="lg">
-              Try the Quiz
-            </Button>
-          </Link>
+        <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
+          <Button href="/" size="lg" rightIcon={<ArrowRight />}>
+            Back to homepage
+          </Button>
+          <Button href="/games" variant="secondary" size="lg">
+            Try the free quiz
+          </Button>
         </div>
 
-        {/* Quick links */}
-        <div className="mt-12 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm">
-          <Link href="/how-it-works" className="text-slate-500 hover:text-[#E86B1C] transition-colors">
-            How It Works
-          </Link>
-          <span className="text-slate-300">·</span>
-          <Link href="/pricing" className="text-slate-500 hover:text-[#E86B1C] transition-colors">
-            Pricing
-          </Link>
-          <span className="text-slate-300">·</span>
-          <Link href="/contact" className="text-slate-500 hover:text-[#E86B1C] transition-colors">
-            Contact
-          </Link>
-        </div>
+        <nav
+          aria-label="Site quick links"
+          className="mt-12 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-muted"
+        >
+          {QUICK_LINKS.map((l, i) => (
+            <span key={l.href} className="inline-flex items-center gap-6">
+              <Link
+                href={l.href}
+                className="hover:text-accent transition-colors"
+              >
+                {l.label}
+              </Link>
+              {i < QUICK_LINKS.length - 1 && (
+                <span className="text-border" aria-hidden="true">
+                  ·
+                </span>
+              )}
+            </span>
+          ))}
+        </nav>
       </div>
-    </div>
+    </section>
   );
 }

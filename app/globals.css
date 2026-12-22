@@ -12,6 +12,7 @@
   --accent: 255 90 78; /* #FF5A4E — coral (Vello's exact primary) */
   --accent-hover: 238 72 60; /* #EE483C */
   --accent-soft: 255 237 235; /* #FFEDEB — for tints */
+  --star: 250 204 21;
 }
 
 .dark {
@@ -23,6 +24,7 @@
   --accent: 255 107 95; /* slightly brighter in dark */
   --accent-hover: 255 128 118;
   --accent-soft: 58 26 24;
+  --star: 253 224 71;
 }
 
 @theme inline {
@@ -36,6 +38,7 @@
   --color-accent-soft: rgb(var(--accent-soft));
   --font-sans: "Poppins", system-ui, sans-serif;
   --font-body: "Roboto", system-ui, sans-serif;
+  --color-star: rgb(var(--star));
 }
 
 @layer base {

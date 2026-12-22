@@ -68,7 +68,12 @@ const jsonLd = {
       "@id": `${SITE.url}/#tutor`,
       name: TUTOR.name,
       jobTitle: TUTOR.jobTitle,
-      knowsAbout: TUTOR.knowsAbout,
+      knowsAbout: [
+        "Swahili language",
+        "Swahili grammar",
+        "Swahili pronunciation",
+        "East African culture",
+      ],
       worksFor: { "@id": `${SITE.url}/#organization` },
       image: `${SITE.url}/coach-poster.jpg`,
     },

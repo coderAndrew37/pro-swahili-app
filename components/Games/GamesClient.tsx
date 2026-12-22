@@ -1,59 +1,28 @@
 "use client";
 
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import Link from "next/link";
+import { AnimatePresence, motion } from "framer-motion";
+import type { Swiper as SwiperClass } from "swiper";
+import { Swiper, SwiperSlide } from "swiper/react";
+import "swiper/css";
+
 import { Button } from "@/components/ui/Button";
-import { ArrowRight, Check, WhatsApp } from "@/components/ui/Icons";
 import { Section } from "@/components/ui/Section";
+import { StarRating } from "@/components/ui/StarRating";
+import { ArrowRight, Check, WhatsApp } from "@/components/ui/Icons";
+
 import { GAME_LEVELS } from "@/constants/gameData";
 import {
   buildWhatsAppUrl,
   PHONE_KE,
   WHATSAPP_MESSAGES,
 } from "@/lib/constants/site";
+import { buildOptions, getStars } from "@/lib/quiz";
 import type { QuizStatus } from "@/types/game";
-import { AnimatePresence, motion } from "framer-motion";
-import { useSearchParams } from "next/navigation";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import type { Swiper as SwiperClass } from "swiper";
-import "swiper/css";
-import { Swiper, SwiperSlide } from "swiper/react";
 
-/* ── Helpers ─────────────────────────────────────────────────── */
-
-function shuffle<T>(arr: readonly T[]): T[] {
-  const copy = [...arr];
-  for (let i = copy.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [copy[i], copy[j]] = [copy[j], copy[i]];
-  }
-  return copy;
-}
-
-function buildOptions(items: (typeof GAME_LEVELS)[number]["items"]) {
-  return items.map((item) => {
-    const distractors = shuffle(items.filter((o) => o.id !== item.id))
-      .slice(0, 3)
-      .map((o) => o.swahili);
-    return { itemId: item.id, opts: shuffle([item.swahili, ...distractors]) };
-  });
-}
-
-function getLevelIndex(param: string | null): number {
-  if (!param) return 0;
-  const n = parseInt(param, 10);
-  if (Number.isNaN(n)) return 0;
-  return Math.min(Math.max(n - 1, 0), GAME_LEVELS.length - 1);
-}
-
-function getStars(correct: number, total: number): 0 | 1 | 2 | 3 {
-  if (total === 0) return 0;
-  const pct = correct / total;
-  if (pct === 1) return 3;
-  if (pct >= 0.75) return 2;
-  if (pct >= 0.5) return 1;
-  return 0;
-}
-
-/* ── Local icons (kept inline only where used once) ──────────── */
+/* ── Local icons (only used in this file) ────────────────────── */
 
 const Flame = ({ className = "w-4 h-4" }: { className?: string }) => (
   <svg
@@ -63,20 +32,6 @@ const Flame = ({ className = "w-4 h-4" }: { className?: string }) => (
     aria-hidden="true"
   >
     <path d="M12 2c-1.5 2.5-2.5 5-1 7.5-2.5-.5-3.5-3-3-6C5 5.5 3 9 4 13c1 5 5 8 9 8s8-3 9-8c1-4-1.5-8-4.5-11-1 3-3 5-5.5 4.5C14 4.5 13.5 2.5 12 2z" />
-  </svg>
-);
-
-const Star = ({ filled, size = 20 }: { filled: boolean; size?: number }) => (
-  <svg
-    width={size}
-    height={size}
-    viewBox="0 0 20 20"
-    fill={filled ? "rgb(var(--star))" : "none"}
-    stroke={filled ? "rgb(var(--star))" : "rgb(var(--border))"}
-    strokeWidth="1.5"
-    aria-hidden="true"
-  >
-    <path d="M10 1.5l2.5 5.1 5.6.8-4.1 4 1 5.6L10 14.2l-5 2.8 1-5.6-4-4 5.5-.8L10 1.5z" />
   </svg>
 );
 
@@ -103,6 +58,15 @@ const Trophy = () => (
     />
   </svg>
 );
+
+/* ── Helpers ─────────────────────────────────────────────────── */
+
+function getLevelIndex(param: string | null): number {
+  if (!param) return 0;
+  const n = parseInt(param, 10);
+  if (Number.isNaN(n)) return 0;
+  return Math.min(Math.max(n - 1, 0), GAME_LEVELS.length - 1);
+}
 
 /* ── Level card ──────────────────────────────────────────────── */
 
@@ -141,13 +105,13 @@ const LevelCard = ({
     )}
 
     <p
-      className={`font-sans font-bold text-[10px] tracking-widest uppercase mb-1 ${active ? "text-accent" : "text-muted"}`}
+      className={`font-sans font-bold text-[10px] tracking-widest uppercase mb-1 ${
+        active ? "text-accent" : "text-muted"
+      }`}
     >
       Level {index + 1}
     </p>
-    <p
-      className={`font-sans font-extrabold text-sm leading-snug mb-1 ${active ? "text-ink" : "text-ink"}`}
-    >
+    <p className="font-sans font-extrabold text-sm leading-snug mb-1 text-ink">
       {title}
     </p>
     <p className="text-muted text-[11px] mb-2.5">{wordCount} words</p>
@@ -155,7 +119,7 @@ const LevelCard = ({
     {completed ? (
       <div className="flex gap-0.5">
         {[1, 2, 3].map((s) => (
-          <Star key={s} filled={stars >= s} size={13} />
+          <StarSmall key={s} filled={stars >= s} />
         ))}
       </div>
     ) : (
@@ -164,6 +128,20 @@ const LevelCard = ({
       />
     )}
   </button>
+);
+
+const StarSmall = ({ filled }: { filled: boolean }) => (
+  <svg
+    width={13}
+    height={13}
+    viewBox="0 0 20 20"
+    fill={filled ? "rgb(var(--star))" : "none"}
+    stroke={filled ? "rgb(var(--star))" : "rgb(var(--border))"}
+    strokeWidth="1.5"
+    aria-hidden="true"
+  >
+    <path d="M10 1.5l2.5 5.1 5.6.8-4.1 4 1 5.6L10 14.2l-5 2.8 1-5.6-4-4 5.5-.8L10 1.5z" />
+  </svg>
 );
 
 /* ── Streak badge ────────────────────────────────────────────── */
@@ -306,6 +284,7 @@ const AnswerButton = ({
 
 const SuccessScreen = ({
   levelIndex,
+  levelTitle,
   score,
   correctCount,
   totalItems,
@@ -315,6 +294,7 @@ const SuccessScreen = ({
   onReplay,
 }: {
   levelIndex: number;
+  levelTitle: string;
   score: number;
   correctCount: number;
   totalItems: number;
@@ -334,6 +314,12 @@ const SuccessScreen = ({
           ? "Good start — try again for more stars."
           : "Keep practising — you'll get there.";
 
+  /* Score-aware WhatsApp prefill — Divinar can respond specifically */
+  const message =
+    correctCount === totalItems
+      ? `Habari Divinar, I just got ${correctCount}/${totalItems} on Level ${levelIndex + 1} (${levelTitle}) of the Swahili quiz — perfect score! I'd like to book a lesson.`
+      : `Habari Divinar, I just scored ${correctCount}/${totalItems} on Level ${levelIndex + 1} (${levelTitle}) of the Swahili quiz. I'd like to book a lesson.`;
+
   return (
     <motion.div
       initial={{ opacity: 0 }}
@@ -344,22 +330,8 @@ const SuccessScreen = ({
         <Trophy />
       </div>
 
-      <div className="flex justify-center gap-2 mb-4">
-        {[1, 2, 3].map((s, i) => (
-          <motion.div
-            key={s}
-            initial={{ scale: 0, rotate: -30 }}
-            animate={{ scale: 1, rotate: 0 }}
-            transition={{
-              type: "spring",
-              stiffness: 400,
-              damping: 16,
-              delay: 0.2 + i * 0.1,
-            }}
-          >
-            <Star filled={stars >= s} size={26} />
-          </motion.div>
-        ))}
+      <div className="flex justify-center mb-4">
+        <StarRating n={stars} size={26} showEmpty={false} className="!gap-2" />
       </div>
 
       <p className="font-sans font-extrabold text-xl text-ink mb-1">
@@ -385,9 +357,10 @@ const SuccessScreen = ({
         ))}
       </div>
 
+      {/* ONE primary CTA */}
       <div className="flex flex-col gap-2.5">
         <Button
-          href={buildWhatsAppUrl(WHATSAPP_MESSAGES.level1Complete)}
+          href={buildWhatsAppUrl(message)}
           target="_blank"
           rel="noopener noreferrer"
           fullWidth
@@ -397,28 +370,46 @@ const SuccessScreen = ({
         </Button>
 
         {hasNext ? (
-          <Button
-            variant="secondary"
-            fullWidth
+          <button
+            type="button"
             onClick={onNext}
-            rightIcon={<ArrowRight />}
+            className="text-muted hover:text-accent text-sm font-sans font-medium underline underline-offset-4 transition-colors py-1"
           >
-            Next level
-          </Button>
+            Continue to Level {levelIndex + 2} →
+          </button>
         ) : (
-          <p className="text-muted text-sm py-2">
-            All levels done — you&apos;re on your way.
+          <p className="text-muted text-sm py-1">
+            You&apos;ve finished all three levels — time for a real lesson.
           </p>
         )}
 
         <button
           type="button"
           onClick={onReplay}
-          className="text-muted hover:text-accent text-sm font-medium underline underline-offset-4 transition-colors"
+          className="text-muted hover:text-accent text-sm font-medium underline underline-offset-4 transition-colors py-1"
         >
           Play Level {levelIndex + 1} again
         </button>
       </div>
+
+      {!hasNext && (
+        <p className="mt-5 text-xs text-muted">
+          See{" "}
+          <Link
+            href="/pricing"
+            className="text-accent font-semibold hover:underline underline-offset-4"
+          >
+            pricing
+          </Link>{" "}
+          · or{" "}
+          <Link
+            href="/how-it-works"
+            className="text-accent font-semibold hover:underline underline-offset-4"
+          >
+            how lessons work
+          </Link>
+        </p>
+      )}
     </motion.div>
   );
 };
@@ -467,6 +458,7 @@ export default function GamesClient() {
   );
   const hasNextLevel = activeLevelIndex < GAME_LEVELS.length - 1;
 
+  /* Reset when level changes (skip first mount) */
   useEffect(() => {
     if (firstMount.current) {
       firstMount.current = false;
@@ -487,6 +479,7 @@ export default function GamesClient() {
     swiperRef.current?.slideTo(0, 0);
   }, [activeLevelIndex]);
 
+  /* Cleanup timers */
   useEffect(
     () => () => {
       if (timerRef.current) clearTimeout(timerRef.current);
@@ -556,6 +549,7 @@ export default function GamesClient() {
     swiperRef.current?.slideTo(0, 0);
   }, [activeLevel.items]);
 
+  /* Keyboard shortcuts: 1–4 answers, Enter/Space = next */
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (isComplete) return;
@@ -632,7 +626,7 @@ export default function GamesClient() {
             </div>
           </aside>
 
-          {/* Game card — light, consistent with the rest of the site */}
+          {/* Game card */}
           <div className="flex-1 min-w-0">
             <div className="max-w-lg mx-auto">
               <div className="card shadow-[0_8px_32px_-12px_rgb(0_0_0_/_0.08)] overflow-hidden">
@@ -646,6 +640,7 @@ export default function GamesClient() {
                     >
                       <SuccessScreen
                         levelIndex={activeLevelIndex}
+                        levelTitle={activeLevel.title}
                         score={score}
                         correctCount={correctCount}
                         totalItems={activeLevel.items.length}
@@ -728,9 +723,15 @@ export default function GamesClient() {
                                   >
                                     {item.emoji}
                                   </span>
-                                  <p className="text-muted text-sm font-medium">
+
+                                  {/* English caption — eliminates ambiguity */}
+                                  <p className="text-[11px] font-sans font-bold uppercase tracking-[0.16em] text-muted mb-1">
+                                    {item.english}
+                                  </p>
+                                  <p className="text-ink font-sans font-semibold text-base">
                                     What is this in Swahili?
                                   </p>
+
                                   {isCurrent && st === "correct" && (
                                     <motion.p
                                       initial={{ opacity: 0, y: 4 }}
@@ -834,7 +835,7 @@ export default function GamesClient() {
         </div>
       </Section>
 
-      {/* ── CTA band — same pattern as homepage ───────────── */}
+      {/* ── CTA band ─────────────────────────────────────── */}
       <section className="bg-accent text-white">
         <div className="container-x py-20 lg:py-24 text-center">
           <h2 className="h-section text-white max-w-2xl mx-auto">
