@@ -121,6 +121,7 @@ export default function ReviewsPage() {
           title="Meet Divinar."
           subtitle="Divinar Nyang'arisa is a Kenyan TSC-registered teacher with over 10 years of experience in teaching, translation, and administrative support in British international schools."
           imageAlt={`${TUTOR.name}, TSC-registered Kenyan Swahili tutor`}
+          image={"/home-hero.jpg"}
         >
           <div className="mt-4 space-y-4 text-muted leading-relaxed">
             <p>

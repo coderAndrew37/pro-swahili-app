@@ -5,6 +5,8 @@ export interface Audience {
   accent: string;
   rate: string;
   intro: string;
+  image: string; // ← new
+  imageAlt: string; // ← new
   points: readonly { title: string; body: string }[];
   faq: readonly { id: string; question: string; answer: string }[];
 }
@@ -16,8 +18,10 @@ export const AUDIENCES: readonly Audience[] = [
     headline: "Posted to Kenya.",
     accent: "Speak the language.",
     rate: "$30 / session",
+    image: "/div-potrait.jpg",
+    imageAlt: "Diplomat learning Swahili for a posting in Kenya",
     intro:
-      "You'll hear Swahili in the street, at the market and around the meeting table. Greet people in their own language and you show respect from the first hello.",
+      "A diplomatic posting to Kenya is daily life in a country where Swahili is spoken in every street, market, and meeting room that matters. Walking in with functional Swahili signals respect and builds trust in ways English alone cannot.",
     points: [
       {
         title: "Use it from your first lesson",
@@ -63,8 +67,10 @@ export const AUDIENCES: readonly Audience[] = [
     headline: "Kenya is home now.",
     accent: "Swahili makes it real.",
     rate: "$30 / session",
+    image: "/div-potrait-2.jpg",
+    imageAlt: "Foreign spouse practising Swahili for daily life in Kenya",
     intro:
-      "You've moved to a new country, maybe into a new family too. Swahili helps you join the conversation and feel less like a guest.",
+      "Moving to Kenya as a foreign spouse means navigating a new country, a new community, and often a new family — without the language that ties it all together. Swahili is the difference between feeling like a guest and feeling like you belong.",
     points: [
       {
         title: "Follow what people really say",
@@ -110,8 +116,10 @@ export const AUDIENCES: readonly Audience[] = [
     headline: "Keep your child close",
     accent: "to their roots.",
     rate: "$20 / session",
+    image: "/div-potrait-3.jpg",
+    imageAlt: "Diaspora-born child learning Swahili online",
     intro:
-      "Your child may be growing up far from Kenya. Swahili lets them talk with grandparents and cousins without you translating.",
+      "Children born outside Kenya to African parents grow up between two worlds. Swahili is often the language of grandparents, extended family, and the 'home' country they visit — and losing it means losing direct access to that part of themselves.",
     points: [
       {
         title: "Lessons children enjoy",
@@ -163,8 +171,10 @@ export const AUDIENCES: readonly Audience[] = [
     headline: "Your reason.",
     accent: "Your level.",
     rate: "$30 / session",
+    image: "/why-us-home.jpeg",
+    imageAlt: "Adult learner studying Swahili online",
     intro:
-      "Maybe you travel to East Africa, your partner speaks Swahili or you've always wanted to learn. Any of those is a good enough reason.",
+      "Not everyone learning Swahili is a diplomat or moving to Kenya. Some learn because they travel East Africa frequently. Some because a partner or friend speaks it. Some simply because they want to — and that is a perfectly good reason.",
     points: [
       {
         title: "Start where you are",

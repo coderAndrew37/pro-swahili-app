@@ -107,7 +107,8 @@ export default function WhoWeServePage() {
               </>
             }
             subtitle={a.intro}
-            imageAlt={`${a.eyebrow} learning Swahili online with Divinar`}
+            image={a.image}
+            imageAlt={a.imageAlt}
             reversed={i % 2 === 1}
             badge={
               <span className="font-sans font-extrabold text-accent text-sm">

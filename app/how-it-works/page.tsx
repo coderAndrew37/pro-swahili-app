@@ -35,6 +35,8 @@ const STEPS = [
     extra:
       "You'll hear from me, not a booking bot. We'll set up a discovery call so your first lesson starts where you are.",
     accent: "Have a question first? Just ask. You pay nothing to message me.",
+    image: "/how-it-works-1.jpeg",
+    imageAlt: "Person messaging on WhatsApp to book a Swahili lesson",
   },
   {
     n: "02",
@@ -43,6 +45,8 @@ const STEPS = [
     extra:
       "Whether you're in Kenya, elsewhere in Africa, Europe or North America, you don't have to work out the time difference alone.",
     accent: "Busy during the week? Take an evening or weekend slot.",
+    image: "/why-us-home.jpeg",
+    imageAlt: "Calendar showing a scheduled Swahili lesson time",
   },
   {
     n: "03",
@@ -51,6 +55,8 @@ const STEPS = [
     extra:
       "Learn one-on-one for a lesson built around you, or join a group and practise with others.",
     accent: "Learn from your laptop, tablet or phone.",
+    image: "/how-it-works-3.jpeg",
+    imageAlt: "Student attending a live Swahili lesson on Google Meet",
   },
   {
     n: "04",
@@ -58,6 +64,8 @@ const STEPS = [
     body: "Stuck on a word or unsure how to say it? Send me a WhatsApp message.",
     extra: "You leave with something to practise, and we go over it next time.",
     accent: "You're not on your own until the next lesson.",
+    image: "/how-it-works-4.jpg",
+    imageAlt: "Student practising Swahili vocabulary notes between lessons",
   },
 ] as const;
 
@@ -191,7 +199,8 @@ export default function HowItWorksPage() {
               eyebrow={`Step ${s.n}`}
               title={s.title}
               subtitle={s.body}
-              imageAlt={`Swahili lesson step ${s.n} — ${s.title}`}
+              image={s.image} // ← new line
+              imageAlt={s.imageAlt} // ← renamed from the template
               reversed={i % 2 === 1}
               badge={
                 <span className="font-sans font-extrabold text-accent text-2xl leading-none">

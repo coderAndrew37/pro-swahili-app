@@ -23,9 +23,8 @@ const roboto = Roboto({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
-    default:
-      "Swahili Lessons Online with a Native Kenyan Tutor | Swahili Platform",
-    template: "%s | Swahili Platform",
+    default: `Swahili Lessons Online with a Native Kenyan Tutor | ${SITE.name}`,
+    template: `%s | ${SITE.name}`,
   },
   description: SITE.description,
   keywords: [
@@ -46,12 +45,12 @@ export const metadata: Metadata = {
     type: "website",
     url: SITE.url,
     siteName: SITE.name,
-    title: "Swahili Lessons Online with a Native Kenyan Tutor",
+    title: `Learn Swahili Online with ${SITE.name}`,
     description: SITE.description,
     locale: "en_US",
     images: [
       {
-        url: "/og-image.jpg", // 1200×630 — create this
+        url: "/og-image.jpg",
         width: 1200,
         height: 630,
         alt: "Divinar, native Kenyan Swahili tutor, teaching online",
@@ -60,7 +59,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Swahili Lessons Online with a Native Kenyan Tutor",
+    title: `Learn Swahili Online with ${SITE.name}`,
     description: SITE.description,
     images: ["/og-image.jpg"],
   },

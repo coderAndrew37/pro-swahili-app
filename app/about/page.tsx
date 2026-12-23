@@ -1,19 +1,18 @@
+import { CTASection } from "@/components/sections/CTASection";
+import { Testimonials } from "@/components/sections/Testimonials";
+import { AltSection } from "@/components/ui/AltSection";
+import { Button } from "@/components/ui/Button";
+import { ChevronLeft } from "@/components/ui/Icons";
+import { Section } from "@/components/ui/Section";
+import {
+  buildWhatsAppUrl,
+  SITE,
+  TUTOR,
+  WHATSAPP_MESSAGES,
+} from "@/lib/constants/site";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { Section } from "@/components/ui/Section";
-import { Button } from "@/components/ui/Button";
-import { ChevronLeft } from "@/components/ui/Icons";
-import { Testimonials } from "@/components/sections/Testimonials";
-import {
-  buildWhatsAppUrl,
-  WHATSAPP_MESSAGES,
-  PHONE_KE,
-  PHONE_US,
-  CONTACT_EMAIL,
-  SITE,
-  TUTOR,
-} from "@/lib/constants/site";
 
 export const metadata: Metadata = {
   title: "About Divinar Nyangarisa | TSC-Registered Kenyan Swahili Tutor",
@@ -51,55 +50,56 @@ const CREDENTIAL_PILLS = [
   { value: "MA", label: "Swahili & Communication" },
 ] as const;
 
-interface BioSectionProps {
-  id: string;
-  eyebrow: string;
-  headline: string;
-  accent: string;
-  paragraphs: ReadonlyArray<string>;
-  imageAlt: string;
-  reversed?: boolean;
-}
-
-const BioSection = ({
-  id,
-  eyebrow,
-  headline,
-  accent,
-  paragraphs,
-  imageAlt,
-  reversed,
-}: BioSectionProps) => (
-  <section id={id} className="scroll-mt-20">
-    <div
-      className={`grid lg:grid-cols-2 gap-10 lg:gap-14 items-center ${reversed ? "lg:[direction:rtl]" : ""}`}
-    >
-      <div className="relative aspect-[4/5] rounded-2xl overflow-hidden lg:[direction:ltr]">
-        <Image
-          src="/coach-poster.jpg"
-          alt={imageAlt}
-          fill
-          sizes="(max-width: 1024px) 100vw, 50vw"
-          className="object-cover"
-        />
-      </div>
-
-      <div className="lg:[direction:ltr]">
-        <p className="eyebrow mb-2">{eyebrow}</p>
-        <h2 className="h-section">
-          {headline}
-          <br />
-          <span className="text-accent">{accent}</span>
-        </h2>
-        <div className="mt-5 space-y-4 text-muted text-lg leading-relaxed">
-          {paragraphs.map((p) => (
-            <p key={p.slice(0, 24)}>{p}</p>
-          ))}
-        </div>
-      </div>
-    </div>
-  </section>
-);
+const BIO_SECTIONS = [
+  {
+    id: "background",
+    eyebrow: "Roots & Education",
+    headline: "Grown in Kenya.",
+    accent: "Grounded in Kiswahili.",
+    image: "/coach-poster.jpg",
+    imageAlt: `${TUTOR.name}, native Kiswahili speaker from Kenya`,
+    paragraphs: [
+      "Divinar Nyang'arisa grew up in Kenya, where Kiswahili was not a subject to study but a language she lived in — at home, in the community, and eventually in the classroom.",
+      "She holds a Bachelor of Education in Arts, majoring in Kiswahili and Geography, and is a registered teacher with Kenya's Teachers Service Commission (TSC). She is currently pursuing a Master of Arts in Swahili and Communication.",
+    ],
+  },
+  {
+    id: "philosophy",
+    eyebrow: "Teaching Philosophy",
+    headline: "Education that shapes",
+    accent: "hearts, not just minds.",
+    image: "/coach-poster.jpg",
+    imageAlt: `${TUTOR.name} teaching a Swahili lesson with warmth and patience`,
+    paragraphs: [
+      "Divinar believes that good education shapes not only minds but hearts as well — and that learning a new language and its traditions naturally makes students more culturally appreciative.",
+      "That belief is woven into every lesson: students do not just memorise vocabulary, they come away understanding the culture behind the words, in ways that carry into their daily and future lives.",
+    ],
+  },
+  {
+    id: "experience",
+    eyebrow: "Professional Experience",
+    headline: "Over a decade",
+    accent: "in the classroom.",
+    image: "/coach-poster.jpg",
+    imageAlt: `${TUTOR.name} delivering an online lesson using modern teaching tools`,
+    paragraphs: [
+      "With over 10 years of experience in teaching, translation, social media marketing, and administrative support in British international schools, Divinar brings genuine professional depth to every session — not just casual tutoring.",
+      "Her teaching makes full use of up-to-date presentation skills and online learning tools, including Zoom, Google Classroom, ClassDojo, and Google Meet — keeping lessons structured, engaging, and easy to follow from anywhere in the world.",
+    ],
+  },
+  {
+    id: "beyond",
+    eyebrow: "Beyond the Classroom",
+    headline: "A mother of five.",
+    accent: "A voice for parents.",
+    image: "/coach-poster.jpg",
+    imageAlt: `${TUTOR.name}, mother and advocate for parenting and mental health awareness`,
+    paragraphs: [
+      "Outside of language teaching, Divinar is a mother of five girls — including a set of quadruplets. That experience shapes the patience and warmth she brings to every lesson, especially with younger students.",
+      "She also writes and speaks publicly, both online and offline, on matters of parenting and mental health — sharing her own perspective with other parents navigating the same challenges.",
+    ],
+  },
+] as const;
 
 export default function AboutPage() {
   const whatsappUrl = buildWhatsAppUrl(WHATSAPP_MESSAGES.general);
@@ -166,55 +166,29 @@ export default function AboutPage() {
       {/* ── Bio sections ─────────────────────────────── */}
       <Section>
         <div className="space-y-20 lg:space-y-28">
-          <BioSection
-            id="background"
-            eyebrow="Roots & Education"
-            headline="Grown in Kenya."
-            accent="Grounded in Kiswahili."
-            imageAlt={`${TUTOR.name}, native Kiswahili speaker from Kenya`}
-            paragraphs={[
-              "Divinar Nyang'arisa grew up in Kenya, where Kiswahili was not a subject to study but a language she lived in — at home, in the community, and eventually in the classroom.",
-              "She holds a Bachelor of Education in Arts, majoring in Kiswahili and Geography, and is a registered teacher with Kenya's Teachers Service Commission (TSC). She is currently pursuing a Master of Arts in Swahili and Communication.",
-            ]}
-          />
-
-          <BioSection
-            id="philosophy"
-            eyebrow="Teaching Philosophy"
-            headline="Education that shapes"
-            accent="hearts, not just minds."
-            imageAlt={`${TUTOR.name} teaching a Swahili lesson with warmth and patience`}
-            reversed
-            paragraphs={[
-              "Divinar believes that good education shapes not only minds but hearts as well — and that learning a new language and its traditions naturally makes students more culturally appreciative.",
-              "That belief is woven into every lesson: students do not just memorise vocabulary, they come away understanding the culture behind the words, in ways that carry into their daily and future lives.",
-            ]}
-          />
-
-          <BioSection
-            id="experience"
-            eyebrow="Professional Experience"
-            headline="Over a decade"
-            accent="in the classroom."
-            imageAlt={`${TUTOR.name} delivering an online lesson using modern teaching tools`}
-            paragraphs={[
-              "With over 10 years of experience in teaching, translation, social media marketing, and administrative support in British international schools, Divinar brings genuine professional depth to every session — not just casual tutoring.",
-              "Her teaching makes full use of up-to-date presentation skills and online learning tools, including Zoom, Google Classroom, ClassDojo, and Google Meet — keeping lessons structured, engaging, and easy to follow from anywhere in the world.",
-            ]}
-          />
-
-          <BioSection
-            id="beyond"
-            eyebrow="Beyond the Classroom"
-            headline="A mother of five."
-            accent="A voice for parents."
-            imageAlt={`${TUTOR.name}, mother and advocate for parenting and mental health awareness`}
-            reversed
-            paragraphs={[
-              "Outside of language teaching, Divinar is a mother of five girls — including a set of quadruplets. That experience shapes the patience and warmth she brings to every lesson, especially with younger students.",
-              "She also writes and speaks publicly, both online and offline, on matters of parenting and mental health — sharing her own perspective with other parents navigating the same challenges.",
-            ]}
-          />
+          {BIO_SECTIONS.map((s, i) => (
+            <div key={s.id} id={s.id} className="scroll-mt-20">
+              <AltSection
+                eyebrow={s.eyebrow}
+                title={
+                  <>
+                    {s.headline}
+                    <br />
+                    <span className="text-accent">{s.accent}</span>
+                  </>
+                }
+                image={s.image}
+                imageAlt={s.imageAlt}
+                reversed={i % 2 === 1}
+              >
+                <div className="mt-5 space-y-4 text-muted text-lg leading-relaxed">
+                  {s.paragraphs.map((p) => (
+                    <p key={p}>{p}</p>
+                  ))}
+                </div>
+              </AltSection>
+            </div>
+          ))}
         </div>
       </Section>
 
@@ -232,57 +206,7 @@ export default function AboutPage() {
       {/* ── Testimonials ─────────────────────────────── */}
       <Testimonials />
 
-      {/* ── CTA — full-bleed accent band, same as homepage ── */}
-      <section className="bg-accent text-white">
-        <div className="container-x py-20 lg:py-24 text-center">
-          <h2 className="h-section text-white max-w-2xl mx-auto">
-            Learn Swahili from someone who lives it.
-          </h2>
-          <p className="mt-3 text-white/85 max-w-md mx-auto">
-            Message Divinar on WhatsApp to book your first session — taught by
-            her, personally, every time.
-          </p>
-          <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
-            <Button
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              size="lg"
-              className="bg-white text-accent hover:bg-white/90"
-            >
-              Chat on WhatsApp
-            </Button>
-            <Button
-              href="/pricing"
-              variant="ghost"
-              size="lg"
-              className="text-white hover:bg-white/10"
-            >
-              See pricing
-            </Button>
-          </div>
-          <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 justify-center text-sm text-white/75">
-            <a
-              href={`tel:${PHONE_KE.replace(/\s/g, "")}`}
-              className="hover:text-white underline underline-offset-4"
-            >
-              {PHONE_KE}
-            </a>
-            <a
-              href={`tel:${PHONE_US.replace(/\D/g, "")}`}
-              className="hover:text-white underline underline-offset-4"
-            >
-              {PHONE_US}
-            </a>
-            <a
-              href={`mailto:${CONTACT_EMAIL}`}
-              className="hover:text-white underline underline-offset-4"
-            >
-              {CONTACT_EMAIL}
-            </a>
-          </div>
-        </div>
-      </section>
+      <CTASection />
 
       {/* ── Bottom links ─────────────────────────────── */}
       <Section className="bg-surface !py-10">

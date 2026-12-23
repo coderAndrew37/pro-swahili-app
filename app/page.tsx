@@ -31,10 +31,11 @@ export const metadata: Metadata = {
   },
 };
 
+const stripHtml = (value: string) => value.replace(/<[^>]*>/g, "").trim();
+
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
-    // 1. The business
     {
       "@type": "EducationalOrganization",
       "@id": `${SITE.url}/#organization`,
@@ -53,31 +54,33 @@ const jsonLd = {
         availableLanguage: ["English", "Swahili"],
       },
     },
-    // 2. The website (enables sitelinks search box)
     {
       "@type": "WebSite",
       "@id": `${SITE.url}/#website`,
       url: SITE.url,
       name: SITE.name,
       publisher: { "@id": `${SITE.url}/#organization` },
-      inLanguage: "en-US",
+      inLanguage: "en",
     },
-    // 3. The tutor (Person entity — E-E-A-T signal)
     {
       "@type": "Person",
       "@id": `${SITE.url}/#tutor`,
       name: TUTOR.name,
       jobTitle: TUTOR.jobTitle,
+      knowsLanguage: ["en", "sw"],
       knowsAbout: [
         "Swahili language",
         "Swahili grammar",
         "Swahili pronunciation",
         "East African culture",
       ],
+      hasCredential: TUTOR.credentials.map((c) => ({
+        "@type": "EducationalOccupationalCredential",
+        name: `${c.value} — ${c.label}`,
+      })),
       worksFor: { "@id": `${SITE.url}/#organization` },
       image: `${SITE.url}/coach-poster.jpg`,
     },
-    // 4. The course
     {
       "@type": "Course",
       "@id": `${SITE.url}/#course`,
@@ -86,7 +89,7 @@ const jsonLd = {
         "Progressive live coaching taught by a native Kenyan instructor. Covers vocabulary, grammar, pronunciation, and cultural context through personalised 1-on-1 sessions on Google Meet.",
       provider: { "@id": `${SITE.url}/#organization` },
       educationalLevel: "Beginner to Intermediate",
-      inLanguage: "sw",
+      inLanguage: "en",
       availableLanguage: {
         "@type": "Language",
         name: "Swahili",
@@ -100,36 +103,44 @@ const jsonLd = {
         "East African cultural context",
         "Conversational fluency",
       ],
-      hasCourseInstance: PLANS.map((p) => ({
-        "@type": "CourseInstance",
-        name: `${p.name} Swahili Lessons`,
-        courseMode: "online",
-        instructor: { "@id": `${SITE.url}/#tutor` },
-        courseSchedule: {
-          "@type": "Schedule",
-          repeatFrequency: "P1W",
-          repeatCount: 12,
-        },
-        offers: {
-          "@type": "Offer",
-          price: p.price.replace("$", ""),
-          priceCurrency: "USD",
-          availability: "https://schema.org/InStock",
-          url: `${SITE.url}/#pricing`,
-        },
-      })),
+      hasCourseInstance: PLANS.map((p) => {
+        const numericPrice = Number(String(p.price).replace(/[^0-9.]/g, ""));
+        return {
+          "@type": "CourseInstance",
+          name: `${p.name} Swahili Lessons`,
+          courseMode: "online",
+          instructor: { "@id": `${SITE.url}/#tutor` },
+          courseSchedule: {
+            "@type": "Schedule",
+            repeatFrequency: "P1W",
+            repeatCount: 12,
+          },
+          ...(Number.isFinite(numericPrice) && numericPrice > 0
+            ? {
+                offers: {
+                  "@type": "Offer",
+                  price: numericPrice,
+                  priceCurrency: "USD",
+                  availability: "https://schema.org/InStock",
+                  url: `${SITE.url}/#pricing`,
+                },
+              }
+            : {}),
+        };
+      }),
     },
-    // 5. FAQ — generated from the same array the UI renders
     {
       "@type": "FAQPage",
       "@id": `${SITE.url}/#faq`,
       mainEntity: FAQ_ITEMS.map((item) => ({
         "@type": "Question",
-        name: item.question,
-        acceptedAnswer: { "@type": "Answer", text: item.answer },
+        name: stripHtml(item.question),
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: stripHtml(item.answer),
+        },
       })),
     },
-    // 6. Breadcrumbs (homepage only — extend on subpages)
     {
       "@type": "BreadcrumbList",
       "@id": `${SITE.url}/#breadcrumb`,

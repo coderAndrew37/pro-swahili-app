@@ -1,6 +1,6 @@
 export const SITE = {
   name: "Divinar Swahili",
-  url: "https://swahiliplatform.com", // ← your real domain
+  url: "https://www.learnswahiliwithdivinar.com", // ← your real domain
   description:
     "Learn Swahili online with Divinar — a native Kenyan, TSC-registered tutor. Live 1-on-1 lessons for children and adults.",
 } as const;

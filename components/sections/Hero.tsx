@@ -34,7 +34,6 @@ export const Hero = () => (
           real conversation, at your own pace.
         </p>
 
-        {/* 4. White inner card with CTA — Vello's signature move */}
         <div className="mt-8 card p-6 sm:p-7 max-w-md">
           <p className="text-xs font-sans font-bold uppercase tracking-wider text-muted">
             One-on-one Swahili lessons
@@ -77,7 +76,7 @@ export const Hero = () => (
       {/* 6. Right photo — no border, rounded 24px */}
       <div className="relative aspect-[4/5] rounded-3xl overflow-hidden">
         <Image
-          src="/coach-poster.jpg"
+          src="/home-hero.jpg"
           alt="Divinar Nyangarisa, online Swahili tutor from Kenya"
           fill
           priority

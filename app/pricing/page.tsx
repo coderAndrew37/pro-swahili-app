@@ -133,6 +133,7 @@ export default function PricingPage() {
             </>
           }
           subtitle="Your child learns through short activities and plenty of encouragement, matched to their age and attention span."
+          image="/div-potrait-3.jpg"
           imageAlt="Child attending an online Swahili lesson"
         >
           <p className="mt-4 text-muted leading-relaxed">
@@ -166,6 +167,7 @@ export default function PricingPage() {
             </>
           }
           subtitle="Practise the Swahili your own life calls for, whether that's home in Kenya, official events or a trip."
+          image="/home-hero.jpg"
           imageAlt="Adult learner attending a Swahili lesson by video call"
           reversed
         >

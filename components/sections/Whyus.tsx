@@ -18,7 +18,7 @@ export const WhyUs = () => (
     <div className="container-x grid lg:grid-cols-2 gap-12 items-center">
       <div className="order-2 lg:order-1 relative aspect-[4/5] rounded-2xl overflow-hidden card">
         <Image
-          src="/coach-poster.jpg"
+          src="/why-us.jpg"
           alt="Divinar preparing a 1-on-1 Swahili lesson for an online student"
           fill
           sizes="(max-width: 1024px) 100vw, 50vw"

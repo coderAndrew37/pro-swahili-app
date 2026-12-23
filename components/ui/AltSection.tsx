@@ -5,6 +5,7 @@ interface Props {
   title: React.ReactNode;
   subtitle?: string;
   children?: React.ReactNode;
+  image: string; // ← new: required
   imageAlt: string;
   reversed?: boolean;
   badge?: React.ReactNode;
@@ -15,16 +16,19 @@ export const AltSection = ({
   title,
   subtitle,
   children,
+  image,
   imageAlt,
   reversed,
   badge,
 }: Props) => (
   <div
-    className={`grid lg:grid-cols-2 gap-10 lg:gap-14 items-center ${reversed ? "lg:[direction:rtl]" : ""}`}
+    className={`grid lg:grid-cols-2 gap-10 lg:gap-14 items-center ${
+      reversed ? "lg:[direction:rtl]" : ""
+    }`}
   >
     <div className="relative aspect-[4/5] rounded-2xl overflow-hidden lg:[direction:ltr]">
       <Image
-        src="/coach-poster.jpg"
+        src={image}
         alt={imageAlt}
         fill
         sizes="(max-width: 1024px) 100vw, 50vw"
