@@ -1,40 +1,57 @@
 // components/sections/Hero.tsx
 import Image from "next/image";
+import Link from "next/link";
+import {
+  ArrowRight,
+  CalendarClock,
+  Check,
+  MessageCircle,
+  Video,
+} from "lucide-react";
 import { Button } from "@/components/ui/Button";
-import { ArrowRight, Check } from "@/components/ui/Icons";
+import { ROUTES } from "@/lib/constants/routes";
 import { buildWhatsAppUrl, WHATSAPP_MESSAGES } from "@/lib/constants/site";
 
 const BENEFITS = [
-  "Live on Google Meet, wherever you are",
-  "Evening and weekend times",
-  "Lessons planned around your goals",
-  "WhatsApp support between lessons",
-];
+  {
+    icon: Video,
+    label: "Live on Google Meet, wherever you are",
+  },
+  {
+    icon: CalendarClock,
+    label: "Evening and weekend times",
+  },
+  {
+    icon: Check,
+    label: "Lessons planned around your goals",
+  },
+  {
+    icon: MessageCircle,
+    label: "WhatsApp support between lessons",
+  },
+] as const;
 
 export const Hero = () => (
-  <section className="section pt-16 lg:pt-24 pb-16 lg:pb-24 bg-surface">
-    <div className="container-x grid lg:grid-cols-[1.05fr_0.95fr] gap-12 lg:gap-16 items-center">
+  <section className="section pt-12 lg:pt-16 pb-12 lg:pb-16 bg-surface">
+    <div className="container-x grid lg:grid-cols-[1.05fr_0.95fr] gap-10 lg:gap-14 items-center">
       <div>
-        {/* 1. Pill badge */}
-        <span className="inline-flex items-center gap-2 rounded-full bg-card border border-border px-3 py-1.5 text-xs font-sans font-semibold text-ink mb-6">
+        <span className="inline-flex items-center gap-2 rounded-full bg-card border border-border px-3 py-1.5 text-xs font-sans font-semibold text-ink mb-5">
           <span className="w-1.5 h-1.5 rounded-full bg-accent" />
           Native Kenyan teacher · TSC registered
         </span>
 
-        {/* 2. Huge headline */}
         <h1 className="h-display">
           Online Swahili Tutor for{" "}
           <span className="text-accent">Kids and Adults</span>
         </h1>
 
-        {/* 3. Subtitle */}
-        <p className="mt-5 text-muted text-lg leading-relaxed max-w-lg">
+        <p className="mt-4 text-muted text-lg leading-relaxed max-w-lg">
           I&apos;m Divinar, and I teach Swahili live from Nairobi, one-on-one or
           in a group. Start with your first &ldquo;jambo&rdquo; or build up to
           real conversation, at your own pace.
         </p>
 
-        <div className="mt-8 card p-6 sm:p-7 max-w-md">
+        <div className="mt-6 card p-6 max-w-md">
           <p className="text-xs font-sans font-bold uppercase tracking-wider text-muted">
             One-on-one Swahili lessons
           </p>
@@ -53,27 +70,20 @@ export const Hero = () => (
             className="mt-4"
           >
             Book a discovery call
-            <ArrowRight />
+            <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </Button>
-          <p className="mt-3 text-center text-xs text-muted">
-            Children $20 · Adults $30 · Ask about groups
-          </p>
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
+            <span>Children $20 · Adults $30 · Groups</span>
+            <Link
+              href={ROUTES.pricing}
+              className="font-medium text-ink underline underline-offset-4 hover:text-accent transition-colors"
+            >
+              Compare plans
+            </Link>
+          </div>
         </div>
-
-        {/* 5. Checklist */}
-        <ul className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3 max-w-lg">
-          {BENEFITS.map((b) => (
-            <li key={b} className="flex items-center gap-2.5 text-sm text-ink">
-              <span className="w-5 h-5 rounded-full bg-accent-soft text-accent flex items-center justify-center flex-shrink-0">
-                <Check />
-              </span>
-              {b}
-            </li>
-          ))}
-        </ul>
       </div>
 
-      {/* 6. Right photo — no border, rounded 24px */}
       <div className="relative aspect-[4/5] rounded-3xl overflow-hidden">
         <Image
           src="/home-hero.jpg"
@@ -84,6 +94,23 @@ export const Hero = () => (
           className="object-cover"
         />
       </div>
+    </div>
+
+    {/* Horizontal trust bar */}
+    <div className="container-x mt-10 pt-8 border-t border-border">
+      <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        {BENEFITS.map(({ icon: Icon, label }) => (
+          <li
+            key={label}
+            className="flex items-center gap-3 rounded-xl bg-card border border-border px-4 py-3 text-sm text-ink"
+          >
+            <span className="w-7 h-7 rounded-full bg-accent-soft text-accent flex items-center justify-center flex-shrink-0">
+              <Icon className="w-4 h-4" aria-hidden="true" />
+            </span>
+            <span>{label}</span>
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
 );

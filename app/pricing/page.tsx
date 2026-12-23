@@ -1,53 +1,83 @@
-import { CTABand } from "@/components/sections/CTABand";
+import type { Metadata } from "next";
+import { RelatedLinks } from "@/components/Shared/RelatedLinks";
+import { CTASection } from "@/components/sections/CTASection";
+import { Pricing } from "@/components/sections/Pricing";
 import { Accordion } from "@/components/ui/Accordion";
 import { AltSection } from "@/components/ui/AltSection";
 import { Button } from "@/components/ui/Button";
-import { Check } from "@/components/ui/Icons";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { INCLUDED, PLANS, PRICING_FAQ } from "@/lib/constants/pricing";
+import { ROUTES } from "@/lib/constants/routes";
 import {
   buildWhatsAppUrl,
   SITE,
+  TUTOR,
   WHATSAPP_MESSAGES,
 } from "@/lib/constants/site";
-import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Online Swahili Lesson Prices: $20 Children, $30 Adults",
   description:
     "One-on-one online Swahili lessons with Divinar Nyangarisa cost $20 for children (6–18) and $30 for adults. Pay per session. Group lessons available.",
-  alternates: { canonical: "/pricing" },
+  alternates: { canonical: ROUTES.pricing },
   openGraph: {
     title: "Swahili Lesson Prices: $20 Children, $30 Adults",
     description:
       "Pay per lesson, with no subscription. Group lessons available.",
-    url: "/pricing",
+    url: ROUTES.pricing,
   },
 };
 
 const pricingJsonLd = {
   "@context": "https://schema.org",
-  "@type": "Service",
-  name: "Online Swahili Lessons",
-  provider: {
-    "@type": "Person",
-    name: "Divinar Nyangarisa",
-    jobTitle: "Swahili Tutor, Translator and Transcriber",
-  },
-  offers: PLANS.map((p) => ({
-    "@type": "Offer",
-    name: `${p.name} Swahili Lesson (${p.ageRange})`,
-    price: p.price.replace("$", ""),
-    priceCurrency: "USD",
-    description: `Live one-on-one Swahili lesson for ${p.ageRange.toLowerCase()}.`,
-    availability: "https://schema.org/InStock",
-    url: `${SITE.url}/pricing`,
-  })),
+  "@graph": [
+    {
+      "@type": "Service",
+      "@id": `${SITE.url}${ROUTES.pricing}#service`,
+      name: "Online Swahili Lessons",
+      provider: {
+        "@type": "Person",
+        name: TUTOR.name,
+        jobTitle: TUTOR.jobTitle,
+      },
+      offers: PLANS.map((p) => {
+        const numericPrice = Number(String(p.price).replace(/[^0-9.]/g, ""));
+        return {
+          "@type": "Offer",
+          name: `${p.name} Swahili Lesson (${p.ageRange})`,
+          ...(Number.isFinite(numericPrice) && numericPrice > 0
+            ? { price: numericPrice, priceCurrency: "USD" }
+            : {}),
+          description: `Live one-on-one Swahili lesson for ${p.ageRange.toLowerCase()}.`,
+          availability: "https://schema.org/InStock",
+          url: `${SITE.url}${ROUTES.pricing}`,
+        };
+      }),
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": `${SITE.url}${ROUTES.pricing}#breadcrumb`,
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: SITE.url },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Pricing",
+          item: `${SITE.url}${ROUTES.pricing}`,
+        },
+      ],
+    },
+  ],
 };
 
 export default function PricingPage() {
-  const whatsappUrl = buildWhatsAppUrl(WHATSAPP_MESSAGES.general);
+  const kidsWhatsAppUrl = buildWhatsAppUrl(
+    `${WHATSAPP_MESSAGES.general} (Children — $20 / session)`,
+  );
+  const adultsWhatsAppUrl = buildWhatsAppUrl(
+    `${WHATSAPP_MESSAGES.general} (Adults — $30 / session)`,
+  );
 
   return (
     <>
@@ -72,52 +102,7 @@ export default function PricingPage() {
       </section>
 
       {/* RATE CARDS */}
-      <Section>
-        <div className="grid sm:grid-cols-2 gap-5 max-w-3xl mx-auto">
-          {PLANS.map((p) => (
-            <div
-              key={p.id}
-              className={`card p-7 ${p.isFeatured ? "border-accent" : ""}`}
-            >
-              <div className="flex items-baseline justify-between">
-                <h3 className="font-sans font-extrabold text-lg text-ink">
-                  {p.name}
-                </h3>
-                <span className="text-muted text-sm">{p.ageRange}</span>
-              </div>
-              <p className="mt-4 mb-6">
-                <span className="font-sans font-extrabold text-4xl text-ink">
-                  {p.price}
-                </span>
-                <span className="text-muted text-sm ml-2">USD {p.unit}</span>
-              </p>
-              <ul className="space-y-2.5 mb-7">
-                {p.features.map((f) => (
-                  <li
-                    key={f}
-                    className="flex items-start gap-2.5 text-sm text-muted"
-                  >
-                    <span className="w-4 h-4 rounded-full bg-accent/10 text-accent flex items-center justify-center flex-shrink-0 mt-0.5">
-                      <Check />
-                    </span>
-                    {f}
-                  </li>
-                ))}
-              </ul>
-              <Button
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                variant={p.isFeatured ? "primary" : "secondary"}
-                size="lg"
-                fullWidth
-              >
-                Book a discovery call
-              </Button>
-            </div>
-          ))}
-        </div>
-      </Section>
+      <Pricing />
 
       {/* CHILDREN */}
       <Section id="children" tone="card">
@@ -134,7 +119,7 @@ export default function PricingPage() {
           }
           subtitle="Your child learns through short activities and plenty of encouragement, matched to their age and attention span."
           image="/div-potrait-3.jpg"
-          imageAlt="Child attending an online Swahili lesson"
+          imageAlt="Divinar Nyangarisa leading an online Swahili lesson for children"
         >
           <p className="mt-4 text-muted leading-relaxed">
             Whether your child is growing up abroad or living in Kenya, they can
@@ -142,7 +127,7 @@ export default function PricingPage() {
           </p>
           <div className="mt-6">
             <Button
-              href={whatsappUrl}
+              href={kidsWhatsAppUrl}
               target="_blank"
               rel="noopener noreferrer"
               size="lg"
@@ -177,7 +162,7 @@ export default function PricingPage() {
           </p>
           <div className="mt-6">
             <Button
-              href={whatsappUrl}
+              href={adultsWhatsAppUrl}
               target="_blank"
               rel="noopener noreferrer"
               size="lg"
@@ -218,15 +203,8 @@ export default function PricingPage() {
         </div>
       </Section>
 
-      <CTABand
-        title={
-          <>
-            Ready to book{" "}
-            <span className="text-white/90">your discovery call?</span>
-          </>
-        }
-        subtitle="Message me on WhatsApp and we'll find a time that fits your timezone."
-      />
+      <RelatedLinks excludeHref={ROUTES.pricing} />
+      <CTASection />
     </>
   );
 }

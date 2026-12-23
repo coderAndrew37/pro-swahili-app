@@ -5,6 +5,7 @@ import { Hero } from "@/components/sections/Hero";
 import { Pricing } from "@/components/sections/Pricing";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { WhyUs } from "@/components/sections/Whyus";
+import { RelatedLinks } from "@/components/Shared/RelatedLinks";
 import { FAQ_ITEMS } from "@/constants/gameData";
 import { PLANS } from "@/lib/constants/pricing";
 import {
@@ -165,6 +166,7 @@ export default function HomePage() {
         <Pricing />
         <Testimonials />
         <FAQ />
+        <RelatedLinks excludeHref="/" />
         <CTASection />
       </main>
     </>

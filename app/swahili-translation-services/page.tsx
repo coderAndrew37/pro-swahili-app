@@ -1,30 +1,46 @@
+// app/swahili-translation-services/page.tsx
+import type { Metadata } from "next";
 import {
   LandingPage,
   type LandingContent,
 } from "@/components/sections/LandingPage";
-import type { Metadata } from "next";
+import { ROUTES } from "@/lib/constants/routes";
 
 export const metadata: Metadata = {
   title: "English–Swahili Translation & Transcription Services",
   description:
     "English to Swahili and Swahili to English translation and transcription for documents, audio and video, by a native Kenyan speaker. Request a quote.",
-  alternates: { canonical: "/swahili-translation-services" },
+  alternates: { canonical: ROUTES.translation },
   openGraph: {
     title: "English–Swahili Translation & Transcription Services",
     description:
       "English to Swahili and Swahili to English translation and transcription for documents, audio and video, by a native Kenyan speaker. Request a quote.",
-    url: "/swahili-translation-services",
+    url: ROUTES.translation,
+    images: [
+      {
+        url: "/why-us.jpg",
+        width: 1200,
+        height: 1500,
+        alt: "Divinar Nyangarisa, English–Swahili translator and transcriber",
+      },
+    ],
   },
 };
 
 const CONTENT: LandingContent = {
-  path: "/swahili-translation-services",
+  path: ROUTES.translation,
+  breadcrumbLabel: "Translation & Transcription",
   serviceName: "English-Swahili Translation and Transcription",
+  serviceDescription:
+    "Accurate English to Swahili and Swahili to English translation and audio/video transcription by a native Kenyan linguist with 10+ years of experience.",
+  pricingHref: ROUTES.pricing,
   eyebrow: "Translation and transcription",
   title: "English–Swahili translation",
   accent: "that reads naturally.",
   intro:
     "Send me your document, audio or video. I translate between English and Swahili and transcribe recordings, with the meaning and tone your readers expect.",
+  image: "/why-us.jpg", // Swap for a dedicated translation photo in public/ when ready
+  imageAlt: "Divinar Nyangarisa, English–Swahili translator and transcriber",
   ctaLabel: "Request a quote",
   whatsappMessage:
     "Habari Divinar, I'd like a quote for a translation or transcription project.",
@@ -33,19 +49,37 @@ const CONTENT: LandingContent = {
   benefits: [
     {
       title: "Document translation",
-      body: "English to Swahili and Swahili to English.",
+      body: "English to Swahili and Swahili to English for reports, articles, forms and everyday communications.",
     },
     {
       title: "Audio and video",
-      body: "Transcription of recordings, with translation if you need it.",
+      body: "Clean, time-stamped transcription of recordings, with English or Swahili translation if you need it.",
     },
     {
       title: "Native Kenyan Swahili",
-      body: "Wording that sounds natural to Kenyan readers and listeners.",
+      body: "Wording that sounds natural to Kenyan and East African readers and listeners—never stiff literal translations.",
     },
     {
       title: "Direct contact",
-      body: "You deal with me, the person doing the work.",
+      body: "You deal directly with me, the person doing the work, from quote to final delivery.",
+    },
+  ],
+  agendaTitle: "How each project is handled",
+  agenda: [
+    {
+      label: "Review & terminology check",
+      detail:
+        "I review your source material, audience and any preferred phrasing or glossaries before quoting.",
+    },
+    {
+      label: "Human translation & transcription",
+      detail:
+        "Every file is translated or transcribed by hand for cultural nuance, tone and accuracy.",
+    },
+    {
+      label: "Proofread & delivery",
+      detail:
+        "Final read-through against your original file, delivered in your preferred format on the agreed date.",
     },
   ],
   stepsTitle: "How to get a quote",
@@ -87,10 +121,17 @@ const CONTENT: LandingContent = {
       answer:
         "I'll confirm a delivery date with your quote, before any work starts.",
     },
+    {
+      id: "swahili-translation-services-5",
+      question: "What file formats do you accept?",
+      answer:
+        "Common document, audio and video formats such as DOCX, PDF, MP3, WAV and MP4. Send a note on WhatsApp if you have another format.",
+    },
   ],
   related: [
-    { href: "/about", label: "About Divinar" },
-    { href: "/", label: "Swahili lessons online" },
+    { href: ROUTES.whoWeServe, label: "Who we serve" },
+    { href: ROUTES.home, label: "Swahili lessons online" },
+    { href: ROUTES.pricing, label: "Lesson prices" },
   ],
   closingTitle: "Have something to translate?",
   closingText: "Tell me what it is, how long it is and when you need it.",
