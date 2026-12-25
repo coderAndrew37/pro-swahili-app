@@ -15,9 +15,9 @@ import type { Metadata } from "next";
 import Image from "next/image";
 
 export const metadata: Metadata = {
-  title: "How Online Swahili Lessons Work | One-on-One & Group",
+  title: "How Online One-on-One Swahili Lessons Work",
   description:
-    "See how one-on-one and group online Swahili lessons work: book a time, join on Google Meet and practise between lessons. One-on-one: $20 children, $30 adults.",
+    "How online Swahili lessons work: 50-minute one-on-one sessions on Google Meet at beginner to advanced level. $30 under 18, $40 adults.",
   alternates: { canonical: "/how-it-works" },
   openGraph: {
     title: "How Swahili Lessons Work — Divinar Nyangarisa",
@@ -53,7 +53,7 @@ const STEPS = [
     title: "Join on Google Meet",
     body: "When it's time, click the Google Meet link I send you and you're in.",
     extra:
-      "Learn one-on-one for a lesson built around you, or join a group and practise with others.",
+      "Each lesson is 50 minutes, one-on-one, and built around your level and goals.",
     accent: "Learn from your laptop, tablet or phone.",
     image: "/how-it-works-3.jpeg",
     imageAlt: "Student attending a live Swahili lesson on Google Meet",
@@ -72,9 +72,9 @@ const STEPS = [
 const FORMAT_FAQ = [
   {
     id: "f1",
-    question: "Can I learn one-on-one or in a group?",
+    question: "Are lessons one-on-one or in groups?",
     answer:
-      "Both. Choose private lessons or a group call, and message me to ask which suits you.",
+      "One-on-one only, with no combined classes. I teach at beginner, intermediate and advanced level.",
   },
   {
     id: "f2",
@@ -86,7 +86,7 @@ const FORMAT_FAQ = [
     id: "f3",
     question: "How long is each lesson?",
     answer:
-      "Message me on WhatsApp and I'll confirm the standard length and whether a shorter or longer lesson can work for you.",
+      "A lesson is 50 minutes. For learners with ADHD, I offer two 30-minute sessions spaced apart for better focus.",
   },
   {
     id: "f4",
@@ -174,9 +174,9 @@ export default function HowItWorksPage() {
           />
           <div className="grid grid-cols-2 gap-4">
             {[
-              { value: "$20", label: "Children / session" },
-              { value: "$30", label: "Adults / session" },
-              { value: "1-on-1", label: "Or in a group" },
+              { value: "$30", label: "Under 18 / lesson" },
+              { value: "$40", label: "Adults / lesson" },
+              { value: "50 min", label: "One-on-one" },
               { value: "Google Meet", label: "Join from anywhere" },
             ].map((s) => (
               <div key={s.label} className="card p-6 text-center">
@@ -230,7 +230,7 @@ export default function HowItWorksPage() {
               eyebrow="Lesson format"
               title={
                 <>
-                  One-on-one or group.
+                  One-on-one.
                   <br />
                   Live.
                   <br />
@@ -243,8 +243,9 @@ export default function HowItWorksPage() {
               <Image
                 src="/coach-poster.jpg"
                 alt="A live online Swahili lesson on Google Meet"
-                className="w-full h-full object-cover"
+                className="object-cover"
                 fill
+                sizes="(max-width: 1024px) 100vw, 45vw"
               />
             </div>
           </div>
@@ -267,15 +268,15 @@ export default function HowItWorksPage() {
                   <span className="text-accent">No surprises.</span>
                 </>
               }
-              subtitle="These are one-on-one rates; message me for group rates. Pay per lesson and continue for as long as it helps you. No subscription or long-term contract."
+              subtitle="Each rate covers one 50-minute lesson. Pay per lesson and continue for as long as it helps you. No subscription or long-term contract."
             />
 
             <div className="mt-8 grid sm:grid-cols-2 gap-4">
               <div className="card p-6">
-                <p className="font-sans font-extrabold text-ink">Children</p>
-                <p className="text-muted text-sm mb-4">Ages 6 – 18</p>
+                <p className="font-sans font-extrabold text-ink">Under 18</p>
+                <p className="text-muted text-sm mb-4">Ages 6 – 17</p>
                 <p className="font-sans font-extrabold text-4xl text-ink">
-                  $20
+                  $30
                 </p>
                 <p className="text-muted text-sm">per session</p>
               </div>
@@ -283,7 +284,7 @@ export default function HowItWorksPage() {
                 <p className="font-sans font-extrabold text-ink">Adults</p>
                 <p className="text-muted text-sm mb-4">18+ years</p>
                 <p className="font-sans font-extrabold text-4xl text-ink">
-                  $30
+                  $40
                 </p>
                 <p className="text-muted text-sm">per session</p>
               </div>
@@ -324,7 +325,7 @@ export default function HowItWorksPage() {
                   id: "p1",
                   question: "How much does a lesson cost?",
                   answer:
-                    "Children (6–18): $20 per session. Adults (18+): $30 per session. Rates are in USD regardless of location.",
+                    "$30 per lesson for learners under 18 and $40 for adults. Rates are in US dollars wherever you are.",
                 },
                 {
                   id: "p2",

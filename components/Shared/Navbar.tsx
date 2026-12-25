@@ -20,7 +20,6 @@ const NAV_LINKS = [
   { label: "Who We Serve", href: "/who-we-serve" },
   { label: "Pricing", href: "/pricing" },
   { label: "Try the Quiz", href: "/games" },
-  { label: "Reviews", href: "/reviews" },
 ] as const;
 
 export const Navbar = () => {
@@ -96,7 +95,7 @@ export const Navbar = () => {
               className="hidden sm:inline-flex"
             >
               <WhatsApp />
-              Enrol now
+              Book a call
             </Button>
 
             <button
@@ -185,7 +184,7 @@ export const Navbar = () => {
                   onClick={close}
                 >
                   <WhatsApp />
-                  Enrol on WhatsApp
+                  Book a discovery call
                 </Button>
                 <Button
                   href="/how-it-works"

@@ -317,8 +317,8 @@ const SuccessScreen = ({
   /* Score-aware WhatsApp prefill — Divinar can respond specifically */
   const message =
     correctCount === totalItems
-      ? `Habari Divinar, I just got ${correctCount}/${totalItems} on Level ${levelIndex + 1} (${levelTitle}) of the Swahili quiz — perfect score! I'd like to book a lesson.`
-      : `Habari Divinar, I just scored ${correctCount}/${totalItems} on Level ${levelIndex + 1} (${levelTitle}) of the Swahili quiz. I'd like to book a lesson.`;
+      ? `Habari Divinar, I just got ${correctCount}/${totalItems} on Level ${levelIndex + 1} (${levelTitle}) of the Swahili quiz — perfect score! I'd like to book a discovery call.`
+      : `Habari Divinar, I just scored ${correctCount}/${totalItems} on Level ${levelIndex + 1} (${levelTitle}) of the Swahili quiz. I'd like to book a discovery call.`;
 
   return (
     <motion.div
@@ -366,7 +366,7 @@ const SuccessScreen = ({
           fullWidth
         >
           <WhatsApp />
-          Book a lesson with Divinar
+          Book a discovery call
         </Button>
 
         {hasNext ? (
@@ -379,7 +379,8 @@ const SuccessScreen = ({
           </button>
         ) : (
           <p className="text-muted text-sm py-1">
-            You&apos;ve finished all three levels — time for a real lesson.
+            You&apos;ve finished all three levels — time to say them out loud
+            with me.
           </p>
         )}
 
@@ -572,7 +573,7 @@ export default function GamesClient() {
       {/* ── HERO ──────────────────────────────────────────── */}
       <section className="bg-card border-b border-border">
         <div className="container-x py-14 lg:py-20 text-center">
-          <p className="eyebrow mb-3">Free Swahili quiz</p>
+          <p className="eyebrow mb-3">Free online Swahili quiz</p>
           <h1 className="h-display max-w-2xl mx-auto">
             How much Swahili do you <span className="text-accent">know?</span>
           </h1>
@@ -816,7 +817,7 @@ export default function GamesClient() {
           {[
             {
               title: "Real Swahili",
-              body: "The words in these games are what Divinar actually teaches — not tourist-phrase lists.",
+              body: "Start with everyday words for food, home and daily actions.",
             },
             {
               title: "Streak system",
@@ -824,7 +825,7 @@ export default function GamesClient() {
             },
             {
               title: "No sign-up",
-              body: "Free to play. No account, no email, no tracking — pick a level and start.",
+              body: "Free to play. No account or email needed. Pick a level and start.",
             },
           ].map((f) => (
             <div key={f.title}>
@@ -842,9 +843,8 @@ export default function GamesClient() {
             Enjoyed the quiz? Imagine a full lesson.
           </h2>
           <p className="mt-3 text-white/85 max-w-lg mx-auto">
-            The game gives you a taste. A live session with Divinar gives you
-            real Swahili — vocabulary, pronunciation, and conversation built
-            around your actual goals.
+            The quiz gives you the words. In a live one-on-one lesson, we
+            practise saying them and using them in real conversation.
           </p>
           <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
             <Button
@@ -852,7 +852,7 @@ export default function GamesClient() {
               target="_blank"
               rel="noopener noreferrer"
               size="lg"
-              className="bg-white text-accent hover:bg-white/90"
+              className="bg-white! text-accent! hover:bg-white/90!"
             >
               <WhatsApp />
               Chat on WhatsApp
@@ -861,7 +861,7 @@ export default function GamesClient() {
               href="/pricing"
               variant="ghost"
               size="lg"
-              className="text-white hover:bg-white/10"
+              className="text-white! hover:bg-white/10!"
             >
               See pricing
             </Button>

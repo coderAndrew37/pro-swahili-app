@@ -17,11 +17,11 @@ export const AUDIENCES: readonly Audience[] = [
     eyebrow: "Diplomats & Embassy Staff",
     headline: "Posted to Kenya.",
     accent: "Speak the language.",
-    rate: "$30 / session",
+    rate: "$40 / session",
     image: "/div-potrait.jpg",
     imageAlt: "Diplomat learning Swahili for a posting in Kenya",
     intro:
-      "A diplomatic posting to Kenya is daily life in a country where Swahili is spoken in every street, market, and meeting room that matters. Walking in with functional Swahili signals respect and builds trust in ways English alone cannot.",
+      "Posted to Kenya with the UN, WHO, UNICEF, an embassy or another organisation? Greet people in Swahili and you show respect from the first hello.",
     points: [
       {
         title: "Use it from your first lesson",
@@ -57,7 +57,7 @@ export const AUDIENCES: readonly Audience[] = [
         id: "dip-3",
         question: "Can my household learn too?",
         answer:
-          "Yes. Each person can learn one-on-one, or you can ask about a group lesson. Message me and tell me who wants to join.",
+          "Yes. Each person has their own one-on-one lessons. Message me and tell me who wants to learn.",
       },
     ],
   },
@@ -66,11 +66,11 @@ export const AUDIENCES: readonly Audience[] = [
     eyebrow: "Foreign Spouses",
     headline: "Kenya is home now.",
     accent: "Swahili makes it real.",
-    rate: "$30 / session",
+    rate: "$40 / session",
     image: "/div-potrait-2.jpg",
     imageAlt: "Foreign spouse practising Swahili for daily life in Kenya",
     intro:
-      "Moving to Kenya as a foreign spouse means navigating a new country, a new community, and often a new family — without the language that ties it all together. Swahili is the difference between feeling like a guest and feeling like you belong.",
+      "You've moved to a new country, maybe into a new family too. Swahili helps you join the conversation and feel less like a guest.",
     points: [
       {
         title: "Follow what people really say",
@@ -106,7 +106,7 @@ export const AUDIENCES: readonly Audience[] = [
         id: "sp-3",
         question: "What if I want to learn alongside my children?",
         answer:
-          "Children and adults learn at different paces, so I recommend separate lessons. Message me and we'll schedule both.",
+          "Yes. You and your child each have your own one-on-one lessons. Message me and we'll schedule both.",
       },
     ],
   },
@@ -115,11 +115,11 @@ export const AUDIENCES: readonly Audience[] = [
     eyebrow: "Diaspora-Born Children",
     headline: "Keep your child close",
     accent: "to their roots.",
-    rate: "$20 / session",
+    rate: "$30 / session",
     image: "/div-potrait-3.jpg",
     imageAlt: "Diaspora-born child learning Swahili online",
     intro:
-      "Children born outside Kenya to African parents grow up between two worlds. Swahili is often the language of grandparents, extended family, and the 'home' country they visit — and losing it means losing direct access to that part of themselves.",
+      "Is your child growing up outside Kenya? Swahili helps them stay connected to their roots and talk with family without you translating.",
     points: [
       {
         title: "Lessons children enjoy",
@@ -170,11 +170,11 @@ export const AUDIENCES: readonly Audience[] = [
     eyebrow: "Adult Learners",
     headline: "Your reason.",
     accent: "Your level.",
-    rate: "$30 / session",
+    rate: "$40 / session",
     image: "/why-us-home.jpeg",
     imageAlt: "Adult learner studying Swahili online",
     intro:
-      "Not everyone learning Swahili is a diplomat or moving to Kenya. Some learn because they travel East Africa frequently. Some because a partner or friend speaks it. Some simply because they want to — and that is a perfectly good reason.",
+      "Living, working or touring in Kenya? Or new to Swahili and simply curious? Any of those is a good enough reason to start.",
     points: [
       {
         title: "Start where you are",
@@ -220,28 +220,28 @@ export const AUDIENCES: readonly Audience[] = [
 export const AUDIENCE_COMPARISON = [
   {
     audience: "Diplomats",
-    rate: "$30 / session",
+    rate: "$40 / session",
     age: "Adult",
     level: "All levels",
     focus: "Professional & daily Swahili",
   },
   {
     audience: "Foreign Spouses",
-    rate: "$30 / session",
+    rate: "$40 / session",
     age: "Adult",
     level: "All levels",
     focus: "Conversational & community",
   },
   {
     audience: "Diaspora Children",
-    rate: "$20 / session",
-    age: "6 – 18 yrs",
+    rate: "$30 / session",
+    age: "6 – 17 yrs",
     level: "All levels",
     focus: "Cultural connection & fluency",
   },
   {
     audience: "Adult Learners",
-    rate: "$30 / session",
+    rate: "$40 / session",
     age: "18+",
     level: "All levels",
     focus: "Learn what you'll use",

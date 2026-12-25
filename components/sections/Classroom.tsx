@@ -15,22 +15,20 @@ const FEATURES = [
   {
     step: "01",
     icon: Users,
-    title: "One-on-one or group",
-    desc: "Have my full attention, or learn and practise with others on a live Google Meet call.",
-    href: ROUTES.group,
-    linkLabel: "Explore group lessons",
+    title: "One-on-one only",
+    desc: "No combined classes. You get my full attention for the whole lesson.",
   },
   {
     step: "02",
     icon: TrendingUp,
-    title: "We start at your level",
-    desc: "First word or fifth year, the lesson picks up where you are.",
+    title: "Your level, your plan",
+    desc: "Beginner, intermediate or advanced: we start where you are.",
   },
   {
     step: "03",
     icon: MessageSquareHeart,
     title: "You speak, I guide",
-    desc: "You practise everyday conversation and I correct your pronunciation as you go.",
+    desc: "You practise real conversation and I correct your pronunciation as you go.",
   },
   {
     step: "04",
@@ -43,8 +41,8 @@ const FEATURES = [
   {
     step: "05",
     icon: Video,
-    title: "Replay it later",
-    desc: "I record each session so you can go back over it.",
+    title: "50 focused minutes",
+    desc: "For learners with ADHD, I offer two spaced 30-minute sessions instead.",
   },
   {
     step: "06",
@@ -64,7 +62,7 @@ export const Classroom = () => (
       <div className="text-center max-w-xl mx-auto mb-10">
         <p className="eyebrow mb-2">What a lesson looks like</p>
         <h2 id="classroom-heading" className="h-section">
-          Online Swahili classes with{" "}
+          One-on-one Swahili lessons with{" "}
           <span className="text-accent">real conversation.</span>
         </h2>
       </div>

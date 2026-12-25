@@ -11,10 +11,10 @@ export interface RatePlan {
 export const PLANS: readonly RatePlan[] = [
   {
     id: "children",
-    name: "Children",
-    ageRange: "6 – 18 years",
-    price: "$20",
-    unit: "per session",
+    name: "Learners Under 18",
+    ageRange: "Ages 6 – 17",
+    price: "$30",
+    unit: "per 50-minute lesson",
     features: [
       "Live one-on-one lesson on Google Meet",
       "A patient pace that suits your child",
@@ -25,10 +25,10 @@ export const PLANS: readonly RatePlan[] = [
   },
   {
     id: "adults",
-    name: "Adults",
+    name: "Adult Learners",
     ageRange: "18+ years",
-    price: "$30",
-    unit: "per session",
+    price: "$40",
+    unit: "per 50-minute lesson",
     features: [
       "Live one-on-one lesson on Google Meet",
       "Practise conversations you'll really have",
@@ -42,7 +42,7 @@ export const PLANS: readonly RatePlan[] = [
 export const INCLUDED = [
   {
     title: "Live lessons with me",
-    body: "Meet me live on Google Meet, one-on-one or in a group.",
+    body: "Meet me live on Google Meet, one-on-one. No combined classes.",
   },
   {
     title: "Lessons built around your goals",
@@ -69,51 +69,50 @@ export const INCLUDED = [
 export const PRICING_FAQ = [
   {
     id: "pf-1",
-    question: "How much does a lesson cost?",
+    question: "How much do online Swahili lessons cost?",
     answer:
-      "One-on-one lessons are $20 for children (6–18) and $30 for adults (18+), in US dollars wherever you live. Message me for group rates.",
+      "Each one-on-one lesson is $30 for learners under 18 and $40 for adults, in US dollars.",
   },
   {
     id: "pf-2",
-    question: "Is there a free trial?",
+    question: "How long is a Swahili lesson?",
     answer:
-      "No. We start with a discovery call about your level and goals. Your first lesson is a full class at the standard rate.",
+      "A lesson is 50 minutes. For learners with ADHD, I offer two 30-minute sessions spaced apart.",
   },
   {
     id: "pf-3",
+    question: "Do you offer group classes?",
+    answer: "No. All lessons are one-on-one, with no combined classes.",
+  },
+  {
+    id: "pf-4",
+    question: "Is there a free trial?",
+    answer:
+      "No. We start with a discovery call about your level and goals. Your first lesson is a full lesson at the standard rate.",
+  },
+  {
+    id: "pf-5",
     question: "Is payment upfront or after the lesson?",
     answer:
       "Message me on WhatsApp and I'll confirm the payment terms before you book.",
   },
   {
-    id: "pf-4",
+    id: "pf-6",
     question: "What payment methods are accepted?",
     answer:
       "Message me on WhatsApp and I'll confirm how you can pay from your country and in your currency.",
   },
   {
-    id: "pf-5",
-    question: "Can I book multiple sessions in advance?",
+    id: "pf-7",
+    question: "Can I book multiple lessons in advance?",
     answer:
       "Message me on WhatsApp to ask about booking a block of lessons ahead.",
-  },
-  {
-    id: "pf-6",
-    question: "Is the $20 rate for all children under 18?",
-    answer:
-      "Yes. Children pay $20 from age 6. From 18, you pay the adult rate.",
-  },
-  {
-    id: "pf-7",
-    question: "Do diplomats and foreign spouses pay the adult rate?",
-    answer:
-      "Yes. Your one-on-one rate is the standard adult rate of $30 per session.",
   },
   {
     id: "pf-8",
     question: "Do you also offer translation and transcription?",
     answer:
-      "Yes. I translate and transcribe as well as teach. Message me on WhatsApp or email divinarogari@gmail.com to discuss a project.",
+      "Yes. Message me on WhatsApp or email divinarnyangarisa@gmail.com to discuss your project.",
   },
   {
     id: "pf-9",

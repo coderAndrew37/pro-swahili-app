@@ -129,45 +129,45 @@ export const GAME_LEVELS: readonly GameLevel[] = [
 export const FAQ_ITEMS: readonly AccordionItem[] = [
   {
     id: "faq-1",
-    question: "Can I learn Swahili online as a complete beginner?",
+    question: "Who is Divinar Nyangarisa?",
     answer:
-      "Yes. You don't need a single word to start. We begin with greetings and everyday words, then build them into sentences you can use in real conversation.",
+      "I'm a native Kenyan Kiswahili tutor with a Master's in Swahili and Communication. I teach online with The Language Garage in New York and I'm affiliated with Howard University.",
   },
   {
     id: "faq-2",
-    question: "What happens in an online Swahili lesson?",
+    question: "Can foreigners learn Swahili online?",
     answer:
-      "We meet live on Google Meet, one-on-one or in a group. You speak, I correct your pronunciation as you go, and I explain the culture behind the words. I plan each lesson around your pace and your goals.",
+      "Yes. My lessons are made for foreigners, from complete beginners to advanced speakers, live on Google Meet.",
   },
   {
     id: "faq-3",
-    question: "How do I start Swahili lessons?",
+    question: "Why should I learn Swahili?",
     answer:
-      "Book a discovery call with me. We'll talk about why you're learning, check your level and plan your first lessons. You can also warm up with the three free word games.",
+      "Swahili is Kenya's national language. It helps you connect with local people, get around in business and daily life, and appreciate Kenyan heritage.",
   },
   {
     id: "faq-4",
-    question: "Can I rewatch my Swahili lessons?",
+    question: "How much do online Swahili lessons cost?",
     answer:
-      "Yes. I record every session and add it to your private portfolio within 24 hours, so you can replay it, review your notes and see your vocabulary grow.",
+      "Each one-on-one lesson is $30 for learners under 18 and $40 for adults.",
   },
   {
     id: "faq-5",
-    question: "How long does it take to learn conversational Swahili?",
+    question: "How long is each lesson?",
     answer:
-      "It depends on where you start and how much you practise. I recommend two to three lessons a week, with short practice in between. On our discovery call, I'll give you an honest idea of what to expect.",
+      "A lesson is 50 minutes. For learners with ADHD, I offer two 30-minute sessions spaced apart.",
   },
   {
     id: "faq-6",
-    question: "How much do online Swahili lessons cost?",
+    question: "Do you offer group classes?",
     answer:
-      "Lessons are $20 per session for children (6–18) and $30 for adults, one-on-one. There is no subscription: you pay per session. Message me for group lesson rates.",
+      "No. Lessons are one-on-one only, at beginner, intermediate or advanced level.",
   },
   {
     id: "faq-7",
-    question: "Do you teach Swahili to children?",
+    question: "Is there a free trial?",
     answer:
-      "Yes. I teach both children and adults. Message me with your child's age and current level, and we'll start from there.",
+      "No. We start with a discovery call about your level and goals, and your first lesson is at the standard rate.",
   },
 ] as const;
 
@@ -247,7 +247,8 @@ export const ROADMAP_STEPS: RoadmapStep[] = [
     icon: "🎥",
     stepNumber: 3,
     title: "Meet me on Google Meet",
-    description: "We learn live, one-on-one or in a group.",
+    description:
+      "We learn live and one-on-one, with a lesson planned around you.",
     isHighlighted: false,
   },
   {

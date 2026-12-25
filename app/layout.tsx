@@ -23,11 +23,13 @@ const roboto = Roboto({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
-    default: `Swahili Lessons Online with a Native Kenyan Tutor | ${SITE.name}`,
+    default: `International Online Swahili Tutor for Foreigners | ${SITE.name}`,
     template: `%s | ${SITE.name}`,
   },
   description: SITE.description,
   keywords: [
+    "international online Swahili tutor",
+    "Swahili tutor for foreigners",
     "learn Swahili online",
     "Swahili lessons",
     "native Kenyan Swahili tutor",
@@ -40,12 +42,12 @@ export const metadata: Metadata = {
   authors: [{ name: SITE.name, url: SITE.url }],
   creator: SITE.name,
   publisher: SITE.name,
-  alternates: { canonical: "/" },
+
   openGraph: {
     type: "website",
     url: SITE.url,
     siteName: SITE.name,
-    title: `Learn Swahili Online with ${SITE.name}`,
+    title: `International Online Swahili Tutor for Foreigners`,
     description: SITE.description,
     locale: "en_US",
     images: [
@@ -53,13 +55,13 @@ export const metadata: Metadata = {
         url: "/og-image.jpg",
         width: 1200,
         height: 630,
-        alt: "Divinar, native Kenyan Swahili tutor, teaching online",
+        alt: "Divinar, international online Swahili tutor for foreigners",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: `Learn Swahili Online with ${SITE.name}`,
+    title: `International Online Swahili Tutor for Foreigners`,
     description: SITE.description,
     images: ["/og-image.jpg"],
   },

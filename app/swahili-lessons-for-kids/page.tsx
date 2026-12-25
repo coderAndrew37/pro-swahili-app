@@ -7,14 +7,14 @@ import {
 import { ROUTES } from "@/lib/constants/routes";
 
 export const metadata: Metadata = {
-  title: "Online Swahili Lessons for Kids (Ages 6–18)",
+  title: "Online Swahili Lessons for Kids (Ages 6–17)",
   description:
-    "Live online Swahili lessons for children aged 6–18 with a TSC-registered Kenyan teacher. Help your child talk with family. $20 a one-on-one session.",
+    "Live online Swahili lessons for children aged 6–17 with a TSC-registered Kenyan teacher. Help your child talk with family. $30 per one-on-one lesson.",
   alternates: { canonical: ROUTES.kids },
   openGraph: {
-    title: "Online Swahili Lessons for Kids (Ages 6–18)",
+    title: "Online Swahili Lessons for Kids (Ages 6–17)",
     description:
-      "Live online Swahili lessons for children aged 6–18 with a TSC-registered Kenyan teacher. Help your child talk with family. $20 a one-on-one session.",
+      "Live online Swahili lessons for children aged 6–17 with a TSC-registered Kenyan teacher. Help your child talk with family. $30 per one-on-one lesson.",
     url: ROUTES.kids,
     images: [
       {
@@ -32,20 +32,20 @@ const CONTENT: LandingContent = {
   breadcrumbLabel: "Swahili Lessons for Kids",
   serviceName: "Online Swahili Lessons for Kids",
   serviceDescription:
-    "Live one-on-one online Swahili lessons for children aged 6–18 taught on Google Meet by Divinar Nyangarisa, a native Kenyan TSC-registered teacher.",
-  priceUsd: 20,
+    "Live one-on-one online Swahili lessons for children aged 6–17 taught on Google Meet by Divinar Nyangarisa, a native Kenyan TSC-registered teacher.",
+  priceUsd: 30,
   pricingHref: `${ROUTES.pricing}#children`,
-  eyebrow: "For children aged 6–18",
-  title: "Swahili lessons that help your child",
+  eyebrow: "For children aged 6–17",
+  title: "Online Swahili lessons for kids, so your child can",
   accent: "talk to family.",
   intro:
-    "Growing up far from Kenya shouldn't mean needing a translator to chat with grandma. I teach your child live on Google Meet, from their very first word.",
+    "Raising your child far from Kenya? I teach them one-on-one on Google Meet, so they can greet grandma, follow family talk and stay close to their roots.",
   image: "/div-potrait-3.jpg",
   imageAlt: "Divinar Nyangarisa leading an online Swahili lesson for kids",
   ctaLabel: "Book a discovery call",
   whatsappMessage:
     "Habari Divinar, I'd like to talk about Swahili lessons for my child.",
-  priceNote: "$20 per one-on-one session · No subscription",
+  priceNote: "$30 per 50-minute one-on-one lesson · No subscription",
   benefitsTitle: "What your child gets",
   benefits: [
     {
@@ -62,7 +62,7 @@ const CONTENT: LandingContent = {
     },
     {
       title: "A qualified teacher",
-      body: "I'm a native speaker, TSC registered, with over 10 years of teaching experience.",
+      body: "I'm a native speaker, TSC registered, with a Master's in Swahili and experience in international schools.",
     },
   ],
   agendaTitle: "What a typical session covers",
@@ -75,12 +75,12 @@ const CONTENT: LandingContent = {
     {
       label: "Guided speaking & games",
       detail:
-        "Age-calibrated prompts—visual flashcards and songs for ages 6–10, real-life dialogues for ages 11–18.",
+        "Age-calibrated prompts—visual flashcards and songs for ages 6–10, real-life dialogues for ages 11–17.",
     },
     {
       label: "Recap & WhatsApp notes",
       detail:
-        "A short takeaway list for parents plus session recordings so your child can review between classes.",
+        "A short takeaway list on WhatsApp, so you can practise with your child between lessons.",
     },
   ],
   stepsTitle: "How your child gets started",
@@ -121,24 +121,23 @@ const CONTENT: LandingContent = {
       id: "swahili-lessons-for-kids-4",
       question: "How much do Swahili lessons for kids cost?",
       answer:
-        "A one-on-one lesson is $20 per session for children aged 6–18. There is no subscription.",
+        "A 50-minute one-on-one lesson is $30 for children aged 6–17. There is no subscription.",
     },
     {
       id: "swahili-lessons-for-kids-5",
-      question: "Can my child replay lessons to review vocabulary?",
+      question: "How long is each lesson for a child with ADHD?",
       answer:
-        "Yes. Sessions are recorded so your child can revisit pronunciation and family phrases anytime.",
+        "A standard lesson is 50 minutes. For learners with ADHD, I offer two 30-minute sessions spaced apart to help them focus.",
     },
     {
       id: "swahili-lessons-for-kids-6",
       question: "What if our family schedule changes?",
       answer:
-        "We offer evening and weekend slots across timezones and coordinate rescheduling directly on WhatsApp.",
+        "I have evening and weekend slots. Send me a WhatsApp message and we'll find another time.",
     },
   ],
   related: [
     { href: ROUTES.games, label: "Try the free Swahili word games" },
-    { href: ROUTES.group, label: "Group Swahili lessons" },
     { href: ROUTES.pricing, label: "Lesson prices" },
   ],
   closingTitle: "Help your child say it in Swahili",

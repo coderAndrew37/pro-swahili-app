@@ -17,14 +17,14 @@ import {
 } from "@/lib/constants/site";
 
 export const metadata: Metadata = {
-  title: "Online Swahili Lesson Prices: $20 Children, $30 Adults",
+  title: "Online Swahili Lesson Prices: From $30",
   description:
-    "One-on-one online Swahili lessons with Divinar Nyangarisa cost $20 for children (6–18) and $30 for adults. Pay per session. Group lessons available.",
+    "Online Swahili lessons cost $30 per 50-minute one-on-one lesson for learners under 18 and $40 for adults. No subscription. Book a discovery call.",
   alternates: { canonical: ROUTES.pricing },
   openGraph: {
-    title: "Swahili Lesson Prices: $20 Children, $30 Adults",
+    title: "Online Swahili Lesson Prices: $30 Under 18, $40 Adults",
     description:
-      "Pay per lesson, with no subscription. Group lessons available.",
+      "Live one-on-one lessons with a native Kenyan tutor. Pay per lesson, no subscription.",
     url: ROUTES.pricing,
   },
 };
@@ -49,11 +49,20 @@ const pricingJsonLd = {
           ...(Number.isFinite(numericPrice) && numericPrice > 0
             ? { price: numericPrice, priceCurrency: "USD" }
             : {}),
-          description: `Live one-on-one Swahili lesson for ${p.ageRange.toLowerCase()}.`,
+          description: `50-minute live one-on-one Swahili lesson, ${p.ageRange.toLowerCase()}.`,
           availability: "https://schema.org/InStock",
           url: `${SITE.url}${ROUTES.pricing}`,
         };
       }),
+    },
+    {
+      "@type": "FAQPage",
+      "@id": `${SITE.url}${ROUTES.pricing}#faq`,
+      mainEntity: PRICING_FAQ.map((f) => ({
+        "@type": "Question",
+        name: f.question,
+        acceptedAnswer: { "@type": "Answer", text: f.answer },
+      })),
     },
     {
       "@type": "BreadcrumbList",
@@ -73,10 +82,10 @@ const pricingJsonLd = {
 
 export default function PricingPage() {
   const kidsWhatsAppUrl = buildWhatsAppUrl(
-    `${WHATSAPP_MESSAGES.general} (Children — $20 / session)`,
+    `${WHATSAPP_MESSAGES.general} (Under 18: $30 per lesson)`,
   );
   const adultsWhatsAppUrl = buildWhatsAppUrl(
-    `${WHATSAPP_MESSAGES.general} (Adults — $30 / session)`,
+    `${WHATSAPP_MESSAGES.general} (Adults: $40 per lesson)`,
   );
 
   return (
@@ -91,12 +100,11 @@ export default function PricingPage() {
         <div className="container-x py-16 lg:py-20 text-center">
           <p className="eyebrow mb-3">Pricing</p>
           <h1 className="h-display max-w-2xl mx-auto">
-            Pay for the lessons <span className="text-accent">you take.</span>
+            Online Swahili lesson <span className="text-accent">prices.</span>
           </h1>
           <p className="mt-5 text-muted text-lg max-w-xl mx-auto">
-            One-on-one lessons are $20 for children and $30 for adults. No
-            subscription or contract. Prefer to learn in a group? Ask me for
-            group rates.
+            A 50-minute one-on-one lesson is $30 if you&apos;re under 18 and $40
+            if you&apos;re an adult. You pay per lesson, with no subscription.
           </p>
         </div>
       </section>
@@ -107,10 +115,10 @@ export default function PricingPage() {
       {/* CHILDREN */}
       <Section id="children" tone="card">
         <AltSection
-          eyebrow="Children — ages 6 to 18"
+          eyebrow="Under 18: ages 6 to 17"
           title={
             <>
-              $20 per session.
+              $30 per lesson.
               <br />
               <span className="text-accent">
                 Patient lessons your child can enjoy.
@@ -122,8 +130,9 @@ export default function PricingPage() {
           imageAlt="Divinar Nyangarisa leading an online Swahili lesson for children"
         >
           <p className="mt-4 text-muted leading-relaxed">
-            Whether your child is growing up abroad or living in Kenya, they can
-            start here, with no Swahili or with some already.
+            Raising your child abroad? Lessons help them stay connected to their
+            roots, whether they start with no Swahili or some already. For
+            learners with ADHD, I offer two 30-minute sessions spaced apart.
           </p>
           <div className="mt-6">
             <Button
@@ -144,7 +153,7 @@ export default function PricingPage() {
           eyebrow="Adults — 18 and over"
           title={
             <>
-              $30 per session.
+              $40 per lesson.
               <br />
               <span className="text-accent">
                 Swahili you can use right away.
@@ -157,8 +166,8 @@ export default function PricingPage() {
           reversed
         >
           <p className="mt-4 text-muted leading-relaxed">
-            Diplomat, foreign spouse or learning for yourself, you pay the same
-            adult rate and we shape lessons around your goal.
+            Are you a diplomat, a foreign spouse, working in Kenya or planning a
+            visit? We shape each lesson around the conversations you need.
           </p>
           <div className="mt-6">
             <Button

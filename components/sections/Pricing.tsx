@@ -1,9 +1,7 @@
 // components/sections/Pricing.tsx
-import Link from "next/link";
 import { Check } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { PLANS } from "@/lib/constants/pricing";
-import { ROUTES } from "@/lib/constants/routes";
 import {
   buildWhatsAppUrl,
   CONTACT_EMAIL,
@@ -16,11 +14,11 @@ export const Pricing = () => (
       <div className="text-center max-w-xl mx-auto mb-10">
         <p className="eyebrow mb-2">Pricing</p>
         <h2 id="pricing-heading" className="h-section">
-          Swahili lesson prices —{" "}
-          <span className="text-accent">clear and honest.</span>
+          How much do Swahili <span className="text-accent">lessons cost?</span>
         </h2>
         <p className="mt-3 text-muted">
-          Pay per session. No subscriptions, no hidden fees.
+          $30 for learners under 18 and $40 for adults, per 50-minute one-on-one
+          lesson. No subscription.
         </p>
       </div>
 
@@ -79,21 +77,14 @@ export const Pricing = () => (
               fullWidth
               className="mt-auto"
             >
-              Enrol in {p.name}
+              Book a discovery call
             </Button>
           </article>
         ))}
       </div>
 
       <p className="text-center text-muted text-sm mt-8">
-        Looking for{" "}
-        <Link
-          href={ROUTES.group}
-          className="text-ink font-medium underline underline-offset-4 hover:text-accent transition-colors"
-        >
-          group classes
-        </Link>{" "}
-        or have questions?{" "}
+        Have a question?{" "}
         <a
           href={`mailto:${CONTACT_EMAIL}`}
           className="text-accent font-medium hover:underline"

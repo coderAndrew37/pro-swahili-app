@@ -10,9 +10,10 @@ const POINTS = [
   "You speak from lesson one, with someone to correct you kindly",
   "You learn words for your own life: work, family or travel",
   "You start at your level, even if that is zero",
-  "You choose one-on-one or group lessons, in your timezone",
+  "Every lesson is one-on-one, so all the speaking time is yours",
   "You can message me when you get stuck between lessons",
-  "You learn from a native Kenyan teacher: TSC registered, 10+ years",
+  "You learn from a native Kenyan teacher with a Master's in Swahili",
+  "You learn Kenyan culture along with the language",
 ];
 
 export const WhyUs = () => (
@@ -24,7 +25,7 @@ export const WhyUs = () => (
       <div className="order-2 lg:order-1 relative aspect-[4/5] rounded-2xl overflow-hidden card">
         <Image
           src="/why-us.jpg"
-          alt="Divinar preparing a 1-on-1 Swahili lesson for an online student"
+          alt="Divinar preparing a one-on-one Swahili lesson for an online student"
           fill
           sizes="(max-width: 1024px) 100vw, 50vw"
           className="object-cover"
@@ -35,17 +36,23 @@ export const WhyUs = () => (
           </span>
           <div className="text-xs leading-snug">
             <p className="font-semibold text-ink">TSC Registered · 10+ Years</p>
-            <p className="text-muted">B.Ed Arts (Kiswahili &amp; Geography)</p>
+            <p className="text-muted">MA Swahili &amp; Communication</p>
           </div>
         </div>
       </div>
 
       <div className="order-1 lg:order-2">
-        <p className="eyebrow mb-2">What you get</p>
+        <p className="eyebrow mb-2">Why learn Swahili with me</p>
         <h2 id="why-heading" className="h-section">
           Swahili you can use{" "}
           <span className="text-accent">in your own life.</span>
         </h2>
+
+        <p className="mt-4 text-muted leading-relaxed">
+          I teach full time online with The Language Garage in New York, and
+          I&apos;m affiliated with Howard University, Washington DC, teaching
+          Kiswahili and Kenyan culture on its three-month programme in Kenya.
+        </p>
 
         <ul className="mt-6 space-y-3">
           {POINTS.map((p) => (

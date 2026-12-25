@@ -37,26 +37,26 @@ export const Hero = () => (
       <div>
         <span className="inline-flex items-center gap-2 rounded-full bg-card border border-border px-3 py-1.5 text-xs font-sans font-semibold text-ink mb-5">
           <span className="w-1.5 h-1.5 rounded-full bg-accent" />
-          Native Kenyan teacher · TSC registered
+          Native Kenyan teacher · TSC registered · Master&apos;s in Swahili
         </span>
 
         <h1 className="h-display">
-          Online Swahili Tutor for{" "}
-          <span className="text-accent">Kids and Adults</span>
+          International Online Swahili{" "}
+          <span className="text-accent">Tutor for Foreigners</span>
         </h1>
 
         <p className="mt-4 text-muted text-lg leading-relaxed max-w-lg">
-          I&apos;m Divinar, and I teach Swahili live from Nairobi, one-on-one or
-          in a group. Start with your first &ldquo;jambo&rdquo; or build up to
-          real conversation, at your own pace.
+          I&apos;m Divinar Nyangarisa, a native Kenyan Kiswahili teacher. I help
+          foreigners speak Swahili with confidence in live, one-on-one online
+          lessons, whether you&apos;re living in, working in or visiting Kenya.
         </p>
 
         <div className="mt-6 card p-6 max-w-md">
           <p className="text-xs font-sans font-bold uppercase tracking-wider text-muted">
-            One-on-one Swahili lessons
+            50-minute one-on-one lessons
           </p>
           <p className="mt-1 font-sans font-extrabold text-3xl text-ink">
-            From $20{" "}
+            From $30{" "}
             <span className="text-base font-body font-normal text-muted">
               / session
             </span>
@@ -73,12 +73,12 @@ export const Hero = () => (
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </Button>
           <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
-            <span>Children $20 · Adults $30 · Groups</span>
+            <span>Under 18: $30 · Adults: $40</span>
             <Link
               href={ROUTES.pricing}
               className="font-medium text-ink underline underline-offset-4 hover:text-accent transition-colors"
             >
-              Compare plans
+              See pricing
             </Link>
           </div>
         </div>
@@ -87,7 +87,7 @@ export const Hero = () => (
       <div className="relative aspect-[4/5] rounded-3xl overflow-hidden">
         <Image
           src="/home-hero.jpg"
-          alt="Divinar Nyangarisa, online Swahili tutor from Kenya"
+          alt="Divinar Nyangarisa, international online Swahili tutor for foreigners"
           fill
           priority
           sizes="(max-width: 1024px) 100vw, 45vw"

@@ -3,7 +3,7 @@ import { CTASection } from "@/components/sections/CTASection";
 import { FAQ } from "@/components/sections/FAQ";
 import { Hero } from "@/components/sections/Hero";
 import { Pricing } from "@/components/sections/Pricing";
-import { Testimonials } from "@/components/sections/Testimonials";
+import { WhySwahili } from "@/components/sections/WhySwahili";
 import { WhyUs } from "@/components/sections/Whyus";
 import { RelatedLinks } from "@/components/Shared/RelatedLinks";
 import { FAQ_ITEMS } from "@/constants/gameData";
@@ -18,15 +18,15 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   // Homepage overrides the root title — more specific
-  title: "Online Swahili Tutor for Kids & Adults | Divinar Nyangarisa",
+  title: { absolute: "International Online Swahili Tutor for Foreigners" },
   description:
-    "Learn Swahili online, live and 1-on-1, with a native Kenyan TSC-registered teacher. From $20 a session. Book a discovery call.",
+    "Learn Swahili online, one-on-one, with native Kenyan tutor Divinar Nyangarisa. For foreigners, diplomats and families abroad. From $30. Book a discovery call.",
 
   alternates: { canonical: "/" },
   openGraph: {
-    title: "Learn Swahili Online with a Native Kenyan Tutor",
+    title: "International Online Swahili Tutor for Foreigners",
     description:
-      "Live 1-on-1 Swahili lessons with a native Kenyan tutor. Children & adults, beginner to advanced.",
+      "Live one-on-one Swahili lessons with a native Kenyan tutor, beginner to advanced.",
     url: "/",
     images: ["/og-image.jpg"],
   },
@@ -46,7 +46,7 @@ const jsonLd = {
       description: SITE.description,
       email: CONTACT_EMAIL,
       telephone: WHATSAPP_PHONE,
-      sameAs: [`https://wa.me/${WHATSAPP_PHONE.replace(/\D/g, "")}`],
+
       contactPoint: {
         "@type": "ContactPoint",
         contactType: "customer service",
@@ -79,17 +79,24 @@ const jsonLd = {
         "@type": "EducationalOccupationalCredential",
         name: `${c.value} — ${c.label}`,
       })),
-      worksFor: { "@id": `${SITE.url}/#organization` },
+      worksFor: [
+        { "@id": `${SITE.url}/#organization` },
+        { "@type": "Organization", name: "The Language Garage" },
+      ],
+      affiliation: {
+        "@type": "CollegeOrUniversity",
+        name: "Howard University",
+      },
       image: `${SITE.url}/coach-poster.jpg`,
     },
     {
       "@type": "Course",
       "@id": `${SITE.url}/#course`,
-      name: "Conversational Swahili — Live 1-on-1 Coaching",
+      name: "Online Swahili Lessons for Foreigners",
       description:
-        "Progressive live coaching taught by a native Kenyan instructor. Covers vocabulary, grammar, pronunciation, and cultural context through personalised 1-on-1 sessions on Google Meet.",
+        "Live one-on-one Swahili lessons with a native Kenyan teacher on Google Meet, covering vocabulary, grammar, pronunciation and Kenyan culture.",
       provider: { "@id": `${SITE.url}/#organization` },
-      educationalLevel: "Beginner to Intermediate",
+      educationalLevel: "Beginner to Advanced",
       inLanguage: "en",
       availableLanguage: {
         "@type": "Language",
@@ -111,11 +118,7 @@ const jsonLd = {
           name: `${p.name} Swahili Lessons`,
           courseMode: "online",
           instructor: { "@id": `${SITE.url}/#tutor` },
-          courseSchedule: {
-            "@type": "Schedule",
-            repeatFrequency: "P1W",
-            repeatCount: 12,
-          },
+
           ...(Number.isFinite(numericPrice) && numericPrice > 0
             ? {
                 offers: {
@@ -164,7 +167,7 @@ export default function HomePage() {
         <WhyUs />
         <Classroom />
         <Pricing />
-        <Testimonials />
+        <WhySwahili />
         <FAQ />
         <RelatedLinks excludeHref="/" />
         <CTASection />

@@ -1,5 +1,4 @@
 import { CTASection } from "@/components/sections/CTASection";
-import { Testimonials } from "@/components/sections/Testimonials";
 import { AltSection } from "@/components/ui/AltSection";
 import { Button } from "@/components/ui/Button";
 import { ChevronLeft } from "@/components/ui/Icons";
@@ -15,14 +14,14 @@ import Image from "next/image";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "About Divinar Nyangarisa | TSC-Registered Kenyan Swahili Tutor",
+  title: "About Divinar Nyangarisa, Kenyan Kiswahili Tutor",
   description:
-    "Meet Divinar Nyangarisa — a TSC-registered Kenyan Swahili teacher, translator and transcriber with 10+ years of experience in British international schools.",
+    "Meet Divinar Nyangarisa: a native Kenyan Kiswahili tutor with a Master's in Swahili, teaching with The Language Garage in New York and affiliated with Howard University.",
   alternates: { canonical: "/about" },
   openGraph: {
     title: "About Divinar Nyangarisa — Kenyan Swahili Tutor",
     description:
-      "TSC-registered Kenyan teacher, translator and transcriber with 10+ years experience.",
+      "Native Kenyan Kiswahili teacher, translator and transcriber with 10+ years of experience.",
     url: "/about",
   },
 };
@@ -34,12 +33,14 @@ const aboutJsonLd = {
   name: TUTOR.name,
   jobTitle: TUTOR.jobTitle,
   description:
-    "Kenyan TSC-registered teacher with over 10 years of experience in teaching, translation, and administrative support in British international schools. Native Kiswahili speaker pursuing a Master of Arts in Swahili and Communication.",
+    "Native Kiswahili speaker and TSC-registered Kenyan teacher with a Master of Arts in Swahili and Communication. Full-time virtual tutor with The Language Garage, New York, and affiliated with Howard University.",
   alumniOf: {
     "@type": "EducationalOrganization",
     name: "Bachelor of Education (Arts) — Kiswahili & Geography",
   },
   knowsLanguage: ["Swahili", "English"],
+  worksFor: { "@type": "Organization", name: "The Language Garage" },
+  affiliation: { "@type": "CollegeOrUniversity", name: "Howard University" },
   url: `${SITE.url}/about`,
 };
 
@@ -53,50 +54,50 @@ const CREDENTIAL_PILLS = [
 const BIO_SECTIONS = [
   {
     id: "background",
-    eyebrow: "Roots & Education",
+    eyebrow: "Roots and education",
     headline: "Grown in Kenya.",
     accent: "Grounded in Kiswahili.",
     image: "/coach-poster.jpg",
-    imageAlt: `${TUTOR.name}, native Kiswahili speaker from Kenya`,
+    imageAlt: `${TUTOR.name}, roots and education`,
     paragraphs: [
-      "Divinar Nyang'arisa grew up in Kenya, where Kiswahili was not a subject to study but a language she lived in — at home, in the community, and eventually in the classroom.",
-      "She holds a Bachelor of Education in Arts, majoring in Kiswahili and Geography, and is a registered teacher with Kenya's Teachers Service Commission (TSC). She is currently pursuing a Master of Arts in Swahili and Communication.",
-    ],
-  },
-  {
-    id: "philosophy",
-    eyebrow: "Teaching Philosophy",
-    headline: "Education that shapes",
-    accent: "hearts, not just minds.",
-    image: "/coach-poster.jpg",
-    imageAlt: `${TUTOR.name} teaching a Swahili lesson with warmth and patience`,
-    paragraphs: [
-      "Divinar believes that good education shapes not only minds but hearts as well — and that learning a new language and its traditions naturally makes students more culturally appreciative.",
-      "That belief is woven into every lesson: students do not just memorise vocabulary, they come away understanding the culture behind the words, in ways that carry into their daily and future lives.",
+      "I grew up in Kenya, where Kiswahili was the language I lived in at home and in my community long before I taught it.",
+      "I hold a Bachelor of Education (Arts) in Kiswahili and Geography and a Master's in Swahili and Communication, and I'm registered with Kenya's Teachers Service Commission (TSC).",
     ],
   },
   {
     id: "experience",
-    eyebrow: "Professional Experience",
-    headline: "Over a decade",
-    accent: "in the classroom.",
+    eyebrow: "Where I teach",
+    headline: "From Nairobi",
+    accent: "to New York and Washington.",
     image: "/coach-poster.jpg",
-    imageAlt: `${TUTOR.name} delivering an online lesson using modern teaching tools`,
+    imageAlt: `${TUTOR.name}, where i teach`,
     paragraphs: [
-      "With over 10 years of experience in teaching, translation, social media marketing, and administrative support in British international schools, Divinar brings genuine professional depth to every session — not just casual tutoring.",
-      "Her teaching makes full use of up-to-date presentation skills and online learning tools, including Zoom, Google Classroom, ClassDojo, and Google Meet — keeping lessons structured, engaging, and easy to follow from anywhere in the world.",
+      "I'm a full-time virtual Kiswahili tutor with The Language Garage, a language school in New York. I'm also affiliated with Howard University, Washington DC, teaching Kiswahili and Kenyan culture on its three-month programme in Kenya.",
+      "Behind that is over 10 years in teaching, translation and administrative support, including wide experience in international schools in Kenya.",
+    ],
+  },
+  {
+    id: "philosophy",
+    eyebrow: "How I teach",
+    headline: "Lessons that fit",
+    accent: "the person learning.",
+    image: "/coach-poster.jpg",
+    imageAlt: `${TUTOR.name}, how i teach`,
+    paragraphs: [
+      "Your lessons are one-on-one, interactive and planned around you, at beginner, intermediate or advanced level.",
+      "I believe a new language shapes the heart as well as the mind, so you learn the culture behind the words too.",
     ],
   },
   {
     id: "beyond",
-    eyebrow: "Beyond the Classroom",
+    eyebrow: "Beyond the classroom",
     headline: "A mother of five.",
     accent: "A voice for parents.",
     image: "/coach-poster.jpg",
-    imageAlt: `${TUTOR.name}, mother and advocate for parenting and mental health awareness`,
+    imageAlt: `${TUTOR.name}, beyond the classroom`,
     paragraphs: [
-      "Outside of language teaching, Divinar is a mother of five girls — including a set of quadruplets. That experience shapes the patience and warmth she brings to every lesson, especially with younger students.",
-      "She also writes and speaks publicly, both online and offline, on matters of parenting and mental health — sharing her own perspective with other parents navigating the same challenges.",
+      "I'm a mother of five girls, including a set of quadruplets. That has taught me a lot about patience, especially with younger learners.",
+      "I also write and speak, online and in person, about parenting and mental health.",
     ],
   },
 ] as const;
@@ -120,9 +121,9 @@ export default function AboutPage() {
               Meet your <span className="text-accent">Swahili tutor.</span>
             </h1>
             <p className="mt-5 text-muted text-lg leading-relaxed max-w-lg">
-              A TSC-registered Kenyan teacher, translator and transcriber with
-              over a decade of experience — and a native Kiswahili speaker who
-              teaches the language as she lives it.
+              I&apos;m Divinar Nyangarisa, a full-time virtual Kiswahili tutor
+              from Kenya. I teach the language I grew up speaking, and the
+              culture that comes with it.
             </p>
             <div className="mt-8">
               <Button
@@ -131,7 +132,7 @@ export default function AboutPage() {
                 rel="noopener noreferrer"
                 size="lg"
               >
-                Book a free trial
+                Book a discovery call
               </Button>
             </div>
           </div>
@@ -195,7 +196,7 @@ export default function AboutPage() {
       {/* ── Quote band ───────────────────────────────── */}
       <section className="bg-ink text-surface">
         <div className="container-x py-20 lg:py-24 text-center max-w-3xl mx-auto">
-          <p className="eyebrow text-accent mb-4">In her own words</p>
+          <p className="eyebrow text-accent mb-4">In my words</p>
           <p className="font-sans font-semibold text-2xl lg:text-3xl leading-snug">
             &ldquo;As a native Kiswahili speaker, sharing my love for my
             language and culture has become my passion.&rdquo;
@@ -203,16 +204,13 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* ── Testimonials ─────────────────────────────── */}
-      <Testimonials />
-
       <CTASection />
 
       {/* ── Bottom links ─────────────────────────────── */}
       <Section className="bg-surface !py-10">
         <div className="flex flex-wrap gap-6 justify-center text-sm">
           {[
-            { href: "/reviews", label: "Read student reviews" },
+            { href: "/how-it-works", label: "How lessons work" },
             { href: "/pricing", label: "See pricing" },
             { href: "/", label: "Back to homepage" },
           ].map((l) => (

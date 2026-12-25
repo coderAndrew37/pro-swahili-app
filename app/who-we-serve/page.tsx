@@ -15,14 +15,14 @@ import {
 import { AUDIENCES, AUDIENCE_COMPARISON } from "@/lib/constants/audiences";
 
 export const metadata: Metadata = {
-  title: "Swahili Lessons for Diplomats, Families & Adults",
+  title: "Swahili Lessons for Foreigners, Diplomats & Families",
   description:
-    "Online Swahili lessons for your posting, your new home in Kenya, your child's roots or your own goals. Live, one-on-one or in a group.",
+    "One-on-one online Swahili lessons for diplomats, foreign spouses, travellers and families raising children abroad. Beginner to advanced.",
   alternates: { canonical: "/who-we-serve" },
   openGraph: {
-    title: "Swahili for Diplomats, Families & Adults — Divinar Nyangarisa",
+    title: "Swahili for Foreigners, Diplomats & Families",
     description:
-      "Live one-on-one and group Swahili lessons built around why you're learning.",
+      "Live one-on-one Swahili lessons built around why you're learning.",
     url: "/who-we-serve",
   },
 };
@@ -69,9 +69,9 @@ export default function WhoWeServePage() {
             <span className="text-accent">your life needs.</span>
           </h1>
           <p className="mt-5 text-muted text-lg max-w-xl mx-auto">
-            Maybe you&apos;re starting a posting, settling into life in Kenya,
-            or want your child to speak the family&apos;s language. Find your
-            reason and start from your level.
+            Are you living, working or touring in Kenya? A foreign spouse? A
+            parent raising children abroad? Find your reason and start from your
+            level.
           </p>
 
           {/* Audience jump links */}
@@ -208,8 +208,8 @@ export default function WhoWeServePage() {
         </div>
 
         <p className="text-center text-muted text-sm mt-6">
-          Lessons are live on Google Meet, one-on-one or in a group. Rates shown
-          are for one-on-one. No contract.
+          Every lesson is 50 minutes, live and one-on-one on Google Meet. No
+          contract.
         </p>
       </Section>
 

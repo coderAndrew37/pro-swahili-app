@@ -14,15 +14,19 @@ const QUICK_LINKS = [
   { label: "How It Works", href: "/how-it-works" },
   { label: "Pricing", href: "/pricing" },
   { label: "Try the Quiz", href: "/games" },
-  { label: "Reviews", href: "/reviews" },
 ] as const;
 
 const SERVICES = [
-  "Children's Lessons (Ages 6–18)",
-  "Adult Lessons",
-  "Diplomat & Spouse Lessons",
-  "Swahili Translation",
-  "Swahili Transcription",
+  {
+    label: "Swahili Lessons for Kids (6–17)",
+    href: "/swahili-lessons-for-kids",
+  },
+  { label: "Swahili for Expats", href: "/swahili-lessons-for-expats" },
+  { label: "Diplomats & Foreign Spouses", href: "/who-we-serve" },
+  {
+    label: "Translation & Transcription",
+    href: "/swahili-translation-services",
+  },
 ] as const;
 
 const LEGAL = [
@@ -48,9 +52,8 @@ export const Footer = () => {
               </span>
             </Link>
             <p className="text-sm text-muted leading-relaxed max-w-xs">
-              Live 1-on-1 Swahili lessons with a native Kenyan tutor. For
-              children, adults, diplomats, and diaspora families — beginner to
-              advanced.
+              International online Swahili tutor for foreigners. Live one-on-one
+              lessons with a native Kenyan, from beginner to advanced.
             </p>
           </div>
 
@@ -80,7 +83,14 @@ export const Footer = () => {
             </p>
             <ul className="flex flex-col gap-2.5 text-sm text-muted">
               {SERVICES.map((s) => (
-                <li key={s}>{s}</li>
+                <li key={s.href}>
+                  <Link
+                    href={s.href}
+                    className="hover:text-ink transition-colors"
+                  >
+                    {s.label}
+                  </Link>
+                </li>
               ))}
             </ul>
           </div>
@@ -99,7 +109,7 @@ export const Footer = () => {
                 className="self-start"
               >
                 <WhatsApp />
-                Enrol on WhatsApp
+                Book a discovery call
               </Button>
               <div className="flex flex-col gap-1.5 text-sm text-muted">
                 <a

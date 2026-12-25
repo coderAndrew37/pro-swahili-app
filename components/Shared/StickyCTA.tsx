@@ -16,23 +16,16 @@ const LEARNERS = [
   {
     id: "me",
     label: "Me",
-    price: "$30 per one-on-one lesson",
+    price: "$40 per 50-minute one-on-one lesson",
     message:
       "Habari Divinar, I'd like to book a discovery call about Swahili lessons for myself.",
   },
   {
     id: "child",
     label: "My child",
-    price: "$20 per one-on-one lesson, ages 6–18",
+    price: "Under 18: $30 per 50-minute one-on-one lesson",
     message:
       "Habari Divinar, I'd like to book a discovery call about Swahili lessons for my child.",
-  },
-  {
-    id: "group",
-    label: "A group",
-    price: "Ask me for group rates",
-    message:
-      "Habari Divinar, I'd like to book a discovery call about group Swahili lessons.",
   },
 ] as const;
 
@@ -222,24 +215,12 @@ export const StickyCTA = () => {
         aria-expanded={open}
         aria-controls="lesson-chat"
         aria-label={open ? "Close chat" : "Chat about Swahili lessons"}
-        className={`group fixed bottom-5 right-5 z-50 w-14 h-14 rounded-full bg-accent text-white flex items-center justify-center shadow-[0_8px_24px_-6px_rgb(0_0_0_/_0.35)] hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 ${
-          open
-            ? ""
-            : "animate-shake hover:animate-none motion-reduce:animate-none"
-        }`}
+        className="fixed bottom-5 right-5 z-50 w-14 h-14 rounded-full bg-accent text-white flex items-center justify-center shadow-[0_8px_24px_-6px_rgb(0_0_0_/_0.35)] hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
       >
         {open ? (
           <Close width={18} height={18} />
         ) : (
-          <>
-            <WhatsApp width={26} height={26} />
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute right-full mr-3 whitespace-nowrap rounded-full border border-border bg-card px-3.5 py-2 font-sans text-sm font-semibold text-ink shadow-md opacity-0 translate-x-1 transition group-hover:opacity-100 group-hover:translate-x-0 group-focus-visible:opacity-100 group-focus-visible:translate-x-0"
-            >
-              Chat about Swahili lessons
-            </span>
-          </>
+          <WhatsApp width={26} height={26} />
         )}
       </button>
     </>
